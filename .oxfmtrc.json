@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "semi": false,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "ignorePatterns": [
+    "src/lib/database.types.ts",
+    "package-lock.json",
+    "supabase/**",
+    "docs/**",
+    "challenges/**",
+    "**/*.md"
+  ]
+}

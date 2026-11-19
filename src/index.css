@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+  Extracted from Figma
+*/
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-screen: #0f2a1d;
+  --color-input: #163826;
+
+  --color-primary: #f5f9f4;
+  --color-secondary: #cbe0d2;
+  --color-muted: #9db5a5;
+  --color-accent: #4ade80;
+  --color-on-accent: #14281d;
+
+  --color-divider: #2f5a41;
+  --color-control: #5f8f72;
+
+  --color-brand: #15803d;
+  --color-brand-light: #4ade80;
+  --color-brand-secondary: #0369a1;
+  --color-brand-accent: #facc15;
+
+  --color-error: #f87171;
+
+  /* Figma text styles use "auto" line height. */
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-2xl--line-height: normal;
+}
+
+@layer base {
+  body {
+    @apply bg-screen font-sans text-primary antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}

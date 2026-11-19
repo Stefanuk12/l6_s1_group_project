@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "oxc.oxc-vscode",
+    "bradlc.vscode-tailwindcss",
+    "sqlfluff.vscode-sqlfluff",
+    "supabase.postgrestools"
+  ],
+  "unwantedRecommendations": ["esbenp.prettier-vscode"]
+}

@@ -1,0 +1,16 @@
+{
+  // Format with oxfmt (via the oxc extension) so the editor matches `npm run format` and .oxfmtrc.json.
+  "oxc.fmt.experimental": true,
+  "oxc.enable.oxfmt": true,
+  // Run oxfmt with the editor's bundled Node, so it works without a global Node install.
+  "oxc.useExecPath": true,
+  "[javascript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[javascriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[typescriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[json]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[jsonc]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[css]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "prettier.enable": false,
+  "[sql]": { "editor.defaultFormatter": "sqlfluff.vscode-sqlfluff", "editor.formatOnSave": true }
+}

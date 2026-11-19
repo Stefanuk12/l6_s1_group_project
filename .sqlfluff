@@ -1,0 +1,29 @@
+[sqlfluff]
+dialect = postgres
+max_line_length = 120
+exclude_rules = layout.indent, layout.select_targets, layout.keyword_newline, aliasing.expression
+
+[sqlfluff:indentation]
+indent_unit = space
+tab_space_size = 2
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.types]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:references.keywords]
+ignore_words = location,role,name,weekday,format
+
+[sqlfluff:rules:references.special_chars]
+quoted_identifiers_policy = none
