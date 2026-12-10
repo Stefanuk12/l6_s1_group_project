@@ -1,13 +1,13 @@
 import type { ReactNode } from "react"
 import { Link } from "react-router"
 import bellIcon from "@/assets/icons/bell.svg"
-import chevronIcon from "@/assets/icons/chevron-right.svg"
 import cogIcon from "@/assets/icons/cog.svg"
 import { AvailabilityGrid } from "@/components/AvailabilityGrid"
 import { Badge } from "@/components/Badge"
 import { buttonClass } from "@/components/styles"
 import { cardClass } from "@/components/styles"
 import { DetailRow } from "@/components/DetailRow"
+import { LinkRow } from "@/components/LinkRow"
 import { detailListClass } from "@/components/styles"
 import { SectionHeading } from "@/components/SectionHeading"
 import { pageClass } from "@/components/styles"
@@ -48,16 +48,13 @@ export function Profile() {
       <div className="flex flex-col gap-6 lg:max-w-2xl">
         {query.isSuccess && <ProfileSections profile={query.data} />}
         <Section title="Settings">
-          <Link to="/settings" className={`${cardClass} flex items-center gap-3 px-4 py-3 hover:bg-screen/40`}>
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-divider bg-screen">
-              <img src={bellIcon} alt="" width={20} height={20} />
-            </span>
-            <span className="flex flex-1 flex-col gap-0.5">
-              <span className="text-sm font-semibold">Settings and privacy</span>
-              <span className="text-xs text-muted">Notifications and your data</span>
-            </span>
-            <img src={chevronIcon} alt="" width={16} height={16} />
-          </Link>
+          <LinkRow
+            to="/settings"
+            icon={bellIcon}
+            title="Settings and privacy"
+            description="Notifications and your data"
+            className={cardClass}
+          />
         </Section>
       </div>
 

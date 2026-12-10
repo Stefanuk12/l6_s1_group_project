@@ -48,6 +48,14 @@ describe("opportunityBadge", () => {
   ])("%o with %i joined is %s", (opportunity, filled, label) => {
     expect(opportunityBadge(opportunity, filled).label).toBe(label)
   })
+
+  it.each([
+    [15, "neutral"],
+    [7, "accent"],
+    [12, "neutral"],
+  ])("with %i joined uses the %s tone", (filled, tone) => {
+    expect(opportunityBadge(open, filled).tone).toBe(tone)
+  })
 })
 
 describe("formatSessionStart", () => {

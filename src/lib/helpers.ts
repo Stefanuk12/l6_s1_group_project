@@ -84,9 +84,9 @@ export function opportunityBadge(
 ): { label: string; tone: BadgeTone } {
   if (opportunity.status === "draft") return { label: "Draft", tone: "neutral" }
   if (opportunity.status === "cancelled") return { label: "Cancelled", tone: "neutral" }
-  if (filled >= opportunity.capacity) return { label: "Full", tone: "primary" }
+  if (filled >= opportunity.capacity) return { label: "Full", tone: "neutral" }
   if (filled < opportunity.capacity / 2) return { label: "Needs people", tone: "accent" }
-  return { label: "Open", tone: "info" }
+  return { label: "Open", tone: "neutral" }
 }
 
 // parity with `password_requirements` in supabase/config.toml / supabase accepted symbols

@@ -43,6 +43,7 @@ export const router = createBrowserRouter([
               { path: "/organise/new", element: <NotBuilt title="Post a role" story="ADM-2" /> },
               { path: "/organise/whos-free", element: <NotBuilt title="Who's free?" story="ROS-1" /> },
               { path: "/organise/team", element: <NotBuilt title="Team and data" story="DAT-5" /> },
+              { path: "/organise/attendance", element: <NotBuilt title="Attendance" story="STA-2" /> },
               { path: "/organise/:id", element: <NotBuilt title="Manage opportunity" story="ADM-4" /> },
             ],
           },

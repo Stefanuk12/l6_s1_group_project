@@ -1,8 +1,11 @@
 import { Link } from "react-router"
 import plusIcon from "@/assets/icons/plus.svg"
+import attendanceIcon from "@/assets/icons/tool-attendance.svg"
+import calendarIcon from "@/assets/icons/tool-calendar.svg"
+import usersIcon from "@/assets/icons/users.svg"
 import { Badge } from "@/components/Badge"
-import { buttonClass } from "@/components/styles"
 import { cardClass } from "@/components/styles"
+import { LinkRow } from "@/components/LinkRow"
 import { SectionHeading } from "@/components/SectionHeading"
 import { pageClass } from "@/components/styles"
 import { ProgressBar } from "@/components/ProgressBar"
@@ -69,18 +72,41 @@ export function Organise() {
           </section>
         )}
 
-        <div className="flex flex-col gap-4 lg:col-start-2 lg:pt-7">
-          <Link to="/organise/whos-free" className={buttonClass("secondary")}>
-            Who's free?
-          </Link>
-          <Link to="/organise/team" className={buttonClass("secondary")}>
-            Team and data
-          </Link>
-        </div>
+        <section aria-labelledby="organiser-tools" className="flex flex-col gap-2 lg:col-start-2">
+          <SectionHeading id="organiser-tools" title="Organiser tools" />
+          <ul className={`${cardClass} divide-y divide-divider`}>
+            {tools.map((tool) => (
+              <li key={tool.to}>
+                <LinkRow {...tool} />
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </main>
   )
 }
+
+const tools = [
+  {
+    to: "/organise/whos-free",
+    icon: calendarIcon,
+    title: "Who's free?",
+    description: "Find volunteers for an open session",
+  },
+  {
+    to: "/organise/team",
+    icon: usersIcon,
+    title: "Team and data",
+    description: "Volunteers, roles and data requests",
+  },
+  {
+    to: "/organise/attendance",
+    icon: attendanceIcon,
+    title: "Attendance",
+    description: "Mark who turned up to a session",
+  },
+]
 
 type MyOpportunity = NonNullable<ReturnType<typeof useMyOpportunities>["data"]>["opportunities"][number]
 

@@ -35,7 +35,8 @@ describe("Organise", () => {
     )
     const { container } = renderRoute(<Organise />)
 
-    const list = await screen.findByRole("list")
+    const section = await screen.findByRole("region", { name: "Your opportunities" })
+    const list = within(section).getByRole("list")
     expect(supabase.from).toHaveBeenCalledWith("opportunities")
 
     const rows = within(list).getAllByRole("listitem")
@@ -54,6 +55,20 @@ describe("Organise", () => {
     )
     expect(stats).toEqual({ Sessions: "2", Volunteers: "12", "Spaces open": "8" })
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it("links to the organiser tools", async () => {
+    supabase.from.mockReturnValue(queryResult([]))
+    renderRoute(<Organise />)
+    const tools = screen.getByRole("region", { name: "Organiser tools" })
+    const links = within(tools).getAllByRole("link")
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "/organise/whos-free",
+      "/organise/team",
+      "/organise/attendance",
+    ])
+    expect(links[0]).toHaveTextContent("Who's free?")
+    expect(links[0]).toHaveTextContent("Find volunteers for an open session")
   })
 
   it("shows an empty state", async () => {
