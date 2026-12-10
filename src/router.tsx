@@ -5,6 +5,7 @@ import { Landing } from "./routes/Landing"
 import { Login } from "./routes/Login"
 import { NotBuilt, NotFound } from "./routes/NotBuilt"
 import { Organise } from "./routes/Organise"
+import { PostRole } from "./routes/PostRole"
 import { Profile } from "./routes/Profile"
 import { Register } from "./routes/Register"
 
@@ -26,7 +27,13 @@ export const router = createBrowserRouter([
       { path: "/start", element: <StartRedirect /> },
       {
         element: <AppLayout pushed />,
-        children: [{ path: "/profile/edit", element: <EditProfile /> }],
+        children: [
+          { path: "/profile/edit", element: <EditProfile /> },
+          {
+            element: <RequireOrganiser />,
+            children: [{ path: "/organise/new", element: <PostRole /> }],
+          },
+        ],
       },
       {
         element: <AppLayout />,
@@ -40,7 +47,6 @@ export const router = createBrowserRouter([
             element: <RequireOrganiser />,
             children: [
               { path: "/organise", element: <Organise /> },
-              { path: "/organise/new", element: <NotBuilt title="Post a role" story="ADM-2" /> },
               { path: "/organise/whos-free", element: <NotBuilt title="Who's free?" story="ROS-1" /> },
               { path: "/organise/team", element: <NotBuilt title="Team and data" story="DAT-5" /> },
               { path: "/organise/attendance", element: <NotBuilt title="Attendance" story="STA-2" /> },

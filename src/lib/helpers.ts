@@ -110,3 +110,80 @@ export function meetsPasswordRules(password: string) {
 export function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
 }
+
+export type OpportunityFormat = Database["public"]["Enums"]["opportunity_format"]
+
+export const formatLabels: Record<OpportunityFormat, string> = {
+  outdoor: "Outdoor",
+  office: "In an office",
+  remote: "Remote",
+}
+
+const londonOffsetFormat = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/London",
+  timeZoneName: "longOffset",
+})
+
+// Temportal on nodejs 24 can do ts but lacks full browser support
+// https://ourcodeworld.com/articles/read/5987/working-with-time-zones-in-javascript-offsets-dst-and-bugs
+function londonOffsetMinutes(utcMs: number) {
+  const name = londonOffsetFormat.formatToParts(utcMs).find((part) => part.type === "timeZoneName")?.value ?? ""
+  const match = /GMT([+-])(\d{2}):(\d{2})/.exec(name)
+
+  if (!match) return 0
+  const minutes = Number(match[2]) * 60 + Number(match[3])
+
+  return match[1] === "-" ? -minutes : minutes
+}
+
+export function londonToIso(date: string, time: string) {
+  const [year, month, day] = date.split("-").map(Number)
+  const [hour, minute] = time.split(":").map(Number)
+  const wallClock = Date.UTC(year, month - 1, day, hour, minute)
+
+  let utc = wallClock - londonOffsetMinutes(wallClock) * 60_000
+  utc = wallClock - londonOffsetMinutes(utc) * 60_000
+
+  return new Date(utc).toISOString()
+}
+
+export function londonToday(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(now)
+}
+
+export type OpportunityDraft = {
+  roleType: RoleType | ""
+  title: string
+  description: string
+  date: string
+  start: string
+  end: string
+  format: OpportunityFormat
+  place: string
+  capacity: number
+}
+
+export type OpportunityField = "roleType" | "title" | "date" | "start" | "end" | "place"
+
+/** ADM-2 */
+export function validateOpportunity(
+  draft: OpportunityDraft,
+  { publish, now = new Date() }: { publish: boolean; now?: Date },
+) {
+  const errors: Partial<Record<OpportunityField, string>> = {}
+  if (!draft.roleType) errors.roleType = "Choose a role type."
+  if (!draft.title.trim()) errors.title = "Enter a title."
+  if (!draft.date) errors.date = "Choose a date."
+  if (!draft.start) errors.start = "Choose a start time."
+  if (!draft.end) errors.end = "Choose an end time."
+  if (publish && draft.format !== "remote" && !draft.place.trim()) errors.place = "Enter a place."
+
+  if (draft.date && draft.start && draft.end) {
+    if (draft.end <= draft.start) errors.end = "End after the start time."
+    else if (new Date(londonToIso(draft.date, draft.start)) <= now) {
+      errors.date = "Choose a date and time that hasn't passed."
+    }
+  }
+
+  return errors
+}

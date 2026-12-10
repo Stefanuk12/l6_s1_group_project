@@ -1,6 +1,7 @@
 import { formatSessionStart, initials, parseSlot, shortName, slotKey } from "./helpers"
 import { opportunityBadge } from "./helpers"
 import { isValidEmail, meetsPasswordRules, passwordRules } from "./helpers"
+import { londonToIso, validateOpportunity, type OpportunityDraft } from "./helpers"
 
 describe("password rules", () => {
   it.each([
@@ -88,5 +89,67 @@ describe("initials", () => {
 describe("availability slots", () => {
   it("survive a round trip", () => {
     expect(parseSlot(slotKey(6, "morning"))).toEqual({ weekday: 6, period: "morning" })
+  })
+})
+
+describe("londonToIso", () => {
+  it.each([
+    ["2026-12-01", "10:00", "2026-12-01T10:00:00.000Z"],
+    ["2026-07-01", "10:00", "2026-07-01T09:00:00.000Z"],
+    // the clocks go forward at 01:00 on 29 Mar 2026
+    ["2026-03-29", "12:00", "2026-03-29T11:00:00.000Z"],
+    // and back at 02:00 on 25 Oct 2026
+    ["2026-10-25", "12:00", "2026-10-25T12:00:00.000Z"],
+  ])("%s %s in Newcastle is %s", (date, time, iso) => {
+    expect(londonToIso(date, time)).toBe(iso)
+  })
+})
+
+describe("validateOpportunity", () => {
+  const now = new Date("2026-12-10T12:00:00Z")
+  const valid: OpportunityDraft = {
+    roleType: "litter_picking",
+    title: "Tynemouth beach clean",
+    description: "",
+    date: "2026-12-12",
+    start: "10:00",
+    end: "12:00",
+    format: "outdoor",
+    place: "Longsands, Tynemouth",
+    capacity: 15,
+  }
+
+  it("accepts a complete role", () => {
+    expect(validateOpportunity(valid, { publish: true, now })).toEqual({})
+  })
+
+  it("needs the basics, even for a draft", () => {
+    const empty = { ...valid, roleType: "" as const, title: " ", date: "", start: "", end: "" }
+    expect(validateOpportunity(empty, { publish: false, now })).toEqual({
+      roleType: "Choose a role type.",
+      title: "Enter a title.",
+      date: "Choose a date.",
+      start: "Choose a start time.",
+      end: "Choose an end time.",
+    })
+  })
+
+  it("needs the end after the start", () => {
+    expect(validateOpportunity({ ...valid, end: "10:00" }, { publish: true, now })).toEqual({
+      end: "End after the start time.",
+    })
+  })
+
+  it("refuses a time that has passed", () => {
+    expect(validateOpportunity({ ...valid, date: "2026-12-10", start: "11:00" }, { publish: true, now })).toEqual({
+      date: "Choose a date and time that hasn't passed.",
+    })
+  })
+
+  it("needs a place to publish, unless remote", () => {
+    const noPlace = { ...valid, place: "" }
+    expect(validateOpportunity(noPlace, { publish: true, now })).toEqual({ place: "Enter a place." })
+    expect(validateOpportunity(noPlace, { publish: false, now })).toEqual({})
+    expect(validateOpportunity({ ...noPlace, format: "remote" }, { publish: true, now })).toEqual({})
   })
 })

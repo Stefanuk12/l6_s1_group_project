@@ -114,7 +114,7 @@ export function PasswordField(props: PasswordFieldProps) {
 /**
  * A native select with a label and inline error.
  *
- * Recommended: Put the `<option>`s in children.
+ * Pass `options` as value -> label (e.g. `roleTypeLabels`), and a `placeholder` for the empty first choice.
  *
  * **Tailwind Plus**: none
  *
@@ -125,8 +125,15 @@ export function SelectField({
   label,
   error,
   id,
+  options,
+  placeholder,
   ...select
-}: SelectHTMLAttributes<HTMLSelectElement> & { label: string; error?: string }) {
+}: Omit<SelectHTMLAttributes<HTMLSelectElement>, "children"> & {
+  label: string
+  error?: string
+  options: Record<string, string>
+  placeholder?: string
+}) {
   const generatedId = useId()
   const selectId = id ?? generatedId
 
@@ -142,7 +149,18 @@ export function SelectField({
           aria-describedby={error ? `${selectId}-error` : undefined}
           className={`w-full appearance-none rounded-md border bg-input py-1.5 pr-9 pl-2.5 text-sm text-primary ${error ? "border-error" : "border-control"}`}
           {...select}
-        />
+        >
+          {placeholder && (
+            <option value="" disabled>
+              {placeholder}
+            </option>
+          )}
+          {Object.entries(options).map(([value, optionLabel]) => (
+            <option key={value} value={value}>
+              {optionLabel}
+            </option>
+          ))}
+        </select>
         <img
           src={selectIcon}
           alt=""

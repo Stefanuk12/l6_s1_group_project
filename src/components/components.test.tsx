@@ -14,9 +14,8 @@ describe("shared components", () => {
       <main>
         <h1>Components</h1>
         <Chip label="All" selected onClick={() => {}} />
-        <SelectField label="Role type" error="Choose a role type.">
-          <option>Admin</option>
-        </SelectField>
+        <SelectField label="Role type" error="Choose a role type." options={{ admin: "Admin" }} />
+        <SelectField label="Format" options={{ remote: "Remote" }} placeholder="Choose a format" defaultValue="" />
         <TextAreaField label="Description" error="Enter a description." />
         <PersonRow name="Priya M." note="Goes with Alex P.">
           <button type="button">Invite</button>

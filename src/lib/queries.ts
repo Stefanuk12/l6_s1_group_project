@@ -1,6 +1,6 @@
 import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useAuth } from "./auth-context"
-import { parseSlot, slotKey, type RoleType, type Slot } from "./helpers"
+import { parseSlot, slotKey, type OpportunityFormat, type RoleType, type Slot } from "./helpers"
 import { supabase } from "./supabase"
 
 export const queryClient = new QueryClient({
@@ -173,5 +173,41 @@ export function useMyOpportunities() {
         },
       }
     },
+  })
+}
+
+export type NewOpportunity = {
+  roleType: RoleType
+  title: string
+  description: string
+  format: OpportunityFormat
+  place: string
+  startsAt: string
+  endsAt: string
+  capacity: number
+  status: "draft" | "open"
+}
+
+/** ADM-2 */
+export function useCreateOpportunity() {
+  const userId = useUserId()
+  const client = useQueryClient()
+
+  return useMutation({
+    mutationFn: async (opportunity: NewOpportunity) => {
+      const { error } = await supabase.from("opportunities").insert({
+        role_type: opportunity.roleType,
+        title: opportunity.title,
+        description: opportunity.description,
+        format: opportunity.format,
+        place: opportunity.place,
+        starts_at: opportunity.startsAt,
+        ends_at: opportunity.endsAt,
+        capacity: opportunity.capacity,
+        status: opportunity.status,
+      })
+      if (error) throw error
+    },
+    onSuccess: () => client.invalidateQueries({ queryKey: ["my-opportunities", userId] }),
   })
 }
