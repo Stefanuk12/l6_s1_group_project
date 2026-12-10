@@ -14,7 +14,7 @@ export function useIdleSignOut(limitMs = IDLE_LIMIT_MS) {
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
-  
+
     let lastWrite = 0
 
     const markActive = () => {
