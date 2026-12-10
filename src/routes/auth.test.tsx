@@ -14,7 +14,7 @@ beforeEach(() => vi.clearAllMocks())
 describe("Landing", () => {
   it("links to sign up and log in", async () => {
     const { container } = renderRoute(<Landing />, { session: null })
-  
+
     expect(screen.getByRole("heading", { level: 1, name: "Make a real impact in your community" })).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Sign up as a volunteer" })).toHaveAttribute("href", "/register")
     expect(screen.getByRole("link", { name: "Log in" })).toHaveAttribute("href", "/login")
@@ -69,7 +69,7 @@ describe("Login", () => {
 describe("Register", () => {
   async function fillForm(fields: { name?: string; email?: string; password?: string; confirm?: string }) {
     const user = userEvent.setup()
-  
+
     if (fields.name) await user.type(screen.getByLabelText("Full name"), fields.name)
     if (fields.email) await user.type(screen.getByLabelText("Email"), fields.email)
     if (fields.password) await user.type(screen.getByLabelText("Password", { selector: "input" }), fields.password)
@@ -86,13 +86,14 @@ describe("Register", () => {
 
     await user.type(screen.getByLabelText("Password", { selector: "input" }), "abcdefg1")
     expect(rules).toHaveTextContent("At least 8 characters(done)")
+    expect(rules).toHaveTextContent("Upper and lower case letters(not yet)")
     expect(rules).toHaveTextContent("At least 1 number(done)")
     expect(rules).toHaveTextContent("At least 1 symbol(not yet)")
   })
 
   it("shows inline errors like the design", async () => {
     const { container } = renderRoute(<Register />, { session: null })
-  
+
     await fillForm({ name: "Jane Smith", email: "jane@", password: "Secret12!", confirm: "Secret12?" })
 
     expect(screen.getByLabelText("Email")).toHaveAccessibleDescription("Enter a valid email address.")
@@ -127,5 +128,27 @@ describe("Register", () => {
     await fillForm({ name: "Jane Smith", email: "jane@example.com", password: "Secret12!", confirm: "Secret12!" })
 
     expect(await screen.findByText("An account with this email already exists.")).toBeInTheDocument()
+  })
+
+  it("does not call Supabase with a password the server would refuse", async () => {
+    renderRoute(<Register />, { session: null })
+    await fillForm({ name: "Jane Smith", email: "jane@example.com", password: "secret12!", confirm: "secret12!" })
+
+    expect(screen.getByLabelText("Password", { selector: "input" })).toHaveAccessibleDescription(
+      /Use a password that meets all the rules below\./,
+    )
+    expect(supabase.auth.signUp).not.toHaveBeenCalled()
+  })
+
+  it("shows the server's reason if it still finds the password weak", async () => {
+    supabase.auth.signUp.mockResolvedValue({
+      data: { user: null, session: null },
+      error: { code: "weak_password", message: "Password is too easy to guess." },
+    })
+    renderRoute(<Register />, { session: null })
+    await fillForm({ name: "Jane Smith", email: "jane@example.com", password: "Secret12!", confirm: "Secret12!" })
+
+    expect(await screen.findByText("Password is too easy to guess.")).toBeInTheDocument()
+    expect(screen.getByLabelText("Password", { selector: "input" })).toHaveFocus()
   })
 })

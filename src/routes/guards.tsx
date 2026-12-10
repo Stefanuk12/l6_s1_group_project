@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router"
 import { AppNav } from "@/components/AppNav"
 import { LoadError } from "@/components/LoadError"
 import { Loading } from "@/components/Loading"
-import { useIdleSignOut } from "@/lib/auth-context"
+import { useIdleSignOut } from "@/lib/idle-sign-out"
 import { useAuth } from "@/lib/auth-context"
 import { useMyProfile } from "@/lib/queries"
 
@@ -54,21 +54,23 @@ export function StartRedirect() {
 }
 
 /**
- * Signed-in screens with the tab bar (phones, tablets) or sidebar (desktop).
+ * Signed-in screens with the tab bar (phones, tablets) or sidebar (desktop). `pushed` screens have a back button and
+ * action bar instead of the tab bar.
  *
  * **Tailwind Plus**: none
  *
  * **Figma**
  * - [Screen/Tab](https://www.figma.com/design/PKAjjFy530c7TvypjuVWU1/Main-Design?node-id=72-616)
  * - [Screen/Organiser tab](https://www.figma.com/design/PKAjjFy530c7TvypjuVWU1/Main-Design?node-id=72-635)
+ * - [Screen/Pushed](https://www.figma.com/design/PKAjjFy530c7TvypjuVWU1/Main-Design?node-id=72-658)
  */
-export function AppLayout() {
+export function AppLayout({ pushed = false }: { pushed?: boolean }) {
   const { data: profile } = useMyProfile()
   useIdleSignOut()
   return (
     <div className="mx-auto min-h-dvh max-w-md sm:max-w-none lg:ml-64">
       <Outlet />
-      <AppNav organiser={profile?.role === "organiser"} />
+      <AppNav organiser={profile?.role === "organiser"} desktopOnly={pushed} />
     </div>
   )
 }

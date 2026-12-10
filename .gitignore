@@ -27,6 +27,10 @@ dist-ssr
 *.sln
 *.sw?
 
+# Nix / direnv
+.direnv
+result
+
 # Env
 .env
 .env.*

@@ -1,0 +1,16 @@
+version: "0.5"
+
+processes:
+  supabase:
+    command: npm run db:start
+
+  vite:
+    command: npm run dev
+    is_tty: true
+
+  vitest:
+    command: npm run test:watch
+    is_tty: true
+
+  tsc:
+    command: npm run typecheck:watch

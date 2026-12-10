@@ -8,14 +8,16 @@ import { buttonClass, linkClass } from "@/components/styles"
 import { cardClass } from "@/components/styles"
 import { IconTile } from "@/components/IconTile"
 
-const steps = [
+type Step = { icon: string; title: string; text: string }
+
+const steps: Step[] = [
   { icon: accountIcon, title: "Create an account", text: "Tell us your skills and when you are free." },
   { icon: opportunityIcon, title: "Pick an opportunity", text: "Browse clean ups and roles near you." },
   { icon: helpIcon, title: "Turn up and help", text: "Join the team and track your impact." },
 ]
 
 /**
- * The landing page of the app. 
+ * The landing page of the app.
  *
  * **Tailwind Plus**: none
  *
@@ -59,13 +61,7 @@ export function Landing() {
           </h2>
           <ol className={`${cardClass} divide-y divide-divider`}>
             {steps.map((step) => (
-              <li key={step.title} className="flex items-center gap-3 px-4 py-3">
-                <IconTile src={step.icon} />
-                <div className="flex flex-col gap-0.5">
-                  <p className="text-sm font-semibold">{step.title}</p>
-                  <p className="text-xs text-muted">{step.text}</p>
-                </div>
-              </li>
+              <StepRow key={step.title} step={step} />
             ))}
           </ol>
         </section>
@@ -83,5 +79,17 @@ export function Landing() {
         </div>
       </footer>
     </div>
+  )
+}
+
+function StepRow({ step }: { step: Step }) {
+  return (
+    <li className="flex items-center gap-3 px-4 py-3">
+      <IconTile src={step.icon} />
+      <div className="flex flex-col gap-0.5">
+        <p className="text-sm font-semibold">{step.title}</p>
+        <p className="text-xs text-muted">{step.text}</p>
+      </div>
+    </li>
   )
 }

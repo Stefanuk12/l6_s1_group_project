@@ -12,7 +12,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (event === "SIGNED_OUT") queryClient.clear()
       setState({ session, loading: false })
     })
-  
+
     return () => data.subscription.unsubscribe()
   }, [])
 

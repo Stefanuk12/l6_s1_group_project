@@ -36,7 +36,7 @@ export function Login() {
 
     const firstInvalid = Object.keys(found)[0]
     if (firstInvalid) {
-      (form.elements.namedItem(firstInvalid) as HTMLElement).focus()
+      ;(form.elements.namedItem(firstInvalid) as HTMLElement).focus()
       return
     }
 
@@ -45,7 +45,7 @@ export function Login() {
     setSubmitting(true)
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
     setSubmitting(false)
-  
+
     if (error) {
       setErrors({
         password:
@@ -54,9 +54,9 @@ export function Login() {
             : error.code === "email_not_confirmed"
               ? "Confirm your email first. Check your inbox for the link."
               : "We couldn't sign you in. Try again.",
-      });
-      
-      (form.elements.namedItem("password") as HTMLElement).focus()
+      })
+
+      ;(form.elements.namedItem("password") as HTMLElement).focus()
     }
   }
 

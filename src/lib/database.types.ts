@@ -151,14 +151,14 @@ isOneToOne: false
                   ]
                 },"skills": {
                   Row: {
-                    "id": number,"name": string
+                    "description": string,"id": number,"name": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: never,"name": string
+                    "description"?: string,"id"?: never,"name": string
                   }
                   Update: {
-                    "id"?: never,"name"?: string
+                    "description"?: string,"id"?: never,"name"?: string
                   }
                   Relationships: [
                     
@@ -202,6 +202,9 @@ isOneToOne: false
 { Args: { "ids": (string)[] }; Returns: {
               "full_name": string,"id": string,"role": Database["public"]['Enums']["user_role"]
             }[]
+                           },
+"save_profile":
+{ Args: { "p_areas": (string)[],"p_availability": Json,"p_full_name": string,"p_hours_per_week": number,"p_interests": (Database["public"]['Enums']["role_type"])[],"p_location": string,"p_on_break": boolean,"p_sessions_per_month": number,"p_skill_ids": (number)[] }; Returns: undefined
                            }
           }
           Enums: {

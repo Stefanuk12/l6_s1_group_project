@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router"
 import { AppLayout, PublicOnly, RequireAuth, RequireOrganiser, StartRedirect } from "./routes/guards"
+import { EditProfile } from "./routes/EditProfile"
 import { Landing } from "./routes/Landing"
 import { Login } from "./routes/Login"
 import { NotBuilt, NotFound } from "./routes/NotBuilt"
@@ -24,13 +25,16 @@ export const router = createBrowserRouter([
     children: [
       { path: "/start", element: <StartRedirect /> },
       {
+        element: <AppLayout pushed />,
+        children: [{ path: "/profile/edit", element: <EditProfile /> }],
+      },
+      {
         element: <AppLayout />,
         children: [
           { path: "/home", element: <NotBuilt title="Home" story="OPP-1" /> },
           { path: "/opportunities", element: <NotBuilt title="Opportunities" story="OPP-2" /> },
           { path: "/impact", element: <NotBuilt title="Your impact" story="IMP-1" /> },
           { path: "/profile", element: <Profile /> },
-          { path: "/profile/edit", element: <NotBuilt title="Edit profile" story="PRO-2" /> },
           { path: "/settings", element: <NotBuilt title="Settings" story="NOT-4, DAT-1" /> },
           {
             element: <RequireOrganiser />,

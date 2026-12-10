@@ -35,6 +35,10 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-bottom: 7rem;
+  }
+
   body {
     @apply bg-screen font-sans text-primary antialiased;
   }

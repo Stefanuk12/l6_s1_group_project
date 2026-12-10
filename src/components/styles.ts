@@ -41,6 +41,19 @@ export const pageClass =
   "flex flex-col px-4 pt-6 pb-26 sm:mx-auto sm:w-full sm:max-w-3xl sm:px-8 lg:max-w-5xl lg:px-10 lg:py-10"
 
 /**
+ * For screens without the tab bar.
+ * End them with an [ActionBar].
+ *
+ * **Tailwind Plus**
+ * - [Application UI > Layout > Containers > Constrained With Padded Content](https://tailwindcss.com/plus/ui-blocks/application-ui/layout/containers#component-633983e1e230752e046685c12c72a962)
+ *
+ * **Figma**
+ * - [Screen/Pushed with one action](https://www.figma.com/design/PKAjjFy530c7TvypjuVWU1/Main-Design?node-id=72-679)
+ */
+export const pushedPageClass =
+  "flex min-h-dvh flex-col gap-4 px-4 pt-6 sm:mx-auto sm:w-full sm:max-w-3xl sm:px-8 lg:min-h-0 lg:max-w-5xl lg:px-10 lg:py-10"
+
+/**
  * **Tailwind Plus**
  * - [Application UI > Layout > Cards > Basic Card](https://tailwindcss.com/plus/ui-blocks/application-ui/layout/cards#component-59ac96978f0472ddd96179a713dc76bc)
  *

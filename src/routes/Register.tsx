@@ -39,7 +39,7 @@ export function Register() {
 
     if (!fullName.trim()) found.fullName = "Enter your full name."
     if (!isValidEmail(email)) found.email = "Enter a valid email address."
-    if (!meetsPasswordRules(password)) found.password = "Use a password that meets all three rules below."
+    if (!meetsPasswordRules(password)) found.password = "Use a password that meets all the rules below."
     if (confirm !== password) found.confirm = "Passwords don't match."
     setErrors(found)
 

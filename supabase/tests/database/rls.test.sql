@@ -114,5 +114,5 @@ select lives_ok(
   'an organiser can post an opportunity'
 );
 
-select * from finish();
+select * from finish(); -- noqa: AM04
 rollback;

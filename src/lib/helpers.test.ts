@@ -1,21 +1,24 @@
-import { formatSessionStart, shortName } from "./helpers"
+import { formatSessionStart, initials, parseSlot, shortName, slotKey } from "./helpers"
 import { opportunityBadge } from "./helpers"
 import { isValidEmail, meetsPasswordRules, passwordRules } from "./helpers"
 
 describe("password rules", () => {
   it.each([
-    ["", [false, false, false]],
-    ["abcdefgh", [true, false, false]],
-    ["abc1!", [false, true, true]],
-    ["Secret12!", [true, true, true]],
-    ["pass word1", [true, true, false]],
+    ["", [false, false, false, false]],
+    ["abcdefgh", [true, false, false, false]],
+    ["abc1!", [false, false, true, true]],
+    ["SECRET12!", [true, false, true, true]],
+    ["Secret12!", [true, true, true, true]],
+    ["Pass word1", [true, true, true, false]],
+    ["Secret12£", [true, true, true, false]], // Supabase Auth does not count £ as a symbol
   ])("%j meets %j", (password, expected) => {
     expect(passwordRules.map((rule) => rule.test(password))).toEqual(expected)
   })
 
-  it("needs all three rules", () => {
+  it("needs every rule", () => {
     expect(meetsPasswordRules("Secret12!")).toBe(true)
     expect(meetsPasswordRules("Secret123")).toBe(false)
+    expect(meetsPasswordRules("secret12!")).toBe(false)
   })
 })
 
@@ -61,5 +64,21 @@ describe("shortName", () => {
     ["Cher", "Cher"],
   ])("%s -> %s", (name, expected) => {
     expect(shortName(name)).toBe(expected)
+  })
+})
+
+describe("initials", () => {
+  it.each([
+    ["Priya Mehta", "PM"],
+    ["Mary Ann de Souza", "MS"],
+    ["cher", "C"],
+  ])("%s -> %s", (name, expected) => {
+    expect(initials(name)).toBe(expected)
+  })
+})
+
+describe("availability slots", () => {
+  it("survive a round trip", () => {
+    expect(parseSlot(slotKey(6, "morning"))).toEqual({ weekday: 6, period: "morning" })
   })
 })

@@ -1,5 +1,6 @@
-import { QueryClient, useQuery } from "@tanstack/react-query"
+import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useAuth } from "./auth-context"
+import { parseSlot, slotKey, type RoleType, type Slot } from "./helpers"
 import { supabase } from "./supabase"
 
 export const queryClient = new QueryClient({
@@ -42,7 +43,7 @@ export function useProfileDetails() {
         .select(
           `full_name, location, interests,
            areas, on_break,
-           user_skills(skills(name)),
+           user_skills(skills(id, name)),
            availability(weekday, period),
            capacity(hours_per_week, sessions_per_month),
            pair_rules!pair_rules_user_id_fkey(kind, other_user_id)`,
@@ -73,12 +74,66 @@ export function useProfileDetails() {
         areas: data.areas,
         onBreak: data.on_break,
         skills: data.user_skills.map((row) => row.skills.name).sort(),
-        available: new Set(data.availability.map((slot) => `${slot.weekday}-${slot.period}`)),
+        skillIds: data.user_skills.map((row) => row.skills.id),
+        available: new Set(data.availability.map((slot) => slotKey(slot.weekday, slot.period))),
         capacity: data.capacity,
         together: pairNames("together"),
         notSameTime: pairNames("not_same_time"),
       }
     },
+  })
+}
+
+/** Every skill a volunteer can pick (PRO-2). */
+export function useSkills() {
+  return useQuery({
+    queryKey: ["skills"],
+    staleTime: Infinity,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("skills").select("id, name, description").order("name")
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export type ProfileEdits = {
+  fullName: string
+  location: string
+  interests: RoleType[]
+  areas: string[]
+  skillIds: number[]
+  available: ReadonlySet<Slot>
+  hoursPerWeek: number
+  sessionsPerMonth: number
+  onBreak: boolean
+}
+
+/** Does PRO-2 to PRO-5 in one. */
+export function useSaveProfile() {
+  const userId = useUserId()
+  const client = useQueryClient()
+
+  return useMutation({
+    mutationFn: async (edits: ProfileEdits) => {
+      const { error } = await supabase.rpc("save_profile", {
+        p_full_name: edits.fullName,
+        p_location: edits.location,
+        p_interests: edits.interests,
+        p_areas: edits.areas,
+        p_skill_ids: edits.skillIds,
+        p_availability: [...edits.available].map(parseSlot),
+        p_hours_per_week: edits.hoursPerWeek,
+        p_sessions_per_month: edits.sessionsPerMonth,
+        p_on_break: edits.onBreak,
+      })
+      if (error) throw error
+    },
+    onSuccess: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: ["profile", userId] }),
+        client.invalidateQueries({ queryKey: ["profile-details", userId] }),
+      ]),
   })
 }
 

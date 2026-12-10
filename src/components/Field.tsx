@@ -1,12 +1,20 @@
-import { useId, useState, type InputHTMLAttributes, type ReactNode } from "react"
+import {
+  useId,
+  useState,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from "react"
 import errorIcon from "@/assets/icons/error.svg"
 import eyeSlashIcon from "@/assets/icons/eye-slash.svg"
 import eyeIcon from "@/assets/icons/eye.svg"
 import lockIcon from "@/assets/icons/lock-closed.svg"
+import selectIcon from "@/assets/icons/select.svg"
 
 type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string
-  icon: string
+  icon?: string
   error?: string
   /** Shown at the end of the label row, for example "Forgot password?". */
   labelAction?: ReactNode
@@ -49,7 +57,7 @@ export function Field({
       <div
         className={`mt-2 flex items-center gap-1.25 rounded-md border bg-input px-2.5 py-1.5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent ${error ? "border-error" : "border-control"}`}
       >
-        <img src={icon} alt="" width={20} height={20} className="shrink-0" />
+        {icon && <img src={icon} alt="" width={20} height={20} className="shrink-0" />}
         <input
           id={inputId}
           aria-invalid={error ? true : undefined}
@@ -100,5 +108,92 @@ export function PasswordField(props: PasswordFieldProps) {
         </button>
       }
     />
+  )
+}
+
+/**
+ * A native select with a label and inline error.
+ *
+ * Recommended: Put the `<option>`s in children.
+ *
+ * **Tailwind Plus**: none
+ *
+ * **Figma**
+ * - [Block/Select field](https://www.figma.com/design/PKAjjFy530c7TvypjuVWU1/Main-Design?node-id=74-809)
+ */
+export function SelectField({
+  label,
+  error,
+  id,
+  ...select
+}: SelectHTMLAttributes<HTMLSelectElement> & { label: string; error?: string }) {
+  const generatedId = useId()
+  const selectId = id ?? generatedId
+
+  return (
+    <div className="flex flex-col">
+      <label htmlFor={selectId} className="text-sm leading-6 font-medium">
+        {label}
+      </label>
+      <div className="relative mt-2">
+        <select
+          id={selectId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${selectId}-error` : undefined}
+          className={`w-full appearance-none rounded-md border bg-input py-1.5 pr-9 pl-2.5 text-sm text-primary ${error ? "border-error" : "border-control"}`}
+          {...select}
+        />
+        <img
+          src={selectIcon}
+          alt=""
+          width={16}
+          height={16}
+          className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2"
+        />
+      </div>
+      {error && (
+        <p id={`${selectId}-error`} className="text-xs text-error">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
+
+/**
+ * A multi-line text box with a label and inline error.
+ *
+ * **Tailwind Plus**: none
+ *
+ * **Figma**
+ * - [Block/Text area](https://www.figma.com/design/PKAjjFy530c7TvypjuVWU1/Main-Design?node-id=74-815)
+ */
+export function TextAreaField({
+  label,
+  error,
+  id,
+  ...textarea
+}: TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string; error?: string }) {
+  const generatedId = useId()
+  const textareaId = id ?? generatedId
+
+  return (
+    <div className="flex flex-col">
+      <label htmlFor={textareaId} className="text-sm leading-6 font-medium">
+        {label}
+      </label>
+      <textarea
+        id={textareaId}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${textareaId}-error` : undefined}
+        className={`mt-2 min-h-21 rounded-md border bg-input px-3 py-2.5 text-sm text-primary placeholder:text-muted ${error ? "border-error" : "border-control"}`}
+        {...textarea}
+      />
+      {error && (
+        <p id={`${textareaId}-error`} className="text-xs text-error">
+          {error}
+        </p>
+      )}
+    </div>
   )
 }
