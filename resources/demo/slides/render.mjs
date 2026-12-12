@@ -1,0 +1,272 @@
+#!/usr/bin/env node
+// Renders slides to video/<name>.mp4 (the animation, then a short hold) and
+// png/<name>.png (the finished frame).
+//
+//   nix shell nixpkgs#chromium nixpkgs#ffmpeg -c node render.mjs [slide.html ...]
+//
+// Slides render in parallel (JOBS=n, default 4).
+//
+// Each frame is captured by pausing the page's CSS animations at an exact
+// time, so the output is identical on every run.
+import { spawn, execFileSync } from "node:child_process"
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { dirname, join } from "node:path"
+import { fileURLToPath, pathToFileURL } from "node:url"
+
+const FPS = 30
+const HOLD_MS = 1500 // still time after the last animation finishes
+const WIDTH = 1920
+const HEIGHT = 1080
+
+const here = dirname(fileURLToPath(import.meta.url))
+const slides = process.argv.slice(2).length
+  ? process.argv.slice(2)
+  : readdirSync(here)
+      .filter((f) => f.endsWith(".html"))
+      .sort()
+
+// Work out where each slide sits in its section, so the progress bar can
+// show progress through the section rather than the single slide.
+const sectionSpan = new Map()
+{
+  const all = readdirSync(here)
+    .filter((f) => f.endsWith(".html"))
+    .sort()
+  const info = all.map((file) => {
+    const html = readFileSync(join(here, file), "utf8")
+    return {
+      file,
+      section: html.match(/class="section">([^<]*)</)?.[1].trim() ?? file,
+      seconds: Number(html.match(/data-duration="([\d.]+)"/)?.[1] ?? 0),
+    }
+  })
+  const totals = new Map()
+  for (const { section, seconds } of info) totals.set(section, (totals.get(section) ?? 0) + seconds)
+  const elapsed = new Map()
+  for (const { file, section, seconds } of info) {
+    const total = totals.get(section) || 1
+    const start = elapsed.get(section) ?? 0
+    sectionSpan.set(file, { from: start / total, to: (start + seconds) / total })
+    elapsed.set(section, start + seconds)
+  }
+}
+
+mkdirSync(join(here, "png"), { recursive: true })
+mkdirSync(join(here, "video"), { recursive: true })
+
+// Slides render in parallel, each worker driving its own headless Chromium
+// (separate browsers, so no tab is throttled as a background tab).
+// JOBS=n sets how many at once.
+const JOBS = Math.max(1, Math.min(slides.length, Number(process.env.JOBS) || 4))
+const profile = mkdtempSync(join(tmpdir(), "slides-render-"))
+
+async function launch() {
+  const dir = mkdtempSync(join(profile, "chromium-"))
+  const chromium = spawn("chromium", [
+    "--headless=new",
+    "--no-sandbox",
+    "--hide-scrollbars",
+    "--remote-debugging-port=0",
+    `--user-data-dir=${dir}`,
+    "about:blank",
+  ])
+
+  const wsUrl = await new Promise((resolve, reject) => {
+    let log = ""
+    chromium.stderr.on("data", (chunk) => {
+      log += chunk
+      const match = log.match(/DevTools listening on (ws:\/\/\S+)/)
+      if (match) resolve(match[1])
+    })
+    chromium.on("exit", () => reject(new Error("chromium exited early:\n" + log)))
+  })
+
+  const ws = new WebSocket(wsUrl)
+  await new Promise((resolve) => ws.addEventListener("open", resolve))
+
+  let nextId = 0
+  const pending = new Map()
+  const listeners = new Set()
+  ws.addEventListener("message", (event) => {
+    const message = JSON.parse(event.data)
+    if (message.id !== undefined) {
+      const { resolve, reject } = pending.get(message.id)
+      pending.delete(message.id)
+      message.error ? reject(new Error(message.error.message)) : resolve(message.result)
+    } else {
+      for (const listener of listeners) listener(message)
+    }
+  })
+
+  function send(method, params = {}, sessionId) {
+    const id = ++nextId
+    ws.send(JSON.stringify({ id, method, params, sessionId }))
+    return new Promise((resolve, reject) => pending.set(id, { resolve, reject }))
+  }
+
+  function waitForEvent(method, sessionId) {
+    return new Promise((resolve) => {
+      const listener = (message) => {
+        if (message.method === method && message.sessionId === sessionId) {
+          listeners.delete(listener)
+          resolve(message.params)
+        }
+      }
+      listeners.add(listener)
+    })
+  }
+
+  const { targetId } = await send("Target.createTarget", { url: "about:blank" })
+  const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true })
+  await send("Page.enable", {}, sessionId)
+  await send(
+    "Emulation.setDeviceMetricsOverride",
+    { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false },
+    sessionId,
+  )
+
+  async function close() {
+    ws.close()
+    chromium.kill()
+    await new Promise((resolve) => chromium.on("exit", resolve))
+  }
+
+  return { send, waitForEvent, sessionId, close }
+}
+
+function run(command, args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { stdio: ["ignore", "ignore", "inherit"] })
+    child.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`${command} exited ${code}`))))
+  })
+}
+
+async function render(browser, slide) {
+  const { send, waitForEvent, sessionId } = browser
+
+  async function evaluate(expression) {
+    const { result, exceptionDetails } = await send(
+      "Runtime.evaluate",
+      { expression, awaitPromise: true, returnByValue: true },
+      sessionId,
+    )
+    if (exceptionDetails) throw new Error(exceptionDetails.text)
+    return result.value
+  }
+
+  async function screenshot(path) {
+    const { data } = await send("Page.captureScreenshot", { format: "png" }, sessionId)
+    writeFileSync(path, Buffer.from(data, "base64"))
+  }
+
+  const name = slide.replace(/\.html$/, "")
+  const loaded = waitForEvent("Page.loadEventFired", sessionId)
+  await send("Page.navigate", { url: pathToFileURL(join(here, slide)).href }, sessionId)
+  await loaded
+
+  const span = sectionSpan.get(slide) ?? { from: 0, to: 1 }
+  await evaluate(`document.body.style.setProperty("--from", ${span.from});
+    document.body.style.setProperty("--to", ${span.to});`)
+
+  // Pause every animation and find out when the last one ends.
+  const endMs = await evaluate(`(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+    await Promise.all([...document.querySelectorAll("video")].map((v) =>
+      v.readyState >= 2 ? null : new Promise((r) => v.addEventListener("loadeddata", r, { once: true }))));
+    const animations = document.getAnimations();
+    animations.forEach((a) => a.pause());
+    return Math.max(0, ...animations.map((a) => a.effect.getComputedTiming().endTime));
+  })()`)
+  // A slide can fix its own length with <body data-duration="seconds">.
+  const fixedMs = Number(await evaluate("document.body.dataset.duration || 0")) * 1000
+
+  const seek = (ms) =>
+    evaluate(`(async () => {
+      document.getAnimations().forEach((a) => (a.currentTime = ${ms}));
+      // Videos start at their data-start (seconds into the slide).
+      await Promise.all([...document.querySelectorAll("video")].map((v) => {
+        const t = Math.min(Math.max(0, ${ms} / 1000 - Number(v.dataset.start || 0)), v.duration - 0.001);
+        if (Math.abs(v.currentTime - t) < 0.0005) return null;
+        return new Promise((r) => { v.addEventListener("seeked", r, { once: true }); v.currentTime = t; });
+      }));
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    })()`)
+
+  if (endMs > 0) {
+    const frames = mkdtempSync(join(tmpdir(), "slides-frames-"))
+    const total = Math.round(((fixedMs || endMs + HOLD_MS) / 1000) * FPS)
+    for (let frame = 0; frame < total; frame++) {
+      await seek((frame / FPS) * 1000)
+      await screenshot(join(frames, String(frame).padStart(5, "0") + ".png"))
+    }
+    await run("ffmpeg", [
+      "-v",
+      "error",
+      "-y",
+      "-framerate",
+      String(FPS),
+      "-i",
+      join(frames, "%05d.png"),
+      "-c:v",
+      "libx264",
+      "-crf",
+      "14",
+      "-preset",
+      "slow",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      join(here, "video", name + ".mp4"),
+    ])
+    rmSync(frames, { recursive: true })
+    console.log(`video/${name}.mp4  ${(total / FPS).toFixed(1)}s (${total} frames)`)
+  }
+
+  // The still shows the slide just before its fade-out.
+  await seek(fixedMs ? fixedMs - 700 : endMs)
+  await screenshot(join(here, "png", name + ".png"))
+  console.log(`png/${name}.png`)
+}
+
+const queue = [...slides]
+await Promise.all(
+  Array.from({ length: JOBS }, async () => {
+    const browser = await launch()
+    try {
+      for (let slide; (slide = queue.shift()); ) await render(browser, slide)
+    } finally {
+      await browser.close()
+    }
+  }),
+)
+
+// Stitch every slide clip, in filename order, into one render.mp4.
+const clips = readdirSync(join(here, "video"))
+  .filter((f) => f.endsWith(".mp4"))
+  .sort()
+if (clips.length) {
+  const list = join(profile, "clips.txt")
+  writeFileSync(list, clips.map((f) => `file '${join(here, "video", f)}'`).join("\n"))
+  execFileSync("ffmpeg", [
+    "-v",
+    "error",
+    "-y",
+    "-f",
+    "concat",
+    "-safe",
+    "0",
+    "-i",
+    list,
+    "-c",
+    "copy",
+    "-movflags",
+    "+faststart",
+    join(here, "render.mp4"),
+  ])
+  console.log(`render.mp4  ${clips.length} slides`)
+}
+
+rmSync(profile, { recursive: true, force: true })

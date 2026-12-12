@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>30 Usability</title>
+    <link rel="stylesheet" href="slides.css" />
+    <style>
+      /* Usability: three steps, then both screens with the new back
+         button outlined. */
+      .split { gap: 64px; }
+      .steps { gap: 24px; }
+      .steps .step { padding: 30px 40px; font-size: 38px; gap: 32px; }
+      .steps .step .n { width: 68px; height: 68px; }
+      .steps .step .n svg { width: 36px; height: 36px; }
+
+      .pair { display: flex; gap: 32px; align-items: flex-start; }
+      .pair .phone-stack { height: 680px; }
+      /* Second phone sits a little lower, so the pair reads as two screens. */
+      .pair .phone-stack + .phone-stack { margin-top: 64px; }
+
+      @keyframes back-spot {
+        0%, 100% { --x1: 20; --y1: 106; --x2: 132; --y2: 218; border-radius: 50%; opacity: 1; }
+      }
+
+      /* A ring pulses out from each outline as it appears. */
+      .pulse {
+        position: absolute;
+        --k: calc(100cqw / 804);
+        left: calc(20 * var(--k));
+        top: calc(106 * var(--k));
+        width: calc(112 * var(--k));
+        height: calc(112 * var(--k));
+        border-radius: 50%;
+        border: 3px solid var(--accent);
+        opacity: 0;
+        animation: pulse 1200ms ease-out var(--show) 2;
+      }
+      @keyframes pulse {
+        0% { opacity: 0.9; transform: scale(1); }
+        100% { opacity: 0; transform: scale(2.2); }
+      }
+    </style></head>
+  <body data-duration="13" style="--duration: 13s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter">
+          <div class="pill">
+            <span class="number">30</span>
+            <span class="name">Ravin</span>
+            <span class="role">Cyber security consultant</span>
+          </div>
+          <span class="section">Evaluation</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body"><div class="split"><div><h1 class="in" style="--i: 0">Usability</h1><div class="steps"><p class="step" style="--at: 1.0s; --done: 4.0s"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span> Tested sign-up and login with a real user</p><p class="step" style="--at: 4.0s; --done: 7.0s"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span> Findings showed that navigation was confusing</p><p class="step" style="--at: 7.0s; --done: 12.6s"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span> So, we added a back button and retested</p></div></div><div class="pair"><div class="phone-stack in" style="--i: 0"><div class="screen"><img src="assets/screen-52-452.png" alt="" /><div class="spot-in" style="--show: 7.5s"><div class="spot px" style="--spot: back-spot"></div></div><span class="pulse" style="--show: 7.5s"></span></div></div><div class="phone-stack in" style="--i: 1"><div class="screen"><img src="assets/screen-19-39.png" alt="" /><div class="spot-in" style="--show: 7.9s"><div class="spot px" style="--spot: back-spot"></div></div><span class="pulse" style="--show: 7.9s"></span></div></div></div></div></div><div class="progress"></div></main></body></html>

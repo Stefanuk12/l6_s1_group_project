@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>21 Design-led route</title>
+    <link rel="stylesheet" href="slides.css" />
+    <style>
+      /* Core screens: two rows of eight. */
+      .screens {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(8, auto);
+        justify-content: space-between;
+        align-content: start;
+        row-gap: 32px;
+        margin-top: 48px;
+      }
+
+      .screens .phone-stack {
+        height: 292px;
+        border-radius: 20px;
+        box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
+      }
+    </style>
+  </head>
+  <body data-duration="9" style="--duration: 9s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter in" style="--i: 0">
+          <div class="pill">
+            <span class="number">21</span>
+            <span class="name">Stefan</span>
+            <span class="role">Developer</span>
+          </div>
+          <span class="section">Tools and Agile</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body">
+        <h1 class="in" style="--i: 0">Design-led route</h1>
+        <p class="subheading in" style="--i: 1">The entire application as a clickable Figma prototype, with core screens built in code</p>
+        <div class="screens">
+          <div class="phone-stack in" style="--i: 2"><img src="assets/screen-158-2059.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 2"><img src="assets/screen-1-4.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 2"><img src="assets/screen-1-9.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 2"><img src="assets/screen-52-452.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 3"><img src="assets/screen-32-184.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 3"><img src="assets/screen-162-2031.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 3"><img src="assets/screen-59-579.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 3"><img src="assets/screen-60-543.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 4"><img src="assets/screen-60-706.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 4"><img src="assets/screen-64-621.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 4"><img src="assets/screen-376-2570.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 4"><img src="assets/screen-181-2341.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 5"><img src="assets/screen-397-3186.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 5"><img src="assets/screen-142-1947.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 5"><img src="assets/screen-93-2037.png" alt="" /></div>
+          <div class="phone-stack in" style="--i: 5"><img src="assets/screen-773-5353.png" alt="" /></div>
+        </div>
+      </div>
+
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

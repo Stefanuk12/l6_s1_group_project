@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>26 Rules are enforced in the database</title>
+    <link rel="stylesheet" href="slides.css" />
+    <style>
+      /* Only a code block under the title: larger code. */
+      .code-window { width: auto; margin-top: 56px; }
+      .code-window .path { font-size: 28px; }
+      .code-window pre { font-size: 40px; line-height: 1.75; padding: 48px 56px; }
+    </style>
+  </head>
+  <body data-duration="9" style="--duration: 9s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter">
+          <div class="pill">
+            <span class="number">26</span>
+            <span class="name">Stefan</span>
+            <span class="role">Developer</span>
+          </div>
+          <span class="section">Tools and Agile</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body">
+        <h1 class="in" style="--i: 0">Rules are enforced in the database</h1>
+        <p class="subheading in" style="--i: 1">Row-level security happens at the database layer, not just on the interface</p>
+        <div class="code-window in" style="--i: 2">
+          <div class="titlebar">
+            <div class="lights"><span></span><span></span><span></span></div>
+            <div class="path">supabase/migrations/20261028120000_schema.sql</div>
+          </div>
+          <pre><span class="kw">alter table</span> public.opportunities <span class="hl">enable row level security</span>;
+<span class="gap">-- ...</span>
+<span class="kw">create policy</span> <span class="str">"Organisers create"</span> <span class="kw">on</span> public.opportunities
+  <span class="kw">for insert to</span> authenticated
+  <span class="kw">with check</span> (<span class="hl">(select public.is_organiser())</span>);</pre>
+        </div>
+      </div>
+
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>24 Built in code: post a role</title>
+    <link rel="stylesheet" href="slides.css" />
+    <style>
+      /* One line longer than sign up: slightly tighter code. */
+      .code-window pre { font-size: 24px; line-height: 1.45; }
+    </style>
+  </head>
+  <body data-duration="10.8" style="--duration: 10.8s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter">
+          <div class="pill">
+            <span class="number">24</span>
+            <span class="name">Stefan</span>
+            <span class="role">Developer</span>
+          </div>
+          <span class="section">Tools and Agile</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="split">
+          <div>
+            <h1 class="in" style="--i: 0">Built in code: post a role</h1>
+            <p class="subheading in" style="--i: 1">The database only accepts session publishes from organisers</p>
+            <div class="code-window in" style="--i: 2; width: 1070px">
+              <div class="titlebar">
+                <div class="lights"><span></span><span></span><span></span></div>
+                <div class="path">src/lib/queries.ts</div>
+              </div>
+              <pre><span class="kw">const</span> { error } = <span class="kw">await</span> supabase.<span class="fn">from</span>(<span class="str">"opportunities"</span>).<span class="fn">insert</span>({
+  role_type: opportunity.roleType,
+  title: opportunity.title,
+  description: opportunity.description,
+  format: opportunity.format,
+  place: opportunity.place,
+  starts_at: opportunity.startsAt,
+  ends_at: opportunity.endsAt,
+  capacity: opportunity.capacity,
+  status: opportunity.status,
+})
+<span class="kw">if</span> (error) <span class="kw">throw</span> error</pre>
+            </div>
+          </div>
+          <video
+            class="phone in"
+            style="--i: 0; margin-right: 120px"
+            data-start="0.3"
+            src="assets/post-role.webm"
+            muted
+            preload="auto"
+          ></video>
+        </div>
+      </div>
+
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

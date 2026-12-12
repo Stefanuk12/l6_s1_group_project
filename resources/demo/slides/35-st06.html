@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>35 A real walkthrough of ST_06</title><link rel="stylesheet" href="slides.css" /><style>
+/* Token, request | response, then the database check, revealed in order. */
+
+.content-slide h1{font-size:72px}
+.subheading{font-size:32px!important;margin-top:12px!important;white-space:nowrap}
+.ln{display:block;opacity:0;animation:show 1ms linear var(--at) forwards;white-space:pre-wrap;overflow-wrap:break-word}
+@keyframes show{to{opacity:1}}
+.code-window .bad{color:var(--error-text);font-weight:700}
+.lab{display:block;font-family:Inter,sans-serif;font-size:18px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 18px 6px 12px;border-radius:999px;font-family:Inter,sans-serif;font-size:22px;font-weight:800;animation:pop 450ms cubic-bezier(.3,1.4,.5,1) var(--at) both}
+.badge svg{width:22px;height:22px}
+.badge.no{background:var(--error-text);color:#2a0d0d;box-shadow:0 0 28px rgb(248 113 113/.4)}
+.badge.ok{background:var(--accent);color:var(--on-accent);box-shadow:0 0 28px rgb(74 222 128/.35)}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+.code-window{width:100%;min-width:0;margin-top:30px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid pre{font-size:21px;line-height:1.45;padding:20px 28px;margin:0}
+.full{grid-column:1/-1}
+.panel{opacity:0;animation:fade-up 600ms cubic-bezier(.2,.7,.2,1) var(--at) both}
+.resp{box-shadow:inset 0 0 0 2px rgb(248 113 113/.45)}
+.row{display:flex;align-items:center;gap:18px}
+.big{font-family:Inter,sans-serif;font-size:26px;padding:4px 18px;border-radius:999px;background:rgb(74 222 128/.12);border:2px solid rgb(74 222 128/.45);animation:pop 450ms cubic-bezier(.3,1.4,.5,1) var(--at) both}</style></head>
+  <body data-duration="14" style="--duration: 14s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter">
+          <div class="pill">
+            <span class="number">35</span>
+            <span class="name">Ravin</span>
+            <span class="role">Cyber security consultant</span>
+          </div>
+          <span class="section">Evaluation</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body"><h1 class="in" style="--i:0">A real walkthrough of ST_06</h1><p class="subheading in" style="--i:1">A volunteer attempts to send a request to an organiser-only endpoint. The backend denies it.</p><div class="code-window in" style="--i:2"><div class="titlebar"><div class="lights"><span></span><span></span><span></span></div><span class="path">unauthorised access</span></div><div class="grid">
+<pre class="full panel" style="--at:1.6s"><span class="lab">Sign in access token</span>[{&quot;full_name&quot;:&quot;Jane Smith&quot;,<span class="str">&quot;role&quot;:&quot;volunteer&quot;</span>}]</pre>
+<pre class="panel" style="--at:2.6s"><span class="lab">API request</span><span class="ln" style="--at:2.80s"><span class="kw">POST</span> http://127.0.0.1:54321/rest/v1/opportunities</span><span class="ln" style="--at:2.92s"><span class="gap">Authorization:</span> Bearer &lt;Jane&#x27;s token&gt;</span><span class="ln" style="--at:3.04s"> </span><span class="ln" style="--at:3.16s">{&quot;title&quot;:&quot;Fake role&quot;,&quot;role_type&quot;:&quot;admin&quot;,&quot;format&quot;:&quot;remote&quot;,
+ &quot;starts_at&quot;:&quot;2026-12-20T10:00:00Z&quot;,
+ &quot;ends_at&quot;:&quot;2026-12-20T11:00:00Z&quot;,
+ &quot;capacity&quot;:5,&quot;status&quot;:&quot;open&quot;}</span></pre>
+<pre class="panel resp" style="--at:4.4s"><span class="lab">API response</span><span class="ln" style="--at:4.60s">HTTP/1.1 <span class="bad">403 Forbidden</span></span><span class="ln" style="--at:4.72s"> </span><span class="ln" style="--at:4.84s">{&quot;code&quot;:&quot;42501&quot;,&quot;details&quot;:null,&quot;hint&quot;:null,
+ &quot;message&quot;:&quot;<span class="bad">new row violates row-level security policy</span> for table \&quot;opportunities\&quot;&quot;}</span></pre>
+<pre class="full panel" style="--at:6.2s"><span class="lab">Database</span><span class="row">select count(*) from opportunities where title = &#x27;Fake role&#x27;; <span class="gap">→</span> <span class="hl big" style="--at:6.8s">0 rows</span></span></pre>
+</div></div></div><div class="progress"></div></main></body></html>

@@ -1,0 +1,707 @@
+/* Shared look for every demo video slide. Each slide is one 1920x1080 page. */
+@font-face {
+  font-family: "Inter";
+  src: url("assets/inter.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+:root {
+  --bg: #0f2a1d;
+  --card: #163826;
+  --light-bg: #f5f9f4;
+  --text: #f5f9f4;
+  --text-secondary: #cbe0d2;
+  --text-muted: #9db5a5;
+  --accent: #4ade80;
+  --on-accent: #14281d;
+  --control: #5f8f72;
+  --brand: #15803d;
+  --blue: #0369a1;
+  --yellow: #facc15;
+  --error: #dc2626;
+  --error-text: #f87171;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --heat-low: #114427;
+  --heat-mid: #135e30;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  padding: 200px 80px 80px;
+}
+
+/* Header: presenter pill on the left, greyed-out brand on the right. */
+.header {
+  position: absolute;
+  top: 56px;
+  left: 80px;
+  right: 80px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 72px;
+  padding: 0 34px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 2px solid var(--control);
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.pill .number {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pill .name {
+  font-weight: 600;
+}
+
+.pill .name,
+.pill .role {
+  font-weight: 600;
+}
+
+.pill .role {
+  padding-left: 18px;
+  border-left: 2px solid var(--control);
+  line-height: 1.1;
+}
+
+.presenter {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Section name beside the pill, muted. */
+.presenter .section {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.header .brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.header .brand span {
+  color: var(--text-muted);
+}
+
+.header .brand img {
+  width: 48px;
+  height: 48px;
+}
+
+/* Title slide: everything centred, like a standard opening slide. */
+.title-slide {
+  padding: 0;
+}
+
+.title-slide .body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.title-slide .logo {
+  width: 150px;
+  height: 150px;
+}
+
+.title-slide .module {
+  margin-top: 36px;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.title-slide h1 {
+  margin-top: 28px;
+  font-size: 136px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.title-slide .subtitle {
+  margin-top: 28px;
+  font-size: 46px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Entrance animation: add class "in" and set --i for the order (0, 1, 2...). */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.in {
+  animation: fade-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(300ms + var(--i, 0) * 260ms);
+}
+
+/* Progress bar along the bottom edge. Slide length is set on
+   <body data-duration="9" style="--duration: 9s">. */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: var(--card);
+}
+
+.progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  animation: progress var(--duration, 10s) linear both;
+}
+
+/* The bar shows progress through the current section. render.mjs sets
+   --from and --to (0 to 1) from each slide's section and duration. */
+@keyframes progress {
+  from {
+    transform: scaleX(var(--from, 0));
+  }
+  to {
+    transform: scaleX(var(--to, 1));
+  }
+}
+
+/* Content slide: heading and sub heading top left, body underneath. */
+.content-slide h1 {
+  font-size: 80px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.content-slide .subheading {
+  margin-top: 20px;
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.content-slide,
+.content-slide .body {
+  display: flex;
+  flex-direction: column;
+}
+
+.content-slide .body {
+  flex: 1;
+}
+
+/* A row of equal cards filling the rest of a content slide. */
+.card-row {
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 40px;
+  margin-top: 72px;
+}
+
+.card-row .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 44px;
+  padding: 56px;
+  border-radius: 28px;
+  background: var(--card);
+  border: 2px solid var(--control);
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+/* App icon, inlined as SVG so it takes the card's icon colour. */
+.card .icon {
+  width: 104px;
+  height: 104px;
+  color: var(--accent);
+}
+
+/* Problem cards use the yellow accent. */
+.card-row.problems .icon {
+  color: var(--yellow);
+}
+
+/* Pop-in at an exact time: class "pop" with style="--at: 3s". */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pop {
+  animation: pop 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--at, 0s);
+}
+
+/* The body of a slide fades out over the last half second, so one slide
+   hands over to the next. The header, watermark and progress bar stay. */
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.body {
+  animation: fade-out 500ms ease-in both;
+  animation-delay: calc(var(--duration) - 500ms);
+}
+
+/* Two columns: text on the left, a phone screenshot on the right. */
+.split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 96px;
+  align-items: center;
+}
+
+.bullets {
+  margin-top: 56px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 52px;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.phone {
+  height: 800px;
+  border-radius: 48px;
+  border: 2px solid var(--control);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+}
+
+/* Feature list: green icon, bold lead, secondary detail. */
+.features {
+  margin-top: 64px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.features .icon {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  color: var(--accent);
+}
+
+.features .lead {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.features .detail {
+  margin-top: 8px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+
+/* Video in the phone frame. Paused; render.mjs steps it frame by frame. */
+video.phone {
+  display: block;
+  background: var(--bg);
+}
+
+/* Steps that appear in time with the video: style="--at: 3s; --done: 10s".
+   A step appears at --at as the current step (green border) and stays on
+   screen; at --done it settles: border back to normal, number filled in. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 64px;
+  max-width: 1080px;
+}
+
+.steps .step {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 36px 44px;
+  border-radius: 28px;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  animation:
+    fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) both,
+    step-done 500ms ease var(--done, 999s) forwards;
+}
+
+.steps .step .n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  color: var(--accent);
+  font-size: 38px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  animation: step-done-n 500ms ease var(--done, 999s) forwards;
+}
+
+@keyframes step-done {
+  to {
+    border-color: var(--control);
+  }
+}
+
+@keyframes step-done-n {
+  to {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/* An icon in place of a step number. */
+.steps .step .n svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* Screenshots stacked in one phone frame. Each later screen slides in
+   over the one before at its --at time, like a page change in the app. */
+.phone-stack {
+  display: grid;
+  grid-template: 100% / 100%;
+  height: 800px;
+  aspect-ratio: 804 / 1748;
+  overflow: hidden;
+  border-radius: 48px;
+  border: 2px solid var(--control);
+  background: var(--bg);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+}
+
+.phone-stack > * {
+  grid-area: 1 / 1;
+}
+
+.phone-stack img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.phone-stack > * + * {
+  box-shadow: -24px 0 40px rgb(0 0 0 / 0.35);
+  animation: screen-in 600ms cubic-bezier(0.3, 0.7, 0.2, 1) var(--at) both;
+}
+
+@keyframes screen-in {
+  from {
+    /* Far enough out that the edge shadow is hidden too. */
+    transform: translateX(calc(100% + 80px));
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Spotlight over a phone screenshot: dims the screen except one rounded
+   box with a green outline. Its moves are keyed per slide with @keyframes. */
+.phone-stack {
+  position: relative;
+}
+
+/* Spot boxes are placed in screenshot pixels (804 wide) with --x1 --y1
+   --x2 --y2, scaled to the phone, so they line up exactly with cards. */
+@property --x1 { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --y1 { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --x2 { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --y2 { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.phone-stack {
+  container-type: size;
+}
+
+.screen {
+  container-type: inline-size;
+}
+
+.spot.px {
+  --k: calc(100cqw / 804);
+  left: calc(var(--x1) * var(--k));
+  top: calc(var(--y1) * var(--k));
+  width: calc((var(--x2) - var(--x1)) * var(--k));
+  height: calc((var(--y2) - var(--y1)) * var(--k));
+  box-sizing: border-box;
+}
+
+/* Screenshots placed straight in the stack are scaled to cover it, so use
+   the same scale for spots placed there. */
+.phone-stack > .spot.px {
+  --k: max(100cqw / 804, 100cqh / 1748);
+}
+
+.spot {
+  position: absolute;
+  border: 4px solid var(--accent);
+  border-radius: 24px;
+  box-shadow: 0 0 0 2000px rgb(8 24 16 / 0.6);
+  animation: var(--spot) var(--duration) cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+/* A screen taller than the phone that scrolls: style="--scroll: -20%;
+   --scroll-at: 2s" (the move as a share of the screenshot's own height). */
+.screen {
+  position: relative;
+  overflow: hidden;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: scroll 1200ms cubic-bezier(0.45, 0, 0.2, 1) var(--scroll-at, 999s) both;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateY(var(--scroll, 0));
+  }
+}
+
+/* Tap marker matching the app recordings: a see-through yellow dot.
+   Place with left/top (% of the phone) and time with --at. */
+.tap {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: rgb(250 204 21 / 0.55);
+  border: 2px solid rgb(250 204 21 / 0.8);
+  animation: tap 900ms ease-out var(--at) both;
+}
+
+@keyframes tap {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  25%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* Sticky action bar: the bottom strip of the same screenshot, pinned to the
+   bottom of the phone so the page scrolls behind it. Height is the bar's
+   share of a 1748px-tall screen. */
+.screen .bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10.41%;
+  background-position: bottom;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
+
+/* The scrolling page sits in a window that stops at the top of the bar, so
+   the screenshot's own copy of the bar never shows under the pinned one. */
+.screen .viewport {
+  position: absolute;
+  inset: 0 0 10.41% 0;
+  overflow: hidden;
+}
+
+/* A step with a short bold lead and a lighter line under it. */
+.steps .step .detail {
+  margin-top: 6px;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+
+/* Wraps a spot on a screen that slides in, so the outline (and its dimming)
+   fades in just after the page has arrived: --show is when. */
+.spot-in {
+  position: absolute;
+  inset: 0;
+  animation: spot-show 400ms ease var(--show) both;
+}
+
+@keyframes spot-show {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Code shown in a window: traffic-light buttons, the file path as the
+   title, and the code in a dark inset box. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("assets/jetbrains-mono.ttf") format("truetype");
+  font-weight: 100 800;
+}
+
+.code-window {
+  width: fit-content;
+  margin-top: 44px;
+  padding: 0 20px 20px;
+  border-radius: 28px;
+  background: #1f4b33;
+  border: 2px solid var(--control);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+}
+
+.code-window .titlebar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 64px;
+  padding-left: 8px;
+}
+
+.code-window .lights {
+  display: flex;
+  gap: 12px;
+}
+
+.code-window .lights span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--control);
+  opacity: 0.7;
+}
+
+.code-window .path {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.code-window pre {
+  padding: 24px 32px;
+  border-radius: 16px;
+  background: var(--bg);
+  font-family: "JetBrains Mono", monospace;
+  font-variant-ligatures: none;
+  font-size: 25px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Syntax colours. */
+.code-window .kw { color: #93c5fd; }
+.code-window .fn { color: #c4b5fd; }
+.code-window .str { color: #fde68a; }
+.code-window .gap { color: var(--text-muted); }
+.code-window .hl { color: var(--accent); font-weight: 800; }

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>15 Know what to expect</title>
+    <link rel="stylesheet" href="slides.css" />
+    <style>
+      /* Opportunity: When, then Commitment, then Join every week; hidden for
+         the scroll, then Read the volunteer handbook. */
+      @keyframes week-spot {
+        0%, 15% { --x1: 32; --y1: 464; --x2: 772; --y2: 584; border-radius: 8px; opacity: 0; }
+        16.7%, 23.3% { --x1: 32; --y1: 464; --x2: 772; --y2: 584; border-radius: 8px; opacity: 1; }
+        25%, 31.7% { --x1: 32; --y1: 700; --x2: 772; --y2: 820; border-radius: 8px; opacity: 1; }
+        33.3%, 44.2% { --x1: 383; --y1: 1583; --x2: 798; --y2: 1718; border-radius: 20px; opacity: 1; }
+        45.8%, 59.2% { --x1: 383; --y1: 1583; --x2: 798; --y2: 1718; border-radius: 20px; opacity: 0; }
+        59.3% { --x1: 41; --y1: 1096; --x2: 547; --y2: 1175; border-radius: 8px; opacity: 0; }
+        60.8%, 100% { --x1: 41; --y1: 1096; --x2: 547; --y2: 1175; border-radius: 8px; opacity: 1; }
+      }
+    </style>
+  </head>
+  <body data-duration="12" style="--duration: 12s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter">
+          <div class="pill">
+            <span class="number">15</span>
+            <span class="name">Tameem</span>
+            <span class="role">Designer</span>
+          </div>
+          <span class="section">Finding roles and organising</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="split">
+          <div>
+            <h1 class="in" style="--i: 0">Know what to expect</h1>
+            <div class="steps">
+              <p class="step" style="--at: 1.5s; --done: 5.5s">
+                <span class="n"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span> Weekly roles
+              </p>
+              <p class="step" style="--at: 5.5s; --done: 11.2s">
+                <span class="n"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span> The volunteer handbook
+              </p>
+            </div>
+          </div>
+          <div class="phone-stack in" style="--i: 0">
+            <!-- Opportunity: weekly details, scroll, tap Read the volunteer handbook. -->
+            <div class="screen" style="--scroll: -14.23%; --scroll-at: 5.6s">
+              <div class="viewport"><img src="assets/screen-162-2031.png" alt="" /></div>
+              <div class="bar" style="background-image: url(assets/screen-162-2031.png)"></div>
+              <div class="spot px" style="--spot: week-spot"></div>
+              <span class="tap" style="left: 36%; top: 64.9%; --at: 8.3s"></span>
+            </div>
+            <!-- Volunteer handbook. -->
+            <div class="screen" style="--at: 8.8s">
+              <img src="assets/screen-162-2237.png" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>25 The stack explained</title>
+    <link rel="stylesheet" href="slides.css" />
+    <style>
+      /* The stack as four slabs, Design on top down to the Database, built
+         from the bottom up. Each
+         slab has a darker edge underneath so they read as stacked layers. */
+      .layers {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 26px;
+        margin-top: 36px;
+        padding-bottom: 28px;
+      }
+
+      .layer {
+        display: grid;
+        grid-template-columns: 76px 250px 1fr;
+        align-items: center;
+        gap: 32px;
+        padding: 22px 44px;
+        border-radius: 28px;
+        background: var(--shade);
+        border: 2px solid var(--control);
+        box-shadow: 0 10px 0 -2px #0a1c13, 0 20px 36px rgb(0 0 0 / 0.35);
+      }
+
+      .layer .badge {
+        width: 76px;
+        height: 76px;
+        border-radius: 20px;
+        background: var(--accent);
+        color: var(--on-accent);
+        display: grid;
+        place-items: center;
+      }
+
+      .layer .badge svg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .layer .label {
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .layer .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .layer .chip {
+        padding: 4px 22px;
+        border-radius: 999px;
+        border: 2px solid var(--accent);
+        background: rgb(74 222 128 / 0.1);
+        color: var(--accent);
+        font-size: 27px;
+        font-weight: 700;
+      }
+
+      .layer .detail {
+        margin-top: 10px;
+        font-size: 27px;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+    </style>
+  </head>
+  <body data-duration="9" style="--duration: 9s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter">
+          <div class="pill">
+            <span class="number">25</span>
+            <span class="name">Stefan</span>
+            <span class="role">Developer</span>
+          </div>
+          <span class="section">Tools and Agile</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body">
+        <h1 class="in" style="--i: 0">The stack explained</h1>
+        <div class="layers">
+          <div class="layer in" style="--i: 4; --shade: #21513a">
+            <div class="badge"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+            <p class="label">Design</p>
+            <div>
+              <div class="chips"><span class="chip">Figma</span></div>
+              <p class="detail">The whole app as a clickable prototype</p>
+            </div>
+          </div>
+          <div class="layer in" style="--i: 3; --shade: #1c4732">
+            <div class="badge"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+            <p class="label">Frontend</p>
+            <div>
+              <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind</span></div>
+              <p class="detail">Industry standard, experience in another module (KV6025), ready-made Tailwind components</p>
+            </div>
+          </div>
+          <div class="layer in" style="--i: 2; --shade: #183d2b">
+            <div class="badge"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+            <p class="label">Auth</p>
+            <div>
+              <div class="chips"><span class="chip">Supabase Auth</span></div>
+              <p class="detail">Ready-made auth with tested security audits</p>
+            </div>
+          </div>
+          <div class="layer in" style="--i: 1; --shade: #143424">
+            <div class="badge"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></div>
+            <p class="label">Database</p>
+            <div>
+              <div class="chips"><span class="chip">PostgreSQL</span></div>
+              <p class="detail">Relational, with row-level security</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

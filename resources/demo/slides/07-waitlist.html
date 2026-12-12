@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>07 Waitlist</title>
+    <link rel="stylesheet" href="slides.css" />
+    <style>
+      /* Full session: the full note, following the scroll, then Join waitlist. */
+      @keyframes full-spot {
+        0%, 8.9% { --x1: 16; --y1: 976; --x2: 788; --y2: 1077; border-radius: 20px; opacity: 0; }
+        12.2%, 17.8% { --x1: 16; --y1: 976; --x2: 788; --y2: 1077; border-radius: 20px; opacity: 1; }
+        31.1%, 32.2% { --x1: 16; --y1: 601; --x2: 788; --y2: 702; border-radius: 20px; opacity: 1; }
+        35.6%, 100% { --x1: 6; --y1: 1583; --x2: 798; --y2: 1718; border-radius: 20px; opacity: 1; }
+      }
+
+      /* On the waitlist: the confirmation, following the scroll. */
+      @keyframes joined-spot {
+        0%, 62.2% { --x1: 12; --y1: 974; --x2: 792; --y2: 1060; border-radius: 20px; opacity: 1; }
+        75.6%, 100% { --x1: 12; --y1: 611; --x2: 792; --y2: 697; border-radius: 20px; opacity: 1; }
+      }
+    </style>
+  </head>
+  <body data-duration="9" style="--duration: 9s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter">
+          <div class="pill">
+            <span class="number">07</span>
+            <span class="name">Faris</span>
+            <span class="role">Designer</span>
+          </div>
+          <span class="section">Joining, home and invites</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="split">
+          <div>
+            <h1 class="in" style="--i: 0">Session full?</h1>
+            <p class="subheading in" style="--i: 1">Join the waitlist</p>
+          </div>
+          <!-- Screenshots: the waitlist is designed but not built yet. -->
+          <div class="phone-stack in" style="--i: 0">
+            <!-- Opportunity (full): scroll to the bottom, tap Join waitlist. -->
+            <div class="screen" style="--scroll: -17.54%; --scroll-at: 1.6s">
+              <div class="viewport"><img src="assets/screen-93-1418.png" alt="" /></div>
+              <div class="bar" style="background-image: url(assets/screen-93-1418.png)"></div>
+              <div class="spot px" style="--spot: full-spot"></div>
+              <span class="tap" style="left: 50%; top: 93.8%; --at: 3.2s"></span>
+            </div>
+            <!-- You're on the waitlist: scroll to the bottom. -->
+            <div class="screen" style="--at: 4s; --scroll: -17.07%; --scroll-at: 5.6s">
+              <div class="viewport"><img src="assets/screen-106-1889.png" alt="" /></div>
+              <div class="bar" style="background-image: url(assets/screen-106-1889.png)"></div>
+              <div class="spot-in" style="--show: 5.1s"><div class="spot px" style="--spot: joined-spot"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

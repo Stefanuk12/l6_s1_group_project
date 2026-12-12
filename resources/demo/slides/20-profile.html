@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>20 Profile and preferences</title>
+    <link rel="stylesheet" href="slides.css" />
+    <style>
+      /* My profile: Edit. */
+      @keyframes profile-spot {
+        0%, 8.2% { --x1: 696; --y1: 227; --x2: 794; --y2: 295; border-radius: 14px; opacity: 0; }
+        9.4%, 100% { --x1: 696; --y1: 227; --x2: 794; --y2: 295; border-radius: 14px; opacity: 1; }
+      }
+
+      /* Edit profile, after scrolling to Availability: Availability, Time I
+         can give, Take a break; after scrolling to the end, Volunteering
+         with others. */
+      @keyframes edit-spot {
+        0%, 31.8% { --x1: 8; --y1: 459; --x2: 796; --y2: 978; border-radius: 20px; opacity: 0; }
+        33%, 42.4% { --x1: 8; --y1: 459; --x2: 796; --y2: 978; border-radius: 20px; opacity: 1; }
+        44.1%, 56.5% { --x1: 8; --y1: 963; --x2: 796; --y2: 1504; border-radius: 20px; opacity: 1; }
+        58.2%, 70% { --x1: 32; --y1: 1326; --x2: 772; --y2: 1480; border-radius: 8px; opacity: 1; }
+        71.2% { --x1: 32; --y1: 1326; --x2: 772; --y2: 1480; border-radius: 8px; opacity: 0; }
+        71.3%, 77.6% { --x1: 8; --y1: 925; --x2: 796; --y2: 1540; border-radius: 20px; opacity: 0; }
+        79.4%, 100% { --x1: 8; --y1: 925; --x2: 796; --y2: 1540; border-radius: 20px; opacity: 1; }
+      }
+
+      /* Two scrolls: to Availability, then to the end. */
+      .screen.edit img {
+        animation: edit-scroll var(--duration) both;
+      }
+
+      @keyframes edit-scroll {
+        0%, 23.5% { transform: none; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+        30.6%, 70.6% { transform: translateY(-30.19%); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+        77.6%, 100% { transform: translateY(-47.22%); }
+      }
+
+      /* My profile's tab bar. */
+      .screen.profile .bar { height: 10.53%; }
+      .screen.profile .viewport { inset: 0 0 10.53% 0; }
+
+      /* Four points: slightly smaller cards so they all fit. */
+      .steps { gap: 20px; margin-top: 48px; }
+      .steps .step { padding: 26px 40px; font-size: 42px; gap: 30px; }
+      .steps .step .n { width: 66px; height: 66px; }
+    </style>
+  </head>
+  <body data-duration="17" style="--duration: 17s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter">
+          <div class="pill">
+            <span class="number">20</span>
+            <span class="name">Harry</span>
+            <span class="role">Designer</span>
+          </div>
+          <span class="section">Schedule, impact, and profile</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="split">
+          <div>
+            <h1 class="in" style="--i: 0">Profile and preferences</h1>
+            <div class="steps">
+              <p class="step" style="--at: 1.5s; --done: 7.2s">
+                <span class="n"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span> Set your availability
+              </p>
+              <p class="step" style="--at: 7.2s; --done: 9.6s">
+                <span class="n"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span> Work around your schedule
+              </p>
+              <p class="step" style="--at: 9.6s; --done: 12s">
+                <span class="n"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.25 9v6m-4.5 0V9M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span> Take a break at any time
+              </p>
+              <p class="step" style="--at: 12s; --done: 16.2s">
+                <span class="n"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span> Select your pairing preferences
+              </p>
+            </div>
+          </div>
+          <div class="phone-stack in" style="--i: 0">
+            <!-- My profile: tap Edit. -->
+            <div class="screen profile">
+              <div class="viewport"><img src="assets/screen-397-3186.png" alt="" /></div>
+              <div class="bar" style="background-image: url(assets/screen-397-3186.png)"></div>
+              <div class="spot px" style="--spot: profile-spot"></div>
+              <span class="tap" style="left: 92.5%; top: 14.9%; --at: 2.6s"></span>
+            </div>
+            <!-- Edit profile: scroll through the preferences. -->
+            <div class="screen edit" style="--at: 3.1s">
+              <div class="viewport"><img src="assets/screen-142-1947.png" alt="" /></div>
+              <div class="bar" style="background-image: url(assets/screen-142-1947.png)"></div>
+              <div class="spot px" style="--spot: edit-spot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

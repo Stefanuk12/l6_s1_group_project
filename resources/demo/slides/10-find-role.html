@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>10 Find the right role</title>
+    <link rel="stylesheet" href="slides.css" />
+    <style>
+      /* Opportunities: the role chips, then the filter button. */
+      @keyframes opp-spot {
+        0%, 10.9% { --x1: 8; --y1: 326; --x2: 796; --y2: 433; border-radius: 20px; opacity: 0; }
+        13.6%, 32.7% { --x1: 8; --y1: 326; --x2: 796; --y2: 433; border-radius: 20px; opacity: 1; }
+        35.5%, 100% { --x1: 664; --y1: 98; --x2: 791; --y2: 225; border-radius: 40px; opacity: 1; }
+      }
+
+      /* Filters: role type, then when, then time of day. */
+      @keyframes filter-spot {
+        0%, 60% { --x1: 8; --y1: 222; --x2: 796; --y2: 381; border-radius: 20px; opacity: 1; }
+        62.7%, 74.5% { --x1: 8; --y1: 530; --x2: 796; --y2: 689; border-radius: 20px; opacity: 1; }
+        77.3%, 100% { --x1: 8; --y1: 683; --x2: 796; --y2: 1083; border-radius: 20px; opacity: 1; }
+      }
+
+      /* Same page after tapping a chip: swap in place instead of pushing. */
+      .phone-stack > .screen.swap {
+        box-shadow: none;
+        animation: swap-in 300ms ease var(--at) both;
+      }
+
+      @keyframes swap-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .filter-by {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 44px;
+      }
+      .filter-by .label {
+        margin-right: 8px;
+        font-size: 40px;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+      .pill-chip {
+        padding: 14px 34px;
+        border-radius: 999px;
+        border: 2px solid var(--control);
+        background: var(--card);
+        font-size: 40px;
+        font-weight: 600;
+        color: var(--text-muted);
+        animation: chip-on 400ms ease var(--on) forwards;
+      }
+      @keyframes chip-on {
+        to { background: var(--brand); border-color: var(--brand); color: var(--text-primary); }
+      }
+    </style>
+  </head>
+  <body data-duration="11" style="--duration: 11s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter in" style="--i: 0">
+          <div class="pill">
+            <span class="number">10</span>
+            <span class="name">Tameem</span>
+            <span class="role">Designer</span>
+          </div>
+          <span class="section">Finding roles and organising</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="split">
+          <div>
+            <h1 class="in" style="--i: 1">Find the right role for you</h1>
+            <div class="filter-by in" style="--i: 2">
+              <span class="label">Filter by</span>
+              <span class="pill-chip" style="--on: 1.2s">Role type</span>
+              <span class="pill-chip" style="--on: 6.6s">Date</span>
+              <span class="pill-chip" style="--on: 8.2s">Time</span>
+            </div>
+          </div>
+          <div class="phone-stack in" style="--i: 1">
+            <!-- Opportunities: tap Litter picking, then the filter button. -->
+            <div class="screen">
+              <img src="assets/screen-50-339.png" alt="" />
+              <div class="spot px" style="--spot: opp-spot"></div>
+              <span class="tap" style="left: 25.7%; top: 21.7%; --at: 2.2s"></span>
+            </div>
+            <div class="screen swap" style="--at: 2.6s">
+              <img src="assets/screen-300-2767.png" alt="" />
+              <div class="spot-in" style="--show: 3.7s"><div class="spot px" style="--spot: opp-spot"></div></div>
+              <span class="tap" style="left: 90.5%; top: 9.24%; --at: 4.1s"></span>
+            </div>
+            <!-- Filters: role type, when, time of day. -->
+            <div class="screen" style="--at: 4.6s">
+              <img src="assets/screen-50-603.png" alt="" />
+              <div class="spot-in" style="--show: 5.7s"><div class="spot px" style="--spot: filter-spot"></div></div>
+              <span class="tap" style="left: 17%; top: 18.6%; --at: 6.1s"></span>
+              <span class="tap" style="left: 40.4%; top: 18.6%; --at: 6.6s"></span>
+              <span class="tap" style="left: 33.4%; top: 36.2%; --at: 7.4s"></span>
+              <span class="tap" style="left: 11.1%; top: 46.9%; --at: 8.8s"></span>
+              <span class="tap" style="left: 11.1%; top: 56.95%; --at: 9.3s"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

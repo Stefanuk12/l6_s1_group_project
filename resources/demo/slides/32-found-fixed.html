@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>32 Found. Fixed. Retested.</title>
+    <link rel="stylesheet" href="slides.css" />
+    <style>
+      .found { --c: #f87171; --cbg: rgb(248 113 113 / 0.12); --cb: rgb(248 113 113 / 0.45); }
+      .changed { --c: #fbbf24; --cbg: rgb(251 191 36 / 0.12); --cb: rgb(251 191 36 / 0.45); }
+      .retested { --c: var(--accent); --cbg: rgb(74 222 128 / 0.14); --cb: rgb(74 222 128 / 0.45); }
+
+      .lead { margin-top: 20px; font-size: 36px; font-weight: 500; line-height: 1.35; color: var(--text-secondary); max-width: 1500px; }
+      .lead b { color: var(--text); font-weight: 700; }
+
+      /* Found, changed, retested: a spine running red to amber to green,
+         drawing down as each row comes in. */
+      .tl { position: relative; display: grid; gap: 44px; margin-top: 64px; }
+      .spine {
+        position: absolute; left: 38px; top: 44px; bottom: 44px; width: 4px; border-radius: 2px;
+        background: linear-gradient(180deg, #f87171, #fbbf24, var(--accent));
+        transform: scaleY(0); transform-origin: top;
+        animation: spine 2800ms cubic-bezier(0.45, 0, 0.2, 1) 1.4s forwards;
+      }
+      @keyframes spine { to { transform: scaleY(1); } }
+
+      .row {
+        position: relative; display: grid; grid-template-columns: 80px 480px 1fr; align-items: center; gap: 36px;
+        animation: fade-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) both;
+      }
+      .ic {
+        width: 80px; height: 80px; border-radius: 24px; display: grid; place-items: center;
+        background: color-mix(in srgb, var(--c) 16%, var(--bg)); border: 2px solid var(--cb); color: var(--c);
+        box-shadow: 0 0 0 10px var(--bg), 0 0 36px color-mix(in srgb, var(--c) 30%, transparent);
+      }
+      .ic svg { width: 42px; height: 42px; }
+      .label { font-size: 24px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); }
+      .what h2 { margin-top: 6px; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+      .row p {
+        position: relative; padding: 28px 36px 28px 40px; border-radius: 24px;
+        background: linear-gradient(90deg, var(--cbg), var(--card) 40%);
+        border: 2px solid var(--cb); overflow: hidden;
+        font-size: 30px; line-height: 1.4; color: var(--text-secondary);
+        box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
+      }
+      .row p::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c); }
+      code {
+        font-family: "JetBrains Mono", monospace; font-size: 0.9em; padding: 2px 12px; border-radius: 10px;
+        background: var(--bg); border: 2px solid rgb(248 113 113 / 0.5); color: #fca5a5; white-space: nowrap;
+      }
+    </style></head>
+  <body data-duration="12" style="--duration: 12s">
+    <main class="slide content-slide">
+      <header class="header">
+        <div class="presenter">
+          <div class="pill">
+            <span class="number">32</span>
+            <span class="name">Ravin</span>
+            <span class="role">Cyber security consultant</span>
+          </div>
+          <span class="section">Evaluation</span>
+        </div>
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" />
+          <span>Newcastle Clean Up</span>
+        </div>
+      </header>
+
+      <div class="body"><h1 class="in" style="--i: 0">Found. Fixed. Retested.</h1><p class="lead in" style="--i: 1">Our testing showed that <b>the server allowed weak passwords</b>, only the <b>interface</b> was checking them</p><div class="tl"><span class="spine"></span><div class="row found" style="--at: 1.2s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg></span><div class="what"><div class="label">Found</div><h2>Weak password allowed</h2></div><p>A sign-up request with a password of <code>abcdefgh</code> created an account</p></div><div class="row changed" style="--at: 2.6s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><div class="what"><div class="label">Changed</div><h2>Server enforced rules</h2></div><p>A checklist and errors for when a password did not include uppercase and lowercase characters with numbers and symbols</p></div><div class="row retested" style="--at: 4.0s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span><div class="what"><div class="label">Retested</div><h2>Checked on every push</h2></div><p>GitHub Actions CI tests the server with a weak sign-up, expecting refusal</p></div></div></div><div class="progress"></div></main></body></html>
