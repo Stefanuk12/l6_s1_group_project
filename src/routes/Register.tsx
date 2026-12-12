@@ -8,7 +8,7 @@ import { AuthHeader } from "@/components/AuthHeader"
 import { buttonClass, linkClass } from "@/components/styles"
 import { Field, PasswordField } from "@/components/Field"
 import { supabase } from "@/lib/supabase"
-import { isValidEmail, meetsPasswordRules, passwordRules } from "@/lib/helpers"
+import { isValidEmail, meetsPasswordRules, passwordRules, welcomeFlag } from "@/lib/helpers"
 
 type Errors = { fullName?: string; email?: string; password?: string; confirm?: string; form?: string }
 
@@ -50,15 +50,17 @@ export function Register() {
     }
 
     setSubmitting(true)
+    sessionStorage.setItem(welcomeFlag, "1")
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
         data: { full_name: fullName.trim() },
-        emailRedirectTo: `${window.location.origin}/start`,
+        emailRedirectTo: `${window.location.origin}/welcome`,
       },
     })
     setSubmitting(false)
+    if (error || !data.session) sessionStorage.removeItem(welcomeFlag)
 
     // extra checks to prevent user enumeration
     if (

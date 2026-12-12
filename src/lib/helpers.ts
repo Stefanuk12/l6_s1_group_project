@@ -78,6 +78,19 @@ export const roleTypeLabels: Record<RoleType, string> = {
   fundraising: "Fundraising",
 }
 
+export const roleTypeDescriptions: Record<RoleType, string> = {
+  litter_picking: "Beach, park and street clean-ups",
+  admin: "Rotas, emails and records, often remote",
+  events: "Help run community days and galas",
+  fundraising: "Collections, sponsorship and donations",
+}
+
+export function toggled<T>(items: readonly T[], item: T) {
+  return items.includes(item) ? items.filter((other) => other !== item) : [...items, item]
+}
+
+export const welcomeFlag = "show-welcome"
+
 export function opportunityBadge(
   opportunity: { status: OpportunityStatus; capacity: number },
   filled: number,

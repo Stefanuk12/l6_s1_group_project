@@ -4,6 +4,7 @@ import { LoadError } from "@/components/LoadError"
 import { Loading } from "@/components/Loading"
 import { useIdleSignOut } from "@/lib/idle-sign-out"
 import { useAuth } from "@/lib/auth-context"
+import { welcomeFlag } from "@/lib/helpers"
 import { useMyProfile } from "@/lib/queries"
 
 /**
@@ -50,6 +51,7 @@ export function RequireOrganiser() {
 /** Where to land after signing in. todo OPP-1. */
 export function StartRedirect() {
   const { data: profile } = useMyProfile()
+  if (sessionStorage.getItem(welcomeFlag)) return <Navigate to="/welcome" replace />
   return <Navigate to={profile?.role === "organiser" ? "/organise" : "/profile"} replace />
 }
 

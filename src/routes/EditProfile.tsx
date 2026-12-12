@@ -14,7 +14,7 @@ import { SearchField } from "@/components/SearchField"
 import { SectionHeading } from "@/components/SectionHeading"
 import { StepperRow } from "@/components/StepperRow"
 import { buttonClass, cardClass, pushedPageClass } from "@/components/styles"
-import { areas, roleTypeLabels, type RoleType } from "@/lib/helpers"
+import { areas, roleTypeLabels, toggled, type RoleType } from "@/lib/helpers"
 import { useProfileDetails, useSaveProfile, useSkills, type ProfileEdits } from "@/lib/queries"
 
 type ProfileData = NonNullable<ReturnType<typeof useProfileDetails>["data"]>
@@ -219,14 +219,14 @@ function EditProfileForm({ profile, skills }: { profile: ProfileData; skills: Sk
 }
 
 /**
- * A step within "Edit profile", so unsaved changes are kept.
+ * A step within "Edit profile" and the welcome step, so unsaved changes are kept.
  *
  * **Tailwind Plus**: none
  *
  * **Figma**
  * - [Registration- add skills](https://www.figma.com/design/PKAjjFy530c7TvypjuVWU1/Main-Design?node-id=120-2442)
  */
-function AddSkills({
+export function AddSkills({
   skills,
   selected,
   onToggle,
@@ -304,8 +304,4 @@ function CheckList<T extends string>({
       onChange={() => onChange(toggled(selected, item))}
     />
   ))
-}
-
-function toggled<T>(items: readonly T[], item: T) {
-  return items.includes(item) ? items.filter((other) => other !== item) : [...items, item]
 }

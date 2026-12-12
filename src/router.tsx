@@ -8,6 +8,7 @@ import { Organise } from "./routes/Organise"
 import { PostRole } from "./routes/PostRole"
 import { Profile } from "./routes/Profile"
 import { Register } from "./routes/Register"
+import { Welcome } from "./routes/Welcome"
 
 export const router = createBrowserRouter([
   {
@@ -25,6 +26,7 @@ export const router = createBrowserRouter([
     element: <RequireAuth />,
     children: [
       { path: "/start", element: <StartRedirect /> },
+      { path: "/welcome", element: <Welcome /> },
       {
         element: <AppLayout pushed />,
         children: [
