@@ -10,6 +10,7 @@
     "supabase/**",
     "docs/**",
     "challenges/**",
+    "resources/**",
     "**/*.md"
   ]
 }

@@ -14,5 +14,5 @@
       "rules": { "react/only-export-components": "off" }
     }
   ],
-  "ignorePatterns": ["dist", "src/lib/database.types.ts"]
+  "ignorePatterns": ["dist", "src/lib/database.types.ts", "resources"]
 }
