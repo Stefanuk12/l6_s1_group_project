@@ -7,23 +7,63 @@
     <style>
       /* Organise, scrolled to Organiser tools: Attendance. */
       @keyframes tools-spot {
-        0%, 13.3% { --x1: 32; --y1: 1396; --x2: 772; --y2: 1528; border-radius: 8px; opacity: 0; }
-        15.3%, 100% { --x1: 32; --y1: 1396; --x2: 772; --y2: 1528; border-radius: 8px; opacity: 1; }
+        0%,
+        13.3% {
+          --x1: 32;
+          --y1: 1396;
+          --x2: 772;
+          --y2: 1528;
+          border-radius: 8px;
+          opacity: 0;
+        }
+        15.3%,
+        100% {
+          --x1: 32;
+          --y1: 1396;
+          --x2: 772;
+          --y2: 1528;
+          border-radius: 8px;
+          opacity: 1;
+        }
       }
 
       /* Attendance: the Tynemouth session. */
       @keyframes attend-spot {
-        0%, 100% { --x1: 32; --y1: 557; --x2: 772; --y2: 689; border-radius: 8px; opacity: 1; }
+        0%,
+        100% {
+          --x1: 32;
+          --y1: 557;
+          --x2: 772;
+          --y2: 689;
+          border-radius: 8px;
+          opacity: 1;
+        }
       }
 
       /* Manage (completed): Say thanks. */
       @keyframes done-spot {
-        0%, 100% { --x1: 383; --y1: 1569; --x2: 798; --y2: 1709; border-radius: 20px; opacity: 1; }
+        0%,
+        100% {
+          --x1: 383;
+          --y1: 1569;
+          --x2: 798;
+          --y2: 1709;
+          border-radius: 20px;
+          opacity: 1;
+        }
       }
 
       /* Say thanks: Send thanks. */
       @keyframes thanks-spot {
-        0%, 100% { --x1: 6; --y1: 1569; --x2: 798; --y2: 1709; border-radius: 20px; opacity: 1; }
+        0%,
+        100% {
+          --x1: 6;
+          --y1: 1569;
+          --x2: 798;
+          --y2: 1709;
+          border-radius: 20px;
+          opacity: 1;
+        }
       }
     </style>
   </head>
@@ -50,10 +90,33 @@
             <h1 class="in" style="--i: 0">After the session</h1>
             <div class="steps">
               <p class="step" style="--at: 1.5s; --done: 6.7s">
-                <span class="n"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span> Organisers can view attendance
+                <span class="n"
+                  ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+                Organisers can view attendance
               </p>
               <p class="step" style="--at: 6.7s; --done: 14.2s">
-                <span class="n"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"> <g> <path d="M3 4C2.46957 4 1.96086 4.21071 1.58579 4.58579C1.21071 4.96086 1 5.46957 1 6V7.161L9.441 11.382C9.61456 11.4688 9.80595 11.514 10 11.514C10.194 11.514 10.3854 11.4688 10.559 11.382L19 7.162V6C19 5.46957 18.7893 4.96086 18.4142 4.58579C18.0391 4.21071 17.5304 4 17 4H3Z" fill="currentColor"/> <path d="M19 8.839L11.23 12.724C10.8481 12.915 10.427 13.0144 10 13.0144C9.57301 13.0144 9.1519 12.915 8.77 12.724L1 8.839V14C1 14.5304 1.21071 15.0391 1.58579 15.4142C1.96086 15.7893 2.46957 16 3 16H17C17.5304 16 18.0391 15.7893 18.4142 15.4142C18.7893 15.0391 19 14.5304 19 14V8.839Z" fill="currentColor"/> </g> </svg></span> Send thanks to volunteers
+                <span class="n"
+                  ><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                      <path
+                        d="M3 4C2.46957 4 1.96086 4.21071 1.58579 4.58579C1.21071 4.96086 1 5.46957 1 6V7.161L9.441 11.382C9.61456 11.4688 9.80595 11.514 10 11.514C10.194 11.514 10.3854 11.4688 10.559 11.382L19 7.162V6C19 5.46957 18.7893 4.96086 18.4142 4.58579C18.0391 4.21071 17.5304 4 17 4H3Z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M19 8.839L11.23 12.724C10.8481 12.915 10.427 13.0144 10 13.0144C9.57301 13.0144 9.1519 12.915 8.77 12.724L1 8.839V14C1 14.5304 1.21071 15.0391 1.58579 15.4142C1.96086 15.7893 2.46957 16 3 16H17C17.5304 16 18.0391 15.7893 18.4142 15.4142C18.7893 15.0391 19 14.5304 19 14V8.839Z"
+                        fill="currentColor"
+                      />
+                    </g></svg
+                ></span>
+                Send thanks to volunteers
               </p>
             </div>
           </div>
@@ -80,7 +143,7 @@
             <!-- Say thanks to everyone who came, then Send thanks. -->
             <div class="screen" style="--at: 9.9s">
               <img src="assets/screen-162-2373.png" alt="" />
-              <div class="spot-in" style="--show: 11.0s"><div class="spot px" style="--spot: thanks-spot"></div></div>
+              <div class="spot-in" style="--show: 11s"><div class="spot px" style="--spot: thanks-spot"></div></div>
               <span class="tap" style="left: 50%; top: 93.8%; --at: 13.1s"></span>
             </div>
           </div>

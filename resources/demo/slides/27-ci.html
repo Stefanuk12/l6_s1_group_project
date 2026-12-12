@@ -5,21 +5,106 @@
     <title>27 GitHub Actions runs CI on every push</title>
     <link rel="stylesheet" href="slides.css" />
     <style>
-@keyframes tick-on { to { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } }
-@keyframes fill { to { transform: scaleX(1); } }
-@keyframes fill-y { to { transform: scaleY(1); } }
+      @keyframes tick-on {
+        to {
+          background: var(--accent);
+          border-color: var(--accent);
+          color: var(--on-accent);
+        }
+      }
+      @keyframes fill {
+        to {
+          transform: scaleX(1);
+        }
+      }
+      @keyframes fill-y {
+        to {
+          transform: scaleY(1);
+        }
+      }
 
-.rows { display: grid; gap: 72px; margin-top: 88px; }
-.job-name { display: flex; align-items: center; gap: 20px; font-size: 40px; font-weight: 700; margin-bottom: 28px; }
-.job-name .ic { width: 60px; height: 60px; border-radius: 18px; border: 3px solid var(--control); color: var(--control); display: grid; place-items: center; animation: tick-on 300ms ease var(--at) forwards; }
-.job-name .ic svg { width: 32px; }
-.track { position: relative; display: flex; width: fit-content; gap: 40px; }
-.track::before, .track::after { content: ""; position: absolute; left: 40px; right: 40px; top: 50%; height: 4px; margin-top: -2px; background: var(--control); opacity: .5; }
-.track::after { background: var(--accent); opacity: 1; transform: scaleX(0); transform-origin: left; animation: fill var(--len) linear var(--start) forwards; right: var(--r, 40px); }
-.step { position: relative; z-index: 1; flex: none; display: flex; align-items: center; gap: 18px; padding: 22px 34px 22px 24px; border-radius: 999px; background: var(--card); border: 2px solid var(--control); font-size: 32px; font-weight: 600; color: var(--text-secondary); box-shadow: 0 16px 40px rgb(0 0 0 / .3); }
-.step .ic { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--control); color: transparent; display: grid; place-items: center; animation: tick-on 300ms ease var(--at) forwards; }
-.step .ic svg { width: 26px; }
-</style>
+      .rows {
+        display: grid;
+        gap: 72px;
+        margin-top: 88px;
+      }
+      .job-name {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 28px;
+      }
+      .job-name .ic {
+        width: 60px;
+        height: 60px;
+        border-radius: 18px;
+        border: 3px solid var(--control);
+        color: var(--control);
+        display: grid;
+        place-items: center;
+        animation: tick-on 300ms ease var(--at) forwards;
+      }
+      .job-name .ic svg {
+        width: 32px;
+      }
+      .track {
+        position: relative;
+        display: flex;
+        width: fit-content;
+        gap: 40px;
+      }
+      .track::before,
+      .track::after {
+        content: "";
+        position: absolute;
+        left: 40px;
+        right: 40px;
+        top: 50%;
+        height: 4px;
+        margin-top: -2px;
+        background: var(--control);
+        opacity: 0.5;
+      }
+      .track::after {
+        background: var(--accent);
+        opacity: 1;
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: fill var(--len) linear var(--start) forwards;
+        right: var(--r, 40px);
+      }
+      .step {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 34px 22px 24px;
+        border-radius: 999px;
+        background: var(--card);
+        border: 2px solid var(--control);
+        font-size: 32px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        box-shadow: 0 16px 40px rgb(0 0 0 / 0.3);
+      }
+      .step .ic {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 3px solid var(--control);
+        color: transparent;
+        display: grid;
+        place-items: center;
+        animation: tick-on 300ms ease var(--at) forwards;
+      }
+      .step .ic svg {
+        width: 26px;
+      }
+    </style>
   </head>
   <body data-duration="9" style="--duration: 9s">
     <main class="slide content-slide">
@@ -38,4 +123,144 @@
         </div>
       </header>
 
-      <div class="body"><h1 class="in" style="--i: 0">GitHub Actions runs CI on every push</h1><div class="rows"><div class="in" style="--i:1"><div class="job-name"><span class="ic" style="--at:4.10s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>Lints, types, tests, and builds</div><div class="track" style="--start:1.60s;--len:2.20s"><div class="step"><span class="ic" style="--at:1.60s"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.75 6 6 9-13.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lint</div><div class="step"><span class="ic" style="--at:2.15s"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.75 6 6 9-13.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Formatting</div><div class="step"><span class="ic" style="--at:2.70s"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.75 6 6 9-13.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Type check</div><div class="step"><span class="ic" style="--at:3.25s"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.75 6 6 9-13.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Unit + component tests</div><div class="step"><span class="ic" style="--at:3.80s"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.75 6 6 9-13.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Prod build</div></div></div><div class="in" style="--i:2"><div class="job-name"><span class="ic" style="--at:3.40s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>Migrations, RLS, auth rules</div><div class="track" style="--start:2.00s;--len:1.10s"><div class="step"><span class="ic" style="--at:2.00s"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.75 6 6 9-13.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SQL lint</div><div class="step"><span class="ic" style="--at:2.55s"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.75 6 6 9-13.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>DB lint</div><div class="step"><span class="ic" style="--at:3.10s"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.75 6 6 9-13.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>DB tests via pgTAP</div></div></div></div></div><div class="progress"></div></main></body></html>
+      <div class="body">
+        <h1 class="in" style="--i: 0">GitHub Actions runs CI on every push</h1>
+        <div class="rows">
+          <div class="in" style="--i: 1">
+            <div class="job-name">
+              <span class="ic" style="--at: 4.1s"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /></svg></span
+              >Lints, types, tests, and builds
+            </div>
+            <div class="track" style="--start: 1.6s; --len: 2.2s">
+              <div class="step">
+                <span class="ic" style="--at: 1.6s"
+                  ><svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="m4.5 12.75 6 6 9-13.5"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+                >Lint
+              </div>
+              <div class="step">
+                <span class="ic" style="--at: 2.15s"
+                  ><svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="m4.5 12.75 6 6 9-13.5"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+                >Formatting
+              </div>
+              <div class="step">
+                <span class="ic" style="--at: 2.7s"
+                  ><svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="m4.5 12.75 6 6 9-13.5"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+                >Type check
+              </div>
+              <div class="step">
+                <span class="ic" style="--at: 3.25s"
+                  ><svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="m4.5 12.75 6 6 9-13.5"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+                >Unit + component tests
+              </div>
+              <div class="step">
+                <span class="ic" style="--at: 3.8s"
+                  ><svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="m4.5 12.75 6 6 9-13.5"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+                >Prod build
+              </div>
+            </div>
+          </div>
+          <div class="in" style="--i: 2">
+            <div class="job-name">
+              <span class="ic" style="--at: 3.4s"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" /></svg></span
+              >Migrations, RLS, auth rules
+            </div>
+            <div class="track" style="--start: 2s; --len: 1.1s">
+              <div class="step">
+                <span class="ic" style="--at: 2s"
+                  ><svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="m4.5 12.75 6 6 9-13.5"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+                >SQL lint
+              </div>
+              <div class="step">
+                <span class="ic" style="--at: 2.55s"
+                  ><svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="m4.5 12.75 6 6 9-13.5"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+                >DB lint
+              </div>
+              <div class="step">
+                <span class="ic" style="--at: 3.1s"
+                  ><svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="m4.5 12.75 6 6 9-13.5"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></span
+                >DB tests via pgTAP
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

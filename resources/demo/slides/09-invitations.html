@@ -8,21 +8,69 @@
       /* Notifications: the Today list, kept on through the tap so the
          dimming never flickers off between screens. */
       @keyframes notify-spot {
-        0%, 12% { --x1: 8; --y1: 323; --x2: 796; --y2: 1093; border-radius: 20px; opacity: 0; }
-        15%, 100% { --x1: 8; --y1: 323; --x2: 796; --y2: 1093; border-radius: 20px; opacity: 1; }
+        0%,
+        12% {
+          --x1: 8;
+          --y1: 323;
+          --x2: 796;
+          --y2: 1093;
+          border-radius: 20px;
+          opacity: 0;
+        }
+        15%,
+        100% {
+          --x1: 8;
+          --y1: 323;
+          --x2: 796;
+          --y2: 1093;
+          border-radius: 20px;
+          opacity: 1;
+        }
       }
 
       /* Invitation: on Why you as it slides in, then the Decline / Accept
          bar, then Accept. */
       @keyframes invitation-spot {
-        0%, 56% { --x1: 32; --y1: 930; --x2: 772; --y2: 1182; border-radius: 8px; opacity: 1; }
-        60%, 66% { --x1: 3; --y1: 1569; --x2: 801; --y2: 1709; border-radius: 20px; opacity: 1; }
-        69%, 100% { --x1: 383; --y1: 1569; --x2: 801; --y2: 1709; border-radius: 20px; opacity: 1; }
+        0%,
+        56% {
+          --x1: 32;
+          --y1: 930;
+          --x2: 772;
+          --y2: 1182;
+          border-radius: 8px;
+          opacity: 1;
+        }
+        60%,
+        66% {
+          --x1: 3;
+          --y1: 1569;
+          --x2: 801;
+          --y2: 1709;
+          border-radius: 20px;
+          opacity: 1;
+        }
+        69%,
+        100% {
+          --x1: 383;
+          --y1: 1569;
+          --x2: 801;
+          --y2: 1709;
+          border-radius: 20px;
+          opacity: 1;
+        }
       }
 
       /* My schedule: the session just accepted, on as it slides in. */
       @keyframes schedule-spot {
-        0%, 100% { --x1: 18; --y1: 740; --x2: 786; --y2: 956; border-radius: 14px; opacity: 1; }
+        0%,
+        100% {
+          --x1: 18;
+          --y1: 740;
+          --x2: 786;
+          --y2: 956;
+          border-radius: 14px;
+          opacity: 1;
+        }
       }
     </style>
   </head>
@@ -49,17 +97,51 @@
             <h1 class="in" style="--i: 0">Invitations and updates</h1>
             <div class="steps">
               <p class="step" style="--at: 1.2s; --done: 3s">
-                <span class="n"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <g> <path d="M9.143 17.082C11.041 17.3071 12.959 17.3071 14.857 17.082C16.7202 16.8614 18.5509 16.4217 20.311 15.772C18.8204 14.1208 17.9967 11.9745 18 9.75V9C18 7.4087 17.3679 5.88258 16.2426 4.75736C15.1174 3.63214 13.5913 3 12 3C10.4087 3 8.88258 3.63214 7.75736 4.75736C6.63214 5.88258 6 7.4087 6 9V9.75C6.00302 11.9746 5.17899 14.121 3.688 15.772C5.421 16.412 7.248 16.857 9.143 17.082ZM14.857 17.082C15.0011 17.5319 15.0369 18.0094 14.9616 18.4757C14.8862 18.942 14.7018 19.384 14.4234 19.7656C14.1449 20.1472 13.7803 20.4576 13.3592 20.6716C12.9381 20.8856 12.4724 20.9972 12 20.9972C11.5276 20.9972 11.0619 20.8856 10.6408 20.6716C10.2197 20.4576 9.85507 20.1472 9.57662 19.7656C9.29817 19.384 9.11376 18.942 9.03841 18.4757C8.96306 18.0094 8.9989 17.5319 9.143 17.082" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/> </g> </svg></span>
+                <span class="n"
+                  ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                      <path
+                        d="M9.143 17.082C11.041 17.3071 12.959 17.3071 14.857 17.082C16.7202 16.8614 18.5509 16.4217 20.311 15.772C18.8204 14.1208 17.9967 11.9745 18 9.75V9C18 7.4087 17.3679 5.88258 16.2426 4.75736C15.1174 3.63214 13.5913 3 12 3C10.4087 3 8.88258 3.63214 7.75736 4.75736C6.63214 5.88258 6 7.4087 6 9V9.75C6.00302 11.9746 5.17899 14.121 3.688 15.772C5.421 16.412 7.248 16.857 9.143 17.082ZM14.857 17.082C15.0011 17.5319 15.0369 18.0094 14.9616 18.4757C14.8862 18.942 14.7018 19.384 14.4234 19.7656C14.1449 20.1472 13.7803 20.4576 13.3592 20.6716C12.9381 20.8856 12.4724 20.9972 12 20.9972C11.5276 20.9972 11.0619 20.8856 10.6408 20.6716C10.2197 20.4576 9.85507 20.1472 9.57662 19.7656C9.29817 19.384 9.11376 18.942 9.03841 18.4757C8.96306 18.0094 8.9989 17.5319 9.143 17.082"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke="currentColor"
+                      />
+                    </g></svg
+                ></span>
                 <span>
                   Updates from organisers
                   <span class="detail" style="display: block">Show in the notification centre</span>
                 </span>
               </p>
               <p class="step" style="--at: 3s; --done: 5.6s">
-                <span class="n"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"> <g> <path d="M3 4C2.46957 4 1.96086 4.21071 1.58579 4.58579C1.21071 4.96086 1 5.46957 1 6V7.161L9.441 11.382C9.61456 11.4688 9.80595 11.514 10 11.514C10.194 11.514 10.3854 11.4688 10.559 11.382L19 7.162V6C19 5.46957 18.7893 4.96086 18.4142 4.58579C18.0391 4.21071 17.5304 4 17 4H3Z" fill="currentColor"/> <path d="M19 8.839L11.23 12.724C10.8481 12.915 10.427 13.0144 10 13.0144C9.57301 13.0144 9.1519 12.915 8.77 12.724L1 8.839V14C1 14.5304 1.21071 15.0391 1.58579 15.4142C1.96086 15.7893 2.46957 16 3 16H17C17.5304 16 18.0391 15.7893 18.4142 15.4142C18.7893 15.0391 19 14.5304 19 14V8.839Z" fill="currentColor"/> </g> </svg></span> The invitation explains &lsquo;why you&rsquo;
+                <span class="n"
+                  ><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                      <path
+                        d="M3 4C2.46957 4 1.96086 4.21071 1.58579 4.58579C1.21071 4.96086 1 5.46957 1 6V7.161L9.441 11.382C9.61456 11.4688 9.80595 11.514 10 11.514C10.194 11.514 10.3854 11.4688 10.559 11.382L19 7.162V6C19 5.46957 18.7893 4.96086 18.4142 4.58579C18.0391 4.21071 17.5304 4 17 4H3Z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M19 8.839L11.23 12.724C10.8481 12.915 10.427 13.0144 10 13.0144C9.57301 13.0144 9.1519 12.915 8.77 12.724L1 8.839V14C1 14.5304 1.21071 15.0391 1.58579 15.4142C1.96086 15.7893 2.46957 16 3 16H17C17.5304 16 18.0391 15.7893 18.4142 15.4142C18.7893 15.0391 19 14.5304 19 14V8.839Z"
+                        fill="currentColor"
+                      />
+                    </g></svg
+                ></span>
+                The invitation explains &lsquo;why you&rsquo;
               </p>
               <p class="step" style="--at: 5.6s; --done: 8.2s">
-                <span class="n"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </svg></span> Accept or decline
+                <span class="n"
+                  ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+                Accept or decline
               </p>
             </div>
           </div>
@@ -71,7 +153,9 @@
             <!-- Invitation: why you, then tap Accept. -->
             <div class="screen" style="--at: 3s">
               <img src="assets/screen-87-1345.png" alt="" />
-              <div class="spot-in" style="--show: 4.1s"><div class="spot px" style="--spot: invitation-spot"></div></div>
+              <div class="spot-in" style="--show: 4.1s">
+                <div class="spot px" style="--spot: invitation-spot"></div>
+              </div>
               <span class="tap" style="left: 73.4%; top: 93.8%; --at: 7s"></span>
             </div>
             <!-- My schedule: Tynemouth beach clean is now on it. -->

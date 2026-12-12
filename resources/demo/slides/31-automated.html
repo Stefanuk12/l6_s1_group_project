@@ -7,48 +7,389 @@
     <style>
       /* Checks as chips, then the database tests printing out one line at
          a time, with a progress line counting the passes. */
-      .label { font-size: 24px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-      .runs { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px; }
-      .runs .label { flex-basis: 100%; margin-bottom: 4px; }
+      .label {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .runs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 28px;
+        margin-top: 28px;
+      }
+      .runs .label {
+        flex-basis: 100%;
+        margin-bottom: 4px;
+      }
       .chip {
-        display: flex; align-items: center; gap: 12px; padding: 10px 24px 10px 10px;
-        border-radius: 999px; background: rgb(74 222 128 / 0.1); border: 2px solid rgb(74 222 128 / 0.35);
-        font-size: 24px; font-weight: 600; color: var(--text-secondary); white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 24px 10px 10px;
+        border-radius: 999px;
+        background: rgb(74 222 128 / 0.1);
+        border: 2px solid rgb(74 222 128 / 0.35);
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        white-space: nowrap;
         animation: fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) both;
       }
-      .chip i { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
-      .chip svg { width: 22px; }
+      .chip i {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--on-accent);
+        display: grid;
+        place-items: center;
+      }
+      .chip svg {
+        width: 22px;
+      }
 
-      .term { width: auto; margin-top: 26px; }
-      .term pre { font-size: 17px; line-height: 1.36; padding: 16px 32px; white-space: pre; }
-      .term pre .ok { color: var(--accent); font-weight: 700; }
-      .ln { display: block; opacity: 0; animation: show 1ms linear var(--at) forwards; }
-      @keyframes show { to { opacity: 1; } }
-      .cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.2em; background: var(--accent); animation: blink 1s steps(1) 4; }
-      @keyframes blink { 50% { opacity: 0; } }
+      .term {
+        width: auto;
+        margin-top: 26px;
+      }
+      .term pre {
+        font-size: 17px;
+        line-height: 1.36;
+        padding: 16px 32px;
+        white-space: pre;
+      }
+      .term pre .ok {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .ln {
+        display: block;
+        opacity: 0;
+        animation: show 1ms linear var(--at) forwards;
+      }
+      @keyframes show {
+        to {
+          opacity: 1;
+        }
+      }
+      .cursor {
+        display: inline-block;
+        width: 0.6em;
+        height: 1.1em;
+        vertical-align: -0.2em;
+        background: var(--accent);
+        animation: blink 1s steps(1) 4;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
 
       /* Progress line under the output. */
-      @property --n { syntax: "<integer>"; inherits: true; initial-value: 0; }
-      .run { display: flex; align-items: center; gap: 24px; padding: 16px 12px 0; }
-      .track { flex: 1; height: 8px; border-radius: 4px; background: rgb(95 143 114 / 0.35); overflow: hidden; }
-      .fill { height: 100%; background: var(--accent); transform-origin: left; box-shadow: 0 0 16px rgb(74 222 128 / 0.6); animation: tests 10.0s linear both; }
-      .count { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent); animation: count 10.0s linear both; counter-reset: n var(--n); min-width: 4.5em; text-align: right; }
-      .count::after { content: counter(n) "/13 passed"; }
-      .done { padding: 6px 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 20px; font-weight: 700; animation: pop 400ms cubic-bezier(0.3, 1.4, 0.5, 1) var(--at) both; }
-      @keyframes pop { from { opacity: 0; transform: scale(0.6); } }
-      @keyframes count { 0% { --n: 0; } 27.490% { --n: 0; } 27.500% { --n: 1; } 30.890% { --n: 1; } 30.900% { --n: 2; } 34.390% { --n: 2; } 34.400% { --n: 3; } 41.290% { --n: 3; } 41.300% { --n: 4; } 44.790% { --n: 4; } 44.800% { --n: 5; } 48.290% { --n: 5; } 48.300% { --n: 6; } 51.690% { --n: 6; } 51.700% { --n: 7; } 55.190% { --n: 7; } 55.200% { --n: 8; } 58.690% { --n: 8; } 58.700% { --n: 9; } 62.090% { --n: 9; } 62.100% { --n: 10; } 65.590% { --n: 10; } 65.600% { --n: 11; } 72.490% { --n: 11; } 72.500% { --n: 12; } 75.990% { --n: 12; } 76.000% { --n: 13; } 100% { --n: 13; } }
-      @keyframes tests { 0% { --n: 0; transform: scaleX(0.0000); } 27.490% { --n: 0; transform: scaleX(0.0000); } 27.500% { --n: 1; transform: scaleX(0.0769); } 30.890% { --n: 1; transform: scaleX(0.0769); } 30.900% { --n: 2; transform: scaleX(0.1538); } 34.390% { --n: 2; transform: scaleX(0.1538); } 34.400% { --n: 3; transform: scaleX(0.2308); } 41.290% { --n: 3; transform: scaleX(0.2308); } 41.300% { --n: 4; transform: scaleX(0.3077); } 44.790% { --n: 4; transform: scaleX(0.3077); } 44.800% { --n: 5; transform: scaleX(0.3846); } 48.290% { --n: 5; transform: scaleX(0.3846); } 48.300% { --n: 6; transform: scaleX(0.4615); } 51.690% { --n: 6; transform: scaleX(0.4615); } 51.700% { --n: 7; transform: scaleX(0.5385); } 55.190% { --n: 7; transform: scaleX(0.5385); } 55.200% { --n: 8; transform: scaleX(0.6154); } 58.690% { --n: 8; transform: scaleX(0.6154); } 58.700% { --n: 9; transform: scaleX(0.6923); } 62.090% { --n: 9; transform: scaleX(0.6923); } 62.100% { --n: 10; transform: scaleX(0.7692); } 65.590% { --n: 10; transform: scaleX(0.7692); } 65.600% { --n: 11; transform: scaleX(0.8462); } 72.490% { --n: 11; transform: scaleX(0.8462); } 72.500% { --n: 12; transform: scaleX(0.9231); } 75.990% { --n: 12; transform: scaleX(0.9231); } 76.000% { --n: 13; transform: scaleX(1.0000); } 100% { --n: 13; transform: scaleX(1.0000); } }
+      @property --n {
+        syntax: "<integer>";
+        inherits: true;
+        initial-value: 0;
+      }
+      .run {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 16px 12px 0;
+      }
+      .track {
+        flex: 1;
+        height: 8px;
+        border-radius: 4px;
+        background: rgb(95 143 114 / 0.35);
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        background: var(--accent);
+        transform-origin: left;
+        box-shadow: 0 0 16px rgb(74 222 128 / 0.6);
+        animation: tests 10s linear both;
+      }
+      .count {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--accent);
+        animation: count 10s linear both;
+        counter-reset: n var(--n);
+        min-width: 4.5em;
+        text-align: right;
+      }
+      .count::after {
+        content: counter(n) "/13 passed";
+      }
+      .done {
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--on-accent);
+        font-size: 20px;
+        font-weight: 700;
+        animation: pop 400ms cubic-bezier(0.3, 1.4, 0.5, 1) var(--at) both;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.6);
+        }
+      }
+      @keyframes count {
+        0% {
+          --n: 0;
+        }
+        27.490% {
+          --n: 0;
+        }
+        27.500% {
+          --n: 1;
+        }
+        30.890% {
+          --n: 1;
+        }
+        30.900% {
+          --n: 2;
+        }
+        34.390% {
+          --n: 2;
+        }
+        34.400% {
+          --n: 3;
+        }
+        41.290% {
+          --n: 3;
+        }
+        41.300% {
+          --n: 4;
+        }
+        44.790% {
+          --n: 4;
+        }
+        44.800% {
+          --n: 5;
+        }
+        48.290% {
+          --n: 5;
+        }
+        48.300% {
+          --n: 6;
+        }
+        51.690% {
+          --n: 6;
+        }
+        51.700% {
+          --n: 7;
+        }
+        55.190% {
+          --n: 7;
+        }
+        55.200% {
+          --n: 8;
+        }
+        58.690% {
+          --n: 8;
+        }
+        58.700% {
+          --n: 9;
+        }
+        62.090% {
+          --n: 9;
+        }
+        62.100% {
+          --n: 10;
+        }
+        65.590% {
+          --n: 10;
+        }
+        65.600% {
+          --n: 11;
+        }
+        72.490% {
+          --n: 11;
+        }
+        72.500% {
+          --n: 12;
+        }
+        75.990% {
+          --n: 12;
+        }
+        76.000% {
+          --n: 13;
+        }
+        100% {
+          --n: 13;
+        }
+      }
+      @keyframes tests {
+        0% {
+          --n: 0;
+          transform: scaleX(0);
+        }
+        27.490% {
+          --n: 0;
+          transform: scaleX(0);
+        }
+        27.500% {
+          --n: 1;
+          transform: scaleX(0.0769);
+        }
+        30.890% {
+          --n: 1;
+          transform: scaleX(0.0769);
+        }
+        30.900% {
+          --n: 2;
+          transform: scaleX(0.1538);
+        }
+        34.390% {
+          --n: 2;
+          transform: scaleX(0.1538);
+        }
+        34.400% {
+          --n: 3;
+          transform: scaleX(0.2308);
+        }
+        41.290% {
+          --n: 3;
+          transform: scaleX(0.2308);
+        }
+        41.300% {
+          --n: 4;
+          transform: scaleX(0.3077);
+        }
+        44.790% {
+          --n: 4;
+          transform: scaleX(0.3077);
+        }
+        44.800% {
+          --n: 5;
+          transform: scaleX(0.3846);
+        }
+        48.290% {
+          --n: 5;
+          transform: scaleX(0.3846);
+        }
+        48.300% {
+          --n: 6;
+          transform: scaleX(0.4615);
+        }
+        51.690% {
+          --n: 6;
+          transform: scaleX(0.4615);
+        }
+        51.700% {
+          --n: 7;
+          transform: scaleX(0.5385);
+        }
+        55.190% {
+          --n: 7;
+          transform: scaleX(0.5385);
+        }
+        55.200% {
+          --n: 8;
+          transform: scaleX(0.6154);
+        }
+        58.690% {
+          --n: 8;
+          transform: scaleX(0.6154);
+        }
+        58.700% {
+          --n: 9;
+          transform: scaleX(0.6923);
+        }
+        62.090% {
+          --n: 9;
+          transform: scaleX(0.6923);
+        }
+        62.100% {
+          --n: 10;
+          transform: scaleX(0.7692);
+        }
+        65.590% {
+          --n: 10;
+          transform: scaleX(0.7692);
+        }
+        65.600% {
+          --n: 11;
+          transform: scaleX(0.8462);
+        }
+        72.490% {
+          --n: 11;
+          transform: scaleX(0.8462);
+        }
+        72.500% {
+          --n: 12;
+          transform: scaleX(0.9231);
+        }
+        75.990% {
+          --n: 12;
+          transform: scaleX(0.9231);
+        }
+        76.000% {
+          --n: 13;
+          transform: scaleX(1);
+        }
+        100% {
+          --n: 13;
+          transform: scaleX(1);
+        }
+      }
 
       /* RLS chip: empty until the database tests finish, then ticks. */
-      .chip i.pending { background: transparent; border: 2px solid var(--accent); color: transparent; animation: tick-on 400ms cubic-bezier(0.3, 1.4, 0.5, 1) var(--tick) forwards; }
-      @keyframes tick-on { 50% { transform: scale(1.25); } to { background: var(--accent); color: var(--on-accent); transform: none; } }
-      .chip.rls { animation: fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) both, chip-on 400ms ease var(--tick) forwards; }
-      @keyframes chip-on { to { border-color: var(--accent); color: var(--text); } }
+      .chip i.pending {
+        background: transparent;
+        border: 2px solid var(--accent);
+        color: transparent;
+        animation: tick-on 400ms cubic-bezier(0.3, 1.4, 0.5, 1) var(--tick) forwards;
+      }
+      @keyframes tick-on {
+        50% {
+          transform: scale(1.25);
+        }
+        to {
+          background: var(--accent);
+          color: var(--on-accent);
+          transform: none;
+        }
+      }
+      .chip.rls {
+        animation:
+          fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) both,
+          chip-on 400ms ease var(--tick) forwards;
+      }
+      @keyframes chip-on {
+        to {
+          border-color: var(--accent);
+          color: var(--text);
+        }
+      }
 
       /* A short line joins each chip to the next. */
-      .chip + .chip { position: relative; }
-      .chip + .chip::before { content: ""; position: absolute; right: calc(100% + 2px); top: 50%; width: 28px; height: 2px; margin-top: -1px; background: rgb(74 222 128 / 0.5); }
-    </style></head>
+      .chip + .chip {
+        position: relative;
+      }
+      .chip + .chip::before {
+        content: "";
+        position: absolute;
+        right: calc(100% + 2px);
+        top: 50%;
+        width: 28px;
+        height: 2px;
+        margin-top: -1px;
+        background: rgb(74 222 128 / 0.5);
+      }
+    </style>
+  </head>
   <body data-duration="10" style="--duration: 10s">
     <main class="slide content-slide">
       <header class="header">
@@ -66,8 +407,73 @@
         </div>
       </header>
 
-      <div class="body"><h1 class="in" style="--i: 0">Automated checks on every change</h1><div class="runs"><span class="label in" style="--i: 1">Run on every change</span><span class="chip" style="--at: 1.12s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Format, typing, and linting checks</span><span class="chip" style="--at: 1.34s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Unit and component tests</span><span class="chip" style="--at: 1.56s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Accessibility checks via axe</span><span class="chip rls" style="--tick: 7.80s; --at: 1.78s"><i class="pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Database tests for RLS</span></div><div class="code-window term in" style="--i: 2">
-          <div class="titlebar"><div class="lights"><span></span><span></span><span></span></div><span class="path">supabase/tests/database/rls.test.sql</span></div>
+      <div class="body">
+        <h1 class="in" style="--i: 0">Automated checks on every change</h1>
+        <div class="runs">
+          <span class="label in" style="--i: 1">Run on every change</span
+          ><span class="chip" style="--at: 1.12s"
+            ><i
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
+            >Format, typing, and linting checks</span
+          ><span class="chip" style="--at: 1.34s"
+            ><i
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
+            >Unit and component tests</span
+          ><span class="chip" style="--at: 1.56s"
+            ><i
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
+            >Accessibility checks via axe</span
+          ><span class="chip rls" style="--tick: 7.8s; --at: 1.78s"
+            ><i class="pending"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
+            >Database tests for RLS</span
+          >
+        </div>
+        <div class="code-window term in" style="--i: 2">
+          <div class="titlebar">
+            <div class="lights"><span></span><span></span><span></span></div>
+            <span class="path">supabase/tests/database/rls.test.sql</span>
+          </div>
           <pre><span class="ln" style="--at: 2.00s"><span class="ok">$</span> docker exec -i supabase_db_l6_s1_group_project psql -U postgres -qAt &lt; supabase/tests/database/rls.test.sql</span><span class="ln" style="--at: 2.40s"><span class="gap">1..13</span></span><span class="ln" style="--at: 2.75s"><span class="ok">ok 1</span> <span class="gap">-</span> sign-up trigger creates a profile from user metadata</span><span class="ln" style="--at: 3.09s"><span class="ok">ok 2</span> <span class="gap">-</span> new users start as volunteers</span><span class="ln" style="--at: 3.44s"><span class="ok">ok 3</span> <span class="gap">-</span> sign-up trigger creates default limits</span><span class="ln" style="--at: 3.79s"><span class="gap">{&quot;sub&quot;: &quot;a0000000-0000-4000-8000-000000000001&quot;, &quot;role&quot;: &quot;authenticated&quot;}</span></span><span class="ln" style="--at: 4.13s"><span class="ok">ok 4</span> <span class="gap">-</span> a volunteer reads only their own profile</span><span class="ln" style="--at: 4.48s"><span class="ok">ok 5</span> <span class="gap">-</span> a volunteer cannot read pair rules other people set about them</span><span class="ln" style="--at: 4.83s"><span class="ok">ok 6</span> <span class="gap">-</span> a volunteer cannot read other people&#x27;s sign-ups</span><span class="ln" style="--at: 5.17s"><span class="ok">ok 7</span> <span class="gap">-</span> a volunteer does not see drafts</span><span class="ln" style="--at: 5.52s"><span class="ok">ok 8</span> <span class="gap">-</span> a volunteer cannot make themselves an organiser</span><span class="ln" style="--at: 5.87s"><span class="ok">ok 9</span> <span class="gap">-</span> a volunteer can edit their own details</span><span class="ln" style="--at: 6.21s"><span class="ok">ok 10</span> <span class="gap">-</span> a volunteer cannot post an opportunity</span><span class="ln" style="--at: 6.56s"><span class="ok">ok 11</span> <span class="gap">-</span> people() gives a volunteer other people&#x27;s names</span><span class="ln" style="--at: 6.91s"><span class="gap">{&quot;sub&quot;: &quot;a0000000-0000-4000-8000-000000000003&quot;, &quot;role&quot;: &quot;authenticated&quot;}</span></span><span class="ln" style="--at: 7.25s"><span class="ok">ok 12</span> <span class="gap">-</span> an organiser reads sign-ups for rostering</span><span class="ln" style="--at: 7.60s"><span class="ok">ok 13</span> <span class="gap">-</span> an organiser can post an opportunity</span><span class="ln cursor-line" style="--at: 7.80s"><span class="cursor"></span></span></pre>
-          <div class="run"><div class="track"><div class="fill"></div></div><span class="count"></span></div>
-        </div></div><div class="progress"></div></main></body></html>
+          <div class="run">
+            <div class="track"><div class="fill"></div></div>
+            <span class="count"></span>
+          </div>
+        </div>
+      </div>
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

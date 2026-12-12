@@ -7,16 +7,64 @@
     <style>
       /* Full session: the full note, following the scroll, then Join waitlist. */
       @keyframes full-spot {
-        0%, 8.9% { --x1: 16; --y1: 976; --x2: 788; --y2: 1077; border-radius: 20px; opacity: 0; }
-        12.2%, 17.8% { --x1: 16; --y1: 976; --x2: 788; --y2: 1077; border-radius: 20px; opacity: 1; }
-        31.1%, 32.2% { --x1: 16; --y1: 601; --x2: 788; --y2: 702; border-radius: 20px; opacity: 1; }
-        35.6%, 100% { --x1: 6; --y1: 1583; --x2: 798; --y2: 1718; border-radius: 20px; opacity: 1; }
+        0%,
+        8.9% {
+          --x1: 16;
+          --y1: 976;
+          --x2: 788;
+          --y2: 1077;
+          border-radius: 20px;
+          opacity: 0;
+        }
+        12.2%,
+        17.8% {
+          --x1: 16;
+          --y1: 976;
+          --x2: 788;
+          --y2: 1077;
+          border-radius: 20px;
+          opacity: 1;
+        }
+        31.1%,
+        32.2% {
+          --x1: 16;
+          --y1: 601;
+          --x2: 788;
+          --y2: 702;
+          border-radius: 20px;
+          opacity: 1;
+        }
+        35.6%,
+        100% {
+          --x1: 6;
+          --y1: 1583;
+          --x2: 798;
+          --y2: 1718;
+          border-radius: 20px;
+          opacity: 1;
+        }
       }
 
       /* On the waitlist: the confirmation, following the scroll. */
       @keyframes joined-spot {
-        0%, 62.2% { --x1: 12; --y1: 974; --x2: 792; --y2: 1060; border-radius: 20px; opacity: 1; }
-        75.6%, 100% { --x1: 12; --y1: 611; --x2: 792; --y2: 697; border-radius: 20px; opacity: 1; }
+        0%,
+        62.2% {
+          --x1: 12;
+          --y1: 974;
+          --x2: 792;
+          --y2: 1060;
+          border-radius: 20px;
+          opacity: 1;
+        }
+        75.6%,
+        100% {
+          --x1: 12;
+          --y1: 611;
+          --x2: 792;
+          --y2: 697;
+          border-radius: 20px;
+          opacity: 1;
+        }
       }
     </style>
   </head>

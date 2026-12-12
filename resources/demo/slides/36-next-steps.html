@@ -7,53 +7,133 @@
     <style>
       /* Three next steps as open editorial columns, matching slide 29. */
       .ic {
-        flex: none; width: 88px; height: 88px; border-radius: 26px;
-        background: rgb(74 222 128 / 0.14); border: 2px solid rgb(74 222 128 / 0.45);
-        color: var(--accent); display: grid; place-items: center;
+        flex: none;
+        width: 88px;
+        height: 88px;
+        border-radius: 26px;
+        background: rgb(74 222 128 / 0.14);
+        border: 2px solid rgb(74 222 128 / 0.45);
+        color: var(--accent);
+        display: grid;
+        place-items: center;
         box-shadow: 0 0 40px rgb(74 222 128 / 0.15);
       }
-      .ic svg { width: 46px; height: 46px; }
+      .ic svg {
+        width: 46px;
+        height: 46px;
+      }
 
-      .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: auto 0; padding-bottom: 40px; }
-      .col { position: relative; padding: 0 56px; }
-      .col:first-child { padding-left: 0; }
-      .col:last-child { padding-right: 0; }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: auto 0;
+        padding-bottom: 40px;
+      }
+      .col {
+        position: relative;
+        padding: 0 56px;
+      }
+      .col:first-child {
+        padding-left: 0;
+      }
+      .col:last-child {
+        padding-right: 0;
+      }
 
       /* Dividers draw down once the columns are in. */
       .col + .col::before {
-        content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
         background: linear-gradient(180deg, rgb(95 143 114 / 0.6), rgb(95 143 114 / 0));
-        transform: scaleY(0); transform-origin: top;
+        transform: scaleY(0);
+        transform-origin: top;
         animation: grow 900ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--line) forwards;
       }
-      @keyframes grow { to { transform: scaleY(1); } }
+      @keyframes grow {
+        to {
+          transform: scaleY(1);
+        }
+      }
 
       /* Icon, then a numbered rule that draws out to the column edge. */
-      .top { display: flex; align-items: center; gap: 24px; }
-      .top .num { font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 700; color: var(--accent); }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .top .num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--accent);
+      }
       .top .rule {
-        flex: 1; height: 2px; background: linear-gradient(90deg, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0));
-        transform: scaleX(0); transform-origin: left;
+        flex: 1;
+        height: 2px;
+        background: linear-gradient(90deg, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0));
+        transform: scaleX(0);
+        transform-origin: left;
         animation: draw 900ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--line) forwards;
       }
-      @keyframes draw { to { transform: scaleX(1); } }
+      @keyframes draw {
+        to {
+          transform: scaleX(1);
+        }
+      }
 
       .col h2 {
-        font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
-        margin-top: 52px; padding: 0 0.06em 8px 0; text-wrap: balance;
+        font-size: 64px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        margin-top: 52px;
+        padding: 0 0.06em 8px 0;
+        text-wrap: balance;
         background: linear-gradient(90deg, var(--text) 30%, var(--accent));
-        -webkit-background-clip: text; background-clip: text; color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
-      .col p { font-size: 34px; line-height: 1.4; color: var(--text-secondary); margin-top: 24px; text-wrap: balance; }
+      .col p {
+        font-size: 34px;
+        line-height: 1.4;
+        color: var(--text-secondary);
+        margin-top: 24px;
+        text-wrap: balance;
+      }
 
       /* Version 2 features tick in one after another. */
-      .col ul { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 14px; }
+      .col ul {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
       .col li {
-        display: flex; align-items: center; gap: 16px; font-size: 34px; color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 34px;
+        color: var(--text-secondary);
         animation: fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) both;
       }
-      .col li::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgb(74 222 128 / 0.6); }
-    </style></head>
+      .col li::before {
+        content: "";
+        flex: none;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px rgb(74 222 128 / 0.6);
+      }
+    </style>
+  </head>
   <body data-duration="11" style="--duration: 11s">
     <main class="slide content-slide">
       <header class="header">
@@ -71,4 +151,69 @@
         </div>
       </header>
 
-      <div class="body"><h1 class="in" style="--i: 0">Next steps</h1><div class="cols"><div class="col in" style="--i:1; --line:1.3s"><div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="num">01</span><span class="rule"></span></div><h2>Build the rest in code</h2><p>Starting with invites and cancelling cover work</p></div><div class="col in" style="--i:2; --line:1.6s"><div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span class="num">02</span><span class="rule"></span></div><h2>Deliver version 2</h2><ul><li style="--at:1.9s">Turning up prepared</li><li style="--at:2.2s">Volunteering with friends</li><li style="--at:2.5s">Recognition</li></ul></div><div class="col in" style="--i:3; --line:1.8s"><div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="num">03</span><span class="rule"></span></div><h2>Testing before launch</h2><p>Additional usability and security testing before it hits real users</p></div></div></div><div class="progress"></div></main></body></html>
+      <div class="body">
+        <h1 class="in" style="--i: 0">Next steps</h1>
+        <div class="cols">
+          <div class="col in" style="--i: 1; --line: 1.3s">
+            <div class="top">
+              <span class="ic"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg></span
+              ><span class="num">01</span><span class="rule"></span>
+            </div>
+            <h2>Build the rest in code</h2>
+            <p>Starting with invites and cancelling cover work</p>
+          </div>
+          <div class="col in" style="--i: 2; --line: 1.6s">
+            <div class="top">
+              <span class="ic"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                  <path d="m3 8 9 5 9-5M12 13v8" /></svg></span
+              ><span class="num">02</span><span class="rule"></span>
+            </div>
+            <h2>Deliver version 2</h2>
+            <ul>
+              <li style="--at: 1.9s">Turning up prepared</li>
+              <li style="--at: 2.2s">Volunteering with friends</li>
+              <li style="--at: 2.5s">Recognition</li>
+            </ul>
+          </div>
+          <div class="col in" style="--i: 3; --line: 1.8s">
+            <div class="top">
+              <span class="ic"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                  <path d="m9 12 2 2 4-4" /></svg></span
+              ><span class="num">03</span><span class="rule"></span>
+            </div>
+            <h2>Testing before launch</h2>
+            <p>Additional usability and security testing before it hits real users</p>
+          </div>
+        </div>
+      </div>
+      <div class="progress"></div>
+    </main>
+  </body>
+</html>

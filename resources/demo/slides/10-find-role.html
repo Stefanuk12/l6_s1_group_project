@@ -7,16 +7,64 @@
     <style>
       /* Opportunities: the role chips, then the filter button. */
       @keyframes opp-spot {
-        0%, 10.9% { --x1: 8; --y1: 326; --x2: 796; --y2: 433; border-radius: 20px; opacity: 0; }
-        13.6%, 32.7% { --x1: 8; --y1: 326; --x2: 796; --y2: 433; border-radius: 20px; opacity: 1; }
-        35.5%, 100% { --x1: 664; --y1: 98; --x2: 791; --y2: 225; border-radius: 40px; opacity: 1; }
+        0%,
+        10.9% {
+          --x1: 8;
+          --y1: 326;
+          --x2: 796;
+          --y2: 433;
+          border-radius: 20px;
+          opacity: 0;
+        }
+        13.6%,
+        32.7% {
+          --x1: 8;
+          --y1: 326;
+          --x2: 796;
+          --y2: 433;
+          border-radius: 20px;
+          opacity: 1;
+        }
+        35.5%,
+        100% {
+          --x1: 664;
+          --y1: 98;
+          --x2: 791;
+          --y2: 225;
+          border-radius: 40px;
+          opacity: 1;
+        }
       }
 
       /* Filters: role type, then when, then time of day. */
       @keyframes filter-spot {
-        0%, 60% { --x1: 8; --y1: 222; --x2: 796; --y2: 381; border-radius: 20px; opacity: 1; }
-        62.7%, 74.5% { --x1: 8; --y1: 530; --x2: 796; --y2: 689; border-radius: 20px; opacity: 1; }
-        77.3%, 100% { --x1: 8; --y1: 683; --x2: 796; --y2: 1083; border-radius: 20px; opacity: 1; }
+        0%,
+        60% {
+          --x1: 8;
+          --y1: 222;
+          --x2: 796;
+          --y2: 381;
+          border-radius: 20px;
+          opacity: 1;
+        }
+        62.7%,
+        74.5% {
+          --x1: 8;
+          --y1: 530;
+          --x2: 796;
+          --y2: 689;
+          border-radius: 20px;
+          opacity: 1;
+        }
+        77.3%,
+        100% {
+          --x1: 8;
+          --y1: 683;
+          --x2: 796;
+          --y2: 1083;
+          border-radius: 20px;
+          opacity: 1;
+        }
       }
 
       /* Same page after tapping a chip: swap in place instead of pushing. */
@@ -26,8 +74,12 @@
       }
 
       @keyframes swap-in {
-        from { opacity: 0; }
-        to { opacity: 1; }
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
       }
 
       .filter-by {
@@ -53,7 +105,11 @@
         animation: chip-on 400ms ease var(--on) forwards;
       }
       @keyframes chip-on {
-        to { background: var(--brand); border-color: var(--brand); color: var(--text-primary); }
+        to {
+          background: var(--brand);
+          border-color: var(--brand);
+          color: var(--text-primary);
+        }
       }
     </style>
   </head>
