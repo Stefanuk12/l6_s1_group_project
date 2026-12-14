@@ -1,3 +1,25 @@
+# Volunteering app
+
+## Run it (macOS / Linux)
+
+Default email: `jane@example.com`
+Default password: `Password1!`
+
+### Requirements
+
+1. **Node.js 24**: https://nodejs.org
+2. **Docker**: [Docker Desktop](https://www.docker.com/products/docker-desktop/). Open after installing.
+
+### Usage
+
+Then, either **double-click `start.command`** in Finder, or run:
+
+```sh
+./start.sh
+```
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
