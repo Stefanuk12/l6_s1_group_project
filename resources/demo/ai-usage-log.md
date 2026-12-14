@@ -3376,4 +3376,56 @@ a but include the name ncl clean up like the start
 
 The header pill already uses a class called `.name`, so my new style made "Rohit" huge. Renaming my class to fix it.
 
+The final slide (37) is done as `37-thank-you.html`. It's layout A with "Newcastle Clean Up" added under the logo, the same way the first slide shows it. Then come the three lines one at a time, with "Worth coming back to." fading from white to green, and "Thank you." underneath.
+
+The progress bar checks clean, and the AI usage log is re-exported.
+
+**The video is too long.** All 37 slides together come to 7 minutes 15 seconds (435s), against your target of about 5.5 minutes and maximum of 6. You'd need to cut about 75 to 105 seconds. Tell me which slides or sections to shorten or drop and I'll re-render.
+
 *Tools used: Bash, Read*
+
+### User · 2026-12-14 17:53
+
+ok i've written a script. i want you to proof read it: check spelling and grammer. automatically apply all changes for me. then, fit the video timings to the script and make sure it's under 6 minutes
+
+### Claude · 2026-12-14 17:53 · claude-opus-5-5
+
+I'm proofreading first. The total read at a normal pace (936 words) is about 374 seconds, so the timings will need a brisk pace to fit under 6 minutes.
+
+Many animations are timed to each slide's full length, so I'm checking how those timings are written before I change any durations.
+
+*Tools used: Bash*
+
+### User · 2026-12-14 17:58
+
+why are you takin so longer
+
+### Claude · 2026-12-14 17:58 · claude-opus-5-5
+
+Sorry about the wait. The slow part was the last step: re-rendering all 33 slides, which means capturing about 10,600 frames and takes several minutes. Before that I lost some time checking how each slide's animations are timed, so changing a slide's length wouldn't cut off or misalign them.
+
+**Done:**
+- **Proofreading:** I applied all the fixes to `script.md`, including:
+  - "hom" → "home"
+  - "do the design-led route" → "take the design-led route"
+  - "lints, tests and build" → "linting, tests and the build"
+  - the CI sentence's misplaced "including" removed
+  - the missing full stop on slide 29 added
+  - the semicolon on slide 31 changed to a colon
+  - "Lastly, more testing" → "Lastly, we will do more testing"
+  - several small comma fixes
+- **Timings:** Each slide's length now matches its lines at about 168 words per minute, a brisk presenting pace. The total is 5:53. Each slide's animations are stretched or squeezed to fit its new length.
+
+**Not done:** I stopped the full re-render partway, so the video files may be a mix of old and new timings.
+
+Should I run the full re-render now (several minutes), or would you rather run it yourself later? The command, from `resources/demo/slides`, is `nix shell nixpkgs#chromium nixpkgs#ffmpeg -c node render.mjs`.
+
+### User · 2026-12-14 17:59
+
+speed up the render
+
+### Claude · 2026-12-14 17:59 · claude-opus-5-5
+
+The renderer only builds 4 slides at a time, but this machine has 32 cores. I'm raising that to 12 at once and switching on Chrome's faster screenshot mode, which still saves lossless PNGs.
+
+*Tools used: Bash*

@@ -4,7 +4,7 @@
 //
 //   nix shell nixpkgs#chromium nixpkgs#ffmpeg -c node render.mjs [slide.html ...]
 //
-// Slides render in parallel (JOBS=n, default 4).
+// Slides render in parallel (JOBS=n, default 12).
 //
 // Each frame is captured by pausing the page's CSS animations at an exact
 // time, so the output is identical on every run.
@@ -58,7 +58,7 @@ mkdirSync(join(here, "video"), { recursive: true })
 // Slides render in parallel, each worker driving its own headless Chromium
 // (separate browsers, so no tab is throttled as a background tab).
 // JOBS=n sets how many at once.
-const JOBS = Math.max(1, Math.min(slides.length, Number(process.env.JOBS) || 4))
+const JOBS = Math.max(1, Math.min(slides.length, Number(process.env.JOBS) || 12))
 const profile = mkdtempSync(join(tmpdir(), "slides-render-"))
 
 async function launch() {
@@ -156,7 +156,7 @@ async function render(browser, slide) {
   }
 
   async function screenshot(path) {
-    const { data } = await send("Page.captureScreenshot", { format: "png" }, sessionId)
+    const { data } = await send("Page.captureScreenshot", { format: "png", optimizeForSpeed: true }, sessionId)
     writeFileSync(path, Buffer.from(data, "base64"))
   }
 
