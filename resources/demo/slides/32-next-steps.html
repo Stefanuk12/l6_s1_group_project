@@ -2,10 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>29 We tested three ways</title>
+    <title>32 Next steps</title>
     <link rel="stylesheet" href="slides.css" />
     <style>
-      /* Three testing methods as open editorial columns. */
+      /* Three next steps as open editorial columns, matching slide 29. */
       .ic {
         flex: none;
         width: 88px;
@@ -25,13 +25,13 @@
 
       .cols {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         margin: auto 0;
         padding-bottom: 40px;
       }
       .col {
         position: relative;
-        padding: 0 64px;
+        padding: 0 56px;
       }
       .col:first-child {
         padding-left: 0;
@@ -59,7 +59,7 @@
         }
       }
 
-      /* Icon, then a numbered rule running to the column edge. */
+      /* Icon, then a numbered rule that draws out to the column edge. */
       .top {
         display: flex;
         align-items: center;
@@ -75,39 +75,75 @@
         flex: 1;
         height: 2px;
         background: linear-gradient(90deg, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0));
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: draw 900ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--line) forwards;
+      }
+      @keyframes draw {
+        to {
+          transform: scaleX(1);
+        }
       }
 
       .col h2 {
-        font-size: 88px;
+        font-size: 64px;
         font-weight: 800;
-        letter-spacing: -0.035em;
-        line-height: 1;
-        margin-top: 56px;
-        padding-bottom: 8px;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        margin-top: 52px;
+        padding: 0 0.06em 8px 0;
+        text-wrap: balance;
         background: linear-gradient(90deg, var(--text) 30%, var(--accent));
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
       }
       .col p {
-        font-size: 36px;
+        font-size: 34px;
         line-height: 1.4;
         color: var(--text-secondary);
-        margin-top: 28px;
+        margin-top: 24px;
         text-wrap: balance;
+      }
+
+      /* Version 2 features tick in one after another. */
+      .col ul {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .col li {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 34px;
+        color: var(--text-secondary);
+        animation: fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) both;
+      }
+      .col li::before {
+        content: "";
+        flex: none;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px rgb(74 222 128 / 0.6);
       }
     </style>
   </head>
-  <body data-duration="9" style="--duration: 9s">
+  <body data-duration="16" style="--duration: 16s">
     <main class="slide content-slide">
       <header class="header">
-        <div class="presenter in" style="--i: 0">
+        <div class="presenter">
           <div class="pill">
-            <span class="number">29</span>
-            <span class="name">Ravin</span>
-            <span class="role">Cyber security consultant</span>
+            <span class="number">32</span>
+            <span class="name">Rohit</span>
+            <span class="role">Project manager</span>
           </div>
-          <span class="section">Evaluation</span>
+          <span class="section">Next steps</span>
         </div>
         <div class="brand">
           <img src="assets/logo.svg" alt="" />
@@ -116,9 +152,9 @@
       </header>
 
       <div class="body">
-        <h1 class="in" style="--i: 1">We tested three ways</h1>
+        <h1 class="in" style="--i: 0">Next steps</h1>
         <div class="cols">
-          <div class="col in" style="--i: 2; --line: 1.3s">
+          <div class="col in" style="--i: 1; --line: 1.89s">
             <div class="top">
               <span class="ic"
                 ><svg
@@ -129,14 +165,13 @@
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <circle cx="12" cy="8" r="4" />
-                  <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" /></svg></span
+                  <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg></span
               ><span class="num">01</span><span class="rule"></span>
             </div>
-            <h2>Usability</h2>
-            <p>Sign-up and login tested with a real user</p>
+            <h2>Build the rest in code</h2>
+            <p>Starting with invites and cancelling cover work</p>
           </div>
-          <div class="col in" style="--i: 3; --line: 1.6s">
+          <div class="col in" style="--i: 2; --line: 2.33s">
             <div class="top">
               <span class="ic"
                 ><svg
@@ -147,16 +182,18 @@
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
-                  <path
-                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"
-                  /></svg></span
+                  <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+                  <path d="m3 8 9 5 9-5M12 13v8" /></svg></span
               ><span class="num">02</span><span class="rule"></span>
             </div>
-            <h2>Technical</h2>
-            <p>Automated checks on every change</p>
+            <h2>Deliver version 2</h2>
+            <ul>
+              <li style="--at: 2.76s">Turning up prepared</li>
+              <li style="--at: 3.2s">Volunteering with friends</li>
+              <li style="--at: 3.64s">Recognition</li>
+            </ul>
           </div>
-          <div class="col in" style="--i: 4; --line: 1.8s">
+          <div class="col in" style="--i: 3; --line: 2.62s">
             <div class="top">
               <span class="ic"
                 ><svg
@@ -171,8 +208,8 @@
                   <path d="m9 12 2 2 4-4" /></svg></span
               ><span class="num">03</span><span class="rule"></span>
             </div>
-            <h2>Security</h2>
-            <p>Informed with a risk assessment and a security test plan</p>
+            <h2>Testing before launch</h2>
+            <p>Additional usability and security testing before it hits real users</p>
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>35 A real walkthrough of ST_06</title>
+    <title>31 A real walkthrough of ST_06</title>
     <link rel="stylesheet" href="slides.css" />
     <style>
       /* Token, request | response, then the database check, revealed in order. */
@@ -114,12 +114,12 @@
       }
     </style>
   </head>
-  <body data-duration="14" style="--duration: 14s">
+  <body data-duration="12" style="--duration: 12s">
     <main class="slide content-slide">
       <header class="header">
         <div class="presenter">
           <div class="pill">
-            <span class="number">35</span>
+            <span class="number">31</span>
             <span class="name">Ravin</span>
             <span class="role">Cyber security consultant</span>
           </div>
@@ -144,24 +144,24 @@
           <div class="grid">
             <pre
               class="full panel"
-              style="--at: 1.6s"
+              style="--at: 1.37s"
             ><span class="lab">Sign in access token</span>[{&quot;full_name&quot;:&quot;Jane Smith&quot;,<span class="str">&quot;role&quot;:&quot;volunteer&quot;</span>}]</pre>
             <pre
               class="panel"
-              style="--at: 2.6s"
-            ><span class="lab">API request</span><span class="ln" style="--at:2.80s"><span class="kw">POST</span> http://127.0.0.1:54321/rest/v1/opportunities</span><span class="ln" style="--at:2.92s"><span class="gap">Authorization:</span> Bearer &lt;Jane&#x27;s token&gt;</span><span class="ln" style="--at:3.04s"> </span><span class="ln" style="--at:3.16s">{&quot;title&quot;:&quot;Fake role&quot;,&quot;role_type&quot;:&quot;admin&quot;,&quot;format&quot;:&quot;remote&quot;,
+              style="--at: 2.23s"
+            ><span class="lab">API request</span><span class="ln" style="--at:2.4s"><span class="kw">POST</span> http://127.0.0.1:54321/rest/v1/opportunities</span><span class="ln" style="--at:2.5s"><span class="gap">Authorization:</span> Bearer &lt;Jane&#x27;s token&gt;</span><span class="ln" style="--at:2.61s"> </span><span class="ln" style="--at:2.71s">{&quot;title&quot;:&quot;Fake role&quot;,&quot;role_type&quot;:&quot;admin&quot;,&quot;format&quot;:&quot;remote&quot;,
  &quot;starts_at&quot;:&quot;2026-12-20T10:00:00Z&quot;,
  &quot;ends_at&quot;:&quot;2026-12-20T11:00:00Z&quot;,
  &quot;capacity&quot;:5,&quot;status&quot;:&quot;open&quot;}</span></pre>
             <pre
               class="panel resp"
-              style="--at: 4.4s"
-            ><span class="lab">API response</span><span class="ln" style="--at:4.60s">HTTP/1.1 <span class="bad">403 Forbidden</span></span><span class="ln" style="--at:4.72s"> </span><span class="ln" style="--at:4.84s">{&quot;code&quot;:&quot;42501&quot;,&quot;details&quot;:null,&quot;hint&quot;:null,
+              style="--at: 3.77s"
+            ><span class="lab">API response</span><span class="ln" style="--at:3.94s">HTTP/1.1 <span class="bad">403 Forbidden</span></span><span class="ln" style="--at:4.05s"> </span><span class="ln" style="--at:4.15s">{&quot;code&quot;:&quot;42501&quot;,&quot;details&quot;:null,&quot;hint&quot;:null,
  &quot;message&quot;:&quot;<span class="bad">new row violates row-level security policy</span> for table \&quot;opportunities\&quot;&quot;}</span></pre>
             <pre
               class="full panel"
-              style="--at: 6.2s"
-            ><span class="lab">Database</span><span class="row">select count(*) from opportunities where title = &#x27;Fake role&#x27;; <span class="gap">→</span> <span class="hl big" style="--at:6.8s">0 rows</span></span></pre>
+              style="--at: 5.31s"
+            ><span class="lab">Database</span><span class="row">select count(*) from opportunities where title = &#x27;Fake role&#x27;; <span class="gap">→</span> <span class="hl big" style="--at:5.83s">0 rows</span></span></pre>
           </div>
         </div>
       </div>

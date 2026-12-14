@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>31 Automated checks on every change</title>
+    <title>27 Automated checks on every change</title>
     <link rel="stylesheet" href="slides.css" />
     <style>
       /* Checks as chips, then the database tests printing out one line at
@@ -114,14 +114,14 @@
         background: var(--accent);
         transform-origin: left;
         box-shadow: 0 0 16px rgb(74 222 128 / 0.6);
-        animation: tests 10s linear both;
+        animation: tests 9s linear both;
       }
       .count {
         font-family: "JetBrains Mono", monospace;
         font-size: 22px;
         font-weight: 700;
         color: var(--accent);
-        animation: count 10s linear both;
+        animation: count 9s linear both;
         counter-reset: n var(--n);
         min-width: 4.5em;
         text-align: right;
@@ -390,12 +390,12 @@
       }
     </style>
   </head>
-  <body data-duration="10" style="--duration: 10s">
+  <body data-duration="9" style="--duration: 9s">
     <main class="slide content-slide">
       <header class="header">
         <div class="presenter">
           <div class="pill">
-            <span class="number">31</span>
+            <span class="number">27</span>
             <span class="name">Ravin</span>
             <span class="role">Cyber security consultant</span>
           </div>
@@ -411,7 +411,7 @@
         <h1 class="in" style="--i: 0">Automated checks on every change</h1>
         <div class="runs">
           <span class="label in" style="--i: 1">Run on every change</span
-          ><span class="chip" style="--at: 1.12s"
+          ><span class="chip" style="--at: 1.01s"
             ><i
               ><svg
                 viewBox="0 0 24 24"
@@ -423,7 +423,7 @@
               >
                 <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
             >Format, typing, and linting checks</span
-          ><span class="chip" style="--at: 1.34s"
+          ><span class="chip" style="--at: 1.21s"
             ><i
               ><svg
                 viewBox="0 0 24 24"
@@ -435,7 +435,7 @@
               >
                 <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
             >Unit and component tests</span
-          ><span class="chip" style="--at: 1.56s"
+          ><span class="chip" style="--at: 1.4s"
             ><i
               ><svg
                 viewBox="0 0 24 24"
@@ -447,7 +447,7 @@
               >
                 <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
             >Accessibility checks via axe</span
-          ><span class="chip rls" style="--tick: 7.8s; --at: 1.78s"
+          ><span class="chip rls" style="--tick: 7.02s; --at: 1.6s"
             ><i class="pending"
               ><svg
                 viewBox="0 0 24 24"
@@ -466,7 +466,7 @@
             <div class="lights"><span></span><span></span><span></span></div>
             <span class="path">supabase/tests/database/rls.test.sql</span>
           </div>
-          <pre><span class="ln" style="--at: 2.00s"><span class="ok">$</span> docker exec -i supabase_db_l6_s1_group_project psql -U postgres -qAt &lt; supabase/tests/database/rls.test.sql</span><span class="ln" style="--at: 2.40s"><span class="gap">1..13</span></span><span class="ln" style="--at: 2.75s"><span class="ok">ok 1</span> <span class="gap">-</span> sign-up trigger creates a profile from user metadata</span><span class="ln" style="--at: 3.09s"><span class="ok">ok 2</span> <span class="gap">-</span> new users start as volunteers</span><span class="ln" style="--at: 3.44s"><span class="ok">ok 3</span> <span class="gap">-</span> sign-up trigger creates default limits</span><span class="ln" style="--at: 3.79s"><span class="gap">{&quot;sub&quot;: &quot;a0000000-0000-4000-8000-000000000001&quot;, &quot;role&quot;: &quot;authenticated&quot;}</span></span><span class="ln" style="--at: 4.13s"><span class="ok">ok 4</span> <span class="gap">-</span> a volunteer reads only their own profile</span><span class="ln" style="--at: 4.48s"><span class="ok">ok 5</span> <span class="gap">-</span> a volunteer cannot read pair rules other people set about them</span><span class="ln" style="--at: 4.83s"><span class="ok">ok 6</span> <span class="gap">-</span> a volunteer cannot read other people&#x27;s sign-ups</span><span class="ln" style="--at: 5.17s"><span class="ok">ok 7</span> <span class="gap">-</span> a volunteer does not see drafts</span><span class="ln" style="--at: 5.52s"><span class="ok">ok 8</span> <span class="gap">-</span> a volunteer cannot make themselves an organiser</span><span class="ln" style="--at: 5.87s"><span class="ok">ok 9</span> <span class="gap">-</span> a volunteer can edit their own details</span><span class="ln" style="--at: 6.21s"><span class="ok">ok 10</span> <span class="gap">-</span> a volunteer cannot post an opportunity</span><span class="ln" style="--at: 6.56s"><span class="ok">ok 11</span> <span class="gap">-</span> people() gives a volunteer other people&#x27;s names</span><span class="ln" style="--at: 6.91s"><span class="gap">{&quot;sub&quot;: &quot;a0000000-0000-4000-8000-000000000003&quot;, &quot;role&quot;: &quot;authenticated&quot;}</span></span><span class="ln" style="--at: 7.25s"><span class="ok">ok 12</span> <span class="gap">-</span> an organiser reads sign-ups for rostering</span><span class="ln" style="--at: 7.60s"><span class="ok">ok 13</span> <span class="gap">-</span> an organiser can post an opportunity</span><span class="ln cursor-line" style="--at: 7.80s"><span class="cursor"></span></span></pre>
+          <pre><span class="ln" style="--at: 1.8s"><span class="ok">$</span> docker exec -i supabase_db_l6_s1_group_project psql -U postgres -qAt &lt; supabase/tests/database/rls.test.sql</span><span class="ln" style="--at: 2.16s"><span class="gap">1..13</span></span><span class="ln" style="--at: 2.48s"><span class="ok">ok 1</span> <span class="gap">-</span> sign-up trigger creates a profile from user metadata</span><span class="ln" style="--at: 2.78s"><span class="ok">ok 2</span> <span class="gap">-</span> new users start as volunteers</span><span class="ln" style="--at: 3.1s"><span class="ok">ok 3</span> <span class="gap">-</span> sign-up trigger creates default limits</span><span class="ln" style="--at: 3.41s"><span class="gap">{&quot;sub&quot;: &quot;a0000000-0000-4000-8000-000000000001&quot;, &quot;role&quot;: &quot;authenticated&quot;}</span></span><span class="ln" style="--at: 3.72s"><span class="ok">ok 4</span> <span class="gap">-</span> a volunteer reads only their own profile</span><span class="ln" style="--at: 4.03s"><span class="ok">ok 5</span> <span class="gap">-</span> a volunteer cannot read pair rules other people set about them</span><span class="ln" style="--at: 4.35s"><span class="ok">ok 6</span> <span class="gap">-</span> a volunteer cannot read other people&#x27;s sign-ups</span><span class="ln" style="--at: 4.65s"><span class="ok">ok 7</span> <span class="gap">-</span> a volunteer does not see drafts</span><span class="ln" style="--at: 4.97s"><span class="ok">ok 8</span> <span class="gap">-</span> a volunteer cannot make themselves an organiser</span><span class="ln" style="--at: 5.28s"><span class="ok">ok 9</span> <span class="gap">-</span> a volunteer can edit their own details</span><span class="ln" style="--at: 5.59s"><span class="ok">ok 10</span> <span class="gap">-</span> a volunteer cannot post an opportunity</span><span class="ln" style="--at: 5.9s"><span class="ok">ok 11</span> <span class="gap">-</span> people() gives a volunteer other people&#x27;s names</span><span class="ln" style="--at: 6.22s"><span class="gap">{&quot;sub&quot;: &quot;a0000000-0000-4000-8000-000000000003&quot;, &quot;role&quot;: &quot;authenticated&quot;}</span></span><span class="ln" style="--at: 6.53s"><span class="ok">ok 12</span> <span class="gap">-</span> an organiser reads sign-ups for rostering</span><span class="ln" style="--at: 6.84s"><span class="ok">ok 13</span> <span class="gap">-</span> an organiser can post an opportunity</span><span class="ln cursor-line" style="--at: 7.02s"><span class="cursor"></span></span></pre>
           <div class="run">
             <div class="track"><div class="fill"></div></div>
             <span class="count"></span>

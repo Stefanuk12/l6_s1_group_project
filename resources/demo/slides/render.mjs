@@ -185,9 +185,10 @@ async function render(browser, slide) {
   const seek = (ms) =>
     evaluate(`(async () => {
       document.getAnimations().forEach((a) => (a.currentTime = ${ms}));
-      // Videos start at their data-start (seconds into the slide).
+      // Videos start at their data-start (seconds into the slide) and play
+      // at data-rate times normal speed (default 1).
       await Promise.all([...document.querySelectorAll("video")].map((v) => {
-        const t = Math.min(Math.max(0, ${ms} / 1000 - Number(v.dataset.start || 0)), v.duration - 0.001);
+        const t = Math.min(Math.max(0, (${ms} / 1000 - Number(v.dataset.start || 0)) * Number(v.dataset.rate || 1)), v.duration - 0.001);
         if (Math.abs(v.currentTime - t) < 0.0005) return null;
         return new Promise((r) => { v.addEventListener("seeked", r, { once: true }); v.currentTime = t; });
       }));
