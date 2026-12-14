@@ -4310,3 +4310,25 @@ The preview of slides 06 to 08 is open in Codium. The file is `/tmp/claude-1000/
 ### User · 2026-12-14 20:26
 
 ok yeah this is good
+
+### Claude · 2026-12-14 20:26 · claude-opus-5-5
+
+Good. The header change between slides stays as it is now, and all 33 slides are rendered with it. render.mp4 is 353.5s (5:53.5), so the video is still under 6 minutes. I've re-exported the AI usage log.
+
+*Tools used: Bash*
+
+### User · 2026-12-14 20:46
+
+there's like a stutter as the animation starts at 5.47
+
+### Claude · 2026-12-14 20:46 · claude-opus-5-5
+
+At 5.47s the video moves from slide 01 to slide 02. I'll pull out the frames around that point.
+
+The stutter is slide 01's screenshot wall. The title fades out, but the wall stays fully visible until the cut, then vanishes in one frame. I'll fade the wall out together with the title.
+
+The wall now fades out with the title. In the small frames, the header seems to read "02" while slide 01 is still on screen, so I'll check that at full size.
+
+The header reads 01 for the whole of slide 01 and only rolls to 02 once slide 02 starts, so the header is fine.
+
+*Tools used: Bash, Read*

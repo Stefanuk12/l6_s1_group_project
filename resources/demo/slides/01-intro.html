@@ -6,10 +6,12 @@
     <link rel="stylesheet" href="slides.css" />
   <style>
       /* A tilted wall of app screens drifts behind the title. */
-      .wall{position:absolute;left:50%;top:50%;display:flex;gap:36px;transform:translate(-50%,-50%) rotate(-12deg) skewX(8deg);opacity:.45;animation:drift var(--duration) linear both}
+      .wall{position:absolute;left:50%;top:50%;display:flex;gap:36px;transform:translate(-50%,-50%) rotate(-12deg) skewX(8deg);opacity:.45;animation:drift var(--duration) linear both,fade-out 500ms ease-in calc(var(--duration) - 500ms) both}
 @keyframes drift{from{translate:0 60px}to{translate:0 -60px}}
 .wcol{display:flex;flex-direction:column;gap:36px;margin-top:var(--o)}.wcol img{width:280px;border-radius:32px;border:2px solid var(--control)}
 .veil{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgb(15 42 29/.2) 260px,rgb(15 42 29/.2) 820px,var(--bg) 1080px),radial-gradient(ellipse 760px 380px at 50% 52%,var(--bg) 50%,rgb(15 42 29/.5) 85%,rgb(15 42 29/.2))}
+/* The wall and its veil fade out with the title, so slide 2 starts clean. */
+.veil{animation:fade-out 500ms ease-in calc(var(--duration) - 500ms) both}
 .title-slide .body{position:relative;z-index:2}.title-slide .header{z-index:3}</style></head>
   <body data-duration="5.5" style="--duration: 5.5s">
     <main class="slide title-slide">
