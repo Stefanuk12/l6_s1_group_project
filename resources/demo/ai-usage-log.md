@@ -3428,4 +3428,91 @@ speed up the render
 
 The renderer only builds 4 slides at a time, but this machine has 32 cores. I'm raising that to 12 at once and switching on Chrome's faster screenshot mode, which still saves lossless PNGs.
 
+The render now takes **1 minute 51 seconds** for all 33 slides, which was several minutes before. Two changes in `render.mjs` did it:
+- **12 slides at once instead of 4.** The machine has 32 cores and enough memory for that. You can still set it with `JOBS=n`.
+- **Faster screenshot mode in Chrome.** The frames are still lossless PNGs, so the quality is the same.
+
+The full video is re-rendered with the new script timings: `render.mp4` is **5:53.5**. The progress bar checks clean across every section.
+
+The AI usage log is re-exported.
+
 *Tools used: Bash*
+
+### User · 2026-12-14 18:02
+
+i want you to run a new agent fable 5.2 medium on a new context that will improve the design of the demo
+
+### Claude · 2026-12-14 18:03 · claude-opus-5-5
+
+A new Fable 5.2 agent at medium effort is now improving the demo's design in the background, starting from a fresh context. I'll pass on its report when it finishes.
+
+Before it started, I copied the current slides, `slides.css` and `render.mjs` to `ignore/slides-backup-20261214-1802`. The `resources/demo` folder isn't in git, so that backup is the only way to undo its changes.
+
+What I told it:
+- **Polish the presentation only.** I told it to follow the Northumbria AI-use policy, and not to add, remove or reword any text, labels, code or file names.
+- **Leave the timing alone.** It mustn't change slide lengths or animation timings, which are now synced to your script, and the total has to stay at 5:53.5.
+- **Keep the existing look:** same section names, brand, theme and recognisable layouts. It should refine, not redesign.
+- **Work method:** fix the weakest issues across the slides, such as consistency, spacing, alignment and readability, preferring changes in the shared `slides.css`. It then checks every changed slide's image after rendering and finishes with a full render that confirms the length.
+
+The AI usage log is re-exported.
+
+*Tools used: Agent, Bash*
+
+### User · 2026-12-14 18:06
+
+after that redesign is done, it turns out we need a face cam on each slide. so adjust each slide to allow for that
+
+### Claude · 2026-12-14 18:07 · claude-opus-5-5
+
+Will do. Once the redesign finishes, I'll render a few face cam layouts with a subtle frame on a couple of sample slides and open them in Codium for you to pick from. One will show the full slide shrunk down with the cam beneath it, as you suggested.
+
+The redesign agent is still editing and rendering the slides. I'm waiting for it to finish first so the two jobs don't overwrite each other's files.
+
+The redesign is done, so I'm moving on to the face cam options. I'll mock up three layouts on two sample slides, one with a phone (06) and the densest code slide (31), and open them in Codium.
+
+*Tools used: AskUserQuestion, Bash*
+
+### User (sent while Claude was working) · 2026-12-14 18:09
+
+<task-notification>
+<task-id>aa6c33d958a44971d</task-id>
+<tool-use-id>toolu_01QzSvKtiYQGJ5Tj2qVVVn4Q</tool-use-id>
+<output-file>/tmp/claude-1000/-home-stefan-Documents-Backup-GitHub-l6-s1-group-project/1ec158e5-7f71-4b31-9747-a4e99dd63c9b/tasks/aa6c33d958a44971d.output</output-file>
+<status>completed</status>
+<summary>Agent "Improve demo slide design" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>This agent's report was delivered to you as a message from "aa6c33d958a44971d" (its SubagentHandback call). Read it there; it is not repeated here.
+</result>
+<usage><subagent_tokens>187289</subagent_tokens><tool_uses>48</tool_uses><duration_ms>376668</duration_ms></usage>
+</task-notification>
+
+### Claude · 2026-12-14 18:10 · claude-opus-5-5
+
+The redesign agent has finished. It made 10 small fixes:
+- **Spacing and alignment:** it lined up the phones on the code slides 18–20 and centred the pipeline on slide 23.
+- **Margins:** slide 27's terminal and slide 30's tilted document both ran past the edges, and now fit.
+- **Text balance:** sub headings no longer leave a single word on the last line, and slide 31's title is back to the standard size.
+
+Its own check confirmed your text and timings are identical to before, and the video is still 5:53.5. The backup is in `ignore/slides-backup-20261214-1802` if you want to compare.
+
+For the face cam, I've opened six mockups in Codium. That's three layouts, each shown on slide 06 (with a phone) and slide 31 (dense code):
+
+- **A: Corner.** The whole slide is shrunk to 78% in the top-left, with a 16:9 cam in the bottom-right corner. It keeps the slide biggest, but the cam is the smallest, at 360×203.
+- **B: Under.** This is your idea. The slide is shrunk to 73% and centred at the top, with a 16:9 cam centred underneath at 416×216. It's balanced, but the slide is smaller and there's empty space either side of the cam.
+- **C: Side column.** The slide is shrunk to 75% on the left, with a tall 3:4 cam in a column on the right. This gives the biggest face (384×512) and works well for a person talking.
+
+Every layout keeps the full slide content and only scales it down, so no slide has to be rebuilt. I'd add the layout as one step in the render, so all 33 slides get it at once and the animations and timings stay the same.
+
+The "FACE CAM" text is only there to label the mockups; the real version will be just the subtle frame. Which layout do you want? I can also adjust sizes, for example a bigger cam in A.
+
+*Tools used: Bash, Read*
+
+### User · 2026-12-14 18:17
+
+ok we'll do c
+
+### Claude · 2026-12-14 18:18 · claude-opus-5-5
+
+The test on slides 06 and 31 works, so I'm rendering all 33 slides.
+
+*Tools used: Bash, Read*

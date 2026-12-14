@@ -231,6 +231,8 @@ body {
   font-size: 40px;
   font-weight: 500;
   color: var(--text-secondary);
+  /* Two-line sub headings break evenly instead of leaving one word behind. */
+  text-wrap: balance;
 }
 
 .content-slide,
@@ -705,3 +707,37 @@ video.phone {
 .code-window .str { color: #fde68a; }
 .code-window .gap { color: var(--text-muted); }
 .code-window .hl { color: var(--accent); font-weight: 800; }
+
+/* Face cam layout (render.mjs adds body.facecam; FACECAM=0 turns it off).
+   The whole slide is scaled to 75% on the left, with a 3:4 frame on the
+   right for the presenter's camera to be placed into when editing. */
+body.facecam {
+  background: #0a1f15;
+}
+
+body.facecam .slide {
+  position: absolute;
+  left: 32px;
+  top: 135px;
+  transform: scale(0.75);
+  transform-origin: 0 0;
+  background: var(--bg);
+  border-radius: 27px;
+  overflow: hidden;
+  outline: 3px solid rgb(95 143 114 / 0.35);
+  box-shadow: 0 27px 80px rgb(0 0 0 / 0.45);
+}
+
+body.facecam::after {
+  content: "";
+  position: absolute;
+  left: 1504px;
+  top: 284px;
+  width: 384px;
+  height: 512px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  border: 2px solid rgb(74 222 128 / 0.45);
+  background: #123020;
+  box-shadow: 0 0 40px rgb(74 222 128 / 0.12);
+}

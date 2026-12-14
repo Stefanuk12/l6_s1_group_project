@@ -5,6 +5,7 @@
 //   nix shell nixpkgs#chromium nixpkgs#ffmpeg -c node render.mjs [slide.html ...]
 //
 // Slides render in parallel (JOBS=n, default 12).
+// Each slide is framed with a face cam space; FACECAM=0 renders it full size.
 //
 // Each frame is captured by pausing the page's CSS animations at an exact
 // time, so the output is identical on every run.
@@ -167,7 +168,8 @@ async function render(browser, slide) {
 
   const span = sectionSpan.get(slide) ?? { from: 0, to: 1 }
   await evaluate(`document.body.style.setProperty("--from", ${span.from});
-    document.body.style.setProperty("--to", ${span.to});`)
+    document.body.style.setProperty("--to", ${span.to});
+    document.body.classList.toggle("facecam", ${process.env.FACECAM !== "0"});`)
 
   // Pause every animation and find out when the last one ends.
   const endMs = await evaluate(`(async () => {
