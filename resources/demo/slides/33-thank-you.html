@@ -31,6 +31,114 @@
         color: transparent;
         padding: 0 0.06em 0.08em 0;
       }
+
+      /* Bookend to slide 1: the wall of app screens returns, straight on and
+         rising, while a glow rises and light drifts upwards. */
+      .wall {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        display: flex;
+        gap: 36px;
+        transform: translate(-50%, -50%);
+        opacity: 0.45;
+        animation: rise-up var(--duration) cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      }
+      @keyframes rise-up {
+        from {
+          translate: 0 320px;
+        }
+        to {
+          translate: 0 -320px;
+        }
+      }
+      .wcol {
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+        margin-top: var(--o);
+      }
+      .wcol img {
+        width: 280px;
+        border-radius: 32px;
+        border: 2px solid var(--control);
+      }
+      .veil {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, var(--bg) 0, rgb(15 42 29 / 0.2) 200px, rgb(15 42 29 / 0.2) 880px, var(--bg) 1080px),
+          radial-gradient(ellipse 820px 520px at 50% 52%, var(--bg) 45%, rgb(15 42 29 / 0.55) 85%, rgb(15 42 29 / 0.2));
+      }
+      .horizon {
+        position: absolute;
+        left: 50%;
+        bottom: -900px;
+        width: 2400px;
+        height: 1300px;
+        translate: -50% 0;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgb(74 222 128 / 0.28), rgb(74 222 128 / 0.08) 55%, transparent);
+        animation: rise var(--duration) cubic-bezier(0.2, 0.6, 0.3, 1) both;
+      }
+      .horizon::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border-top: 2px solid rgb(74 222 128 / 0.5);
+        mask: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
+      }
+      @keyframes rise {
+        from {
+          translate: -50% 260px;
+          opacity: 0;
+        }
+        30% {
+          opacity: 1;
+        }
+        to {
+          translate: -50% 0;
+        }
+      }
+      .motes {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .motes i {
+        position: absolute;
+        bottom: -30px;
+        width: var(--s);
+        height: var(--s);
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0;
+        filter: blur(1px);
+        box-shadow: 0 0 16px rgb(74 222 128 / 0.8);
+        animation: mote var(--t) linear var(--dl) 4;
+      }
+      @keyframes mote {
+        0% {
+          transform: translateY(0);
+          opacity: 0;
+        }
+        15%,
+        80% {
+          opacity: var(--a);
+        }
+        100% {
+          transform: translateY(-1150px);
+          opacity: 0;
+        }
+      }
+      .title-slide .body {
+        position: relative;
+        z-index: 2;
+      }
+      .title-slide .header {
+        z-index: 3;
+      }
     </style>
   </head>
   <body data-duration="6" style="--duration: 6s">
@@ -49,6 +157,11 @@
           <span>Newcastle Clean Up</span>
         </div>
       </header>
+
+      <div class="wall"><div class="wcol" style="--o: 0px"><img src="assets/screen-32-184.png" alt="" /><img src="assets/screen-50-339.png" alt="" /><img src="assets/screen-59-701.png" alt="" /></div><div class="wcol" style="--o: -200px"><img src="assets/screen-181-2341.png" alt="" /><img src="assets/screen-87-1345.png" alt="" /><img src="assets/screen-315-2482.png" alt="" /></div><div class="wcol" style="--o: -60px"><img src="assets/screen-60-706.png" alt="" /><img src="assets/screen-162-2414.png" alt="" /><img src="assets/screen-93-2364.png" alt="" /></div><div class="wcol" style="--o: -260px"><img src="assets/screen-39-313.png" alt="" /><img src="assets/screen-64-621.png" alt="" /><img src="assets/screen-300-2767.png" alt="" /></div><div class="wcol" style="--o: -120px"><img src="assets/screen-397-3186.png" alt="" /><img src="assets/screen-52-452.png" alt="" /><img src="assets/screen-162-2269.png" alt="" /></div><div class="wcol" style="--o: -20px"><img src="assets/screen-50-603.png" alt="" /><img src="assets/screen-142-1947.png" alt="" /><img src="assets/screen-376-2539.png" alt="" /></div></div>
+      <div class="veil"></div>
+      <div class="horizon"></div>
+      <div class="motes"><i style="left: 24.7%; --s: 6px; --t: 7.9s; --dl: -4.3s; --a: 0.29"></i><i style="left: 3.9%; --s: 18px; --t: 8.7s; --dl: -7.2s; --a: 0.59"></i><i style="left: 23.3%; --s: 18px; --t: 6.4s; --dl: -7.0s; --a: 0.62"></i><i style="left: 27.1%; --s: 6px; --t: 8.3s; --dl: -7.3s; --a: 0.61"></i><i style="left: 20.6%; --s: 10px; --t: 6.2s; --dl: -7.8s; --a: 0.68"></i><i style="left: 83.5%; --s: 10px; --t: 5.3s; --dl: -5.5s; --a: 0.55"></i><i style="left: 50.6%; --s: 8px; --t: 6.0s; --dl: -2.5s; --a: 0.68"></i><i style="left: 80.5%; --s: 18px; --t: 8.4s; --dl: -0.1s; --a: 0.38"></i><i style="left: 69.7%; --s: 10px; --t: 8.4s; --dl: -4.6s; --a: 0.44"></i><i style="left: 59.5%; --s: 14px; --t: 6.8s; --dl: -2.1s; --a: 0.37"></i><i style="left: 78.5%; --s: 6px; --t: 5.2s; --dl: -5.6s; --a: 0.38"></i><i style="left: 53.3%; --s: 14px; --t: 7.8s; --dl: -1.3s; --a: 0.55"></i><i style="left: 8.4%; --s: 8px; --t: 7.5s; --dl: -4.0s; --a: 0.33"></i><i style="left: 43.8%; --s: 18px; --t: 6.3s; --dl: -5.0s; --a: 0.66"></i><i style="left: 11.7%; --s: 6px; --t: 7.8s; --dl: -2.5s; --a: 0.51"></i><i style="left: 84.8%; --s: 6px; --t: 6.3s; --dl: -1.6s; --a: 0.46"></i><i style="left: 6.1%; --s: 6px; --t: 8.6s; --dl: -8.6s; --a: 0.58"></i><i style="left: 94.1%; --s: 6px; --t: 6.3s; --dl: -2.9s; --a: 0.32"></i><i style="left: 64.6%; --s: 18px; --t: 7.7s; --dl: -0.7s; --a: 0.53"></i><i style="left: 87.8%; --s: 10px; --t: 5.5s; --dl: -3.4s; --a: 0.68"></i><i style="left: 33.8%; --s: 6px; --t: 6.5s; --dl: -4.1s; --a: 0.41"></i><i style="left: 79.2%; --s: 10px; --t: 7.3s; --dl: -4.0s; --a: 0.34"></i><i style="left: 90.0%; --s: 6px; --t: 5.2s; --dl: -0.5s; --a: 0.33"></i><i style="left: 67.0%; --s: 8px; --t: 7.4s; --dl: -4.9s; --a: 0.51"></i><i style="left: 32.9%; --s: 6px; --t: 5.5s; --dl: -4.8s; --a: 0.60"></i><i style="left: 41.3%; --s: 8px; --t: 6.9s; --dl: -2.2s; --a: 0.43"></i><i style="left: 5.5%; --s: 14px; --t: 6.8s; --dl: -5.8s; --a: 0.44"></i><i style="left: 22.7%; --s: 8px; --t: 5.1s; --dl: -2.3s; --a: 0.36"></i><i style="left: 22.0%; --s: 8px; --t: 6.7s; --dl: -2.4s; --a: 0.40"></i><i style="left: 87.5%; --s: 10px; --t: 7.3s; --dl: -8.9s; --a: 0.43"></i><i style="left: 88.5%; --s: 6px; --t: 7.0s; --dl: -0.8s; --a: 0.34"></i><i style="left: 85.9%; --s: 8px; --t: 6.3s; --dl: -5.9s; --a: 0.61"></i><i style="left: 63.7%; --s: 14px; --t: 7.1s; --dl: -5.9s; --a: 0.56"></i><i style="left: 27.8%; --s: 14px; --t: 8.8s; --dl: -0.7s; --a: 0.69"></i><i style="left: 94.3%; --s: 8px; --t: 5.2s; --dl: -8.1s; --a: 0.31"></i><i style="left: 95.0%; --s: 6px; --t: 8.5s; --dl: -6.2s; --a: 0.46"></i><i style="left: 47.3%; --s: 14px; --t: 8.7s; --dl: -2.0s; --a: 0.25"></i><i style="left: 90.5%; --s: 6px; --t: 7.4s; --dl: -2.3s; --a: 0.43"></i><i style="left: 75.9%; --s: 14px; --t: 8.5s; --dl: -5.0s; --a: 0.65"></i><i style="left: 21.4%; --s: 18px; --t: 6.3s; --dl: -8.0s; --a: 0.60"></i><i style="left: 47.3%; --s: 18px; --t: 6.8s; --dl: -0.7s; --a: 0.56"></i><i style="left: 12.8%; --s: 18px; --t: 8.5s; --dl: -5.5s; --a: 0.31"></i><i style="left: 36.8%; --s: 18px; --t: 8.6s; --dl: -2.7s; --a: 0.41"></i><i style="left: 9.2%; --s: 18px; --t: 6.8s; --dl: -1.8s; --a: 0.69"></i><i style="left: 39.3%; --s: 14px; --t: 8.4s; --dl: -3.6s; --a: 0.28"></i><i style="left: 89.9%; --s: 10px; --t: 7.0s; --dl: -3.9s; --a: 0.64"></i></div>
 
       <div class="body">
         <img class="logo in" style="--i: 1" src="assets/logo.svg" alt="" />

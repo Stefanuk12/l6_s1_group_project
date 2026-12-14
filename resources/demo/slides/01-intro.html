@@ -4,7 +4,13 @@
     <meta charset="utf-8" />
     <title>01 Intro</title>
     <link rel="stylesheet" href="slides.css" />
-  </head>
+  <style>
+      /* A tilted wall of app screens drifts behind the title. */
+      .wall{position:absolute;left:50%;top:50%;display:flex;gap:36px;transform:translate(-50%,-50%) rotate(-12deg) skewX(8deg);opacity:.45;animation:drift var(--duration) linear both}
+@keyframes drift{from{translate:0 60px}to{translate:0 -60px}}
+.wcol{display:flex;flex-direction:column;gap:36px;margin-top:var(--o)}.wcol img{width:280px;border-radius:32px;border:2px solid var(--control)}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgb(15 42 29/.2) 260px,rgb(15 42 29/.2) 820px,var(--bg) 1080px),radial-gradient(ellipse 760px 380px at 50% 52%,var(--bg) 50%,rgb(15 42 29/.5) 85%,rgb(15 42 29/.2))}
+.title-slide .body{position:relative;z-index:2}.title-slide .header{z-index:3}</style></head>
   <body data-duration="5.5" style="--duration: 5.5s">
     <main class="slide title-slide">
       <header class="header">
@@ -22,7 +28,7 @@
         </div>
       </header>
 
-      <div class="body">
+      <div class="wall"><div class="wcol" style="--o:0px"><img src="assets/screen-32-184.png"><img src="assets/screen-50-339.png"><img src="assets/screen-59-701.png"></div><div class="wcol" style="--o:-200px"><img src="assets/screen-181-2341.png"><img src="assets/screen-87-1345.png"><img src="assets/screen-315-2482.png"></div><div class="wcol" style="--o:0px"><img src="assets/screen-60-706.png"><img src="assets/screen-162-2414.png"><img src="assets/screen-93-2364.png"></div><div class="wcol" style="--o:-200px"><img src="assets/screen-39-313.png"><img src="assets/screen-64-621.png"><img src="assets/screen-300-2767.png"></div><div class="wcol" style="--o:0px"><img src="assets/screen-397-3186.png"><img src="assets/screen-52-452.png"><img src="assets/screen-162-2269.png"></div><div class="wcol" style="--o:-200px"><img src="assets/screen-50-603.png"><img src="assets/screen-142-1947.png"><img src="assets/screen-376-2539.png"></div></div><div class="veil"></div><div class="body">
         <img class="logo in" style="--i: 1" src="assets/logo.svg" alt="" />
         <p class="module in" style="--i: 2">KV6014 | Challenge 2: Volunteering</p>
         <h1 class="in" style="--i: 3">Newcastle Clean Up</h1>

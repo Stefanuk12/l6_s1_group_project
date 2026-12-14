@@ -4,14 +4,15 @@
 //
 //   nix shell nixpkgs#chromium nixpkgs#ffmpeg -c node render.mjs [slide.html ...]
 //
-// Slides render in parallel (JOBS=n, default 12).
+// Frames render in parallel across browsers (JOBS=n, default up to 24):
+// each slide is split into chunks of frames so even one slide uses every core.
 // Each slide is framed with a face cam space; FACECAM=0 renders it full size.
 //
 // Each frame is captured by pausing the page's CSS animations at an exact
 // time, so the output is identical on every run.
 import { spawn, execFileSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
-import { tmpdir } from "node:os"
+import { availableParallelism, tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
@@ -27,9 +28,11 @@ const slides = process.argv.slice(2).length
       .filter((f) => f.endsWith(".html"))
       .sort()
 
-// Work out where each slide sits in its section, so the progress bar can
-// show progress through the section rather than the single slide.
+// Work out where each slide sits in its section. The progress bar is one
+// bar for the whole video, split into a segment per section (sized by the
+// section's length); the current section's segment fills as the slide plays.
 const sectionSpan = new Map()
+let sections = []
 {
   const all = readdirSync(here)
     .filter((f) => f.endsWith(".html"))
@@ -48,18 +51,20 @@ const sectionSpan = new Map()
   for (const { file, section, seconds } of info) {
     const total = totals.get(section) || 1
     const start = elapsed.get(section) ?? 0
-    sectionSpan.set(file, { from: start / total, to: (start + seconds) / total })
+    sectionSpan.set(file, { section, from: start / total, to: (start + seconds) / total })
     elapsed.set(section, start + seconds)
   }
+  sections = [...totals].map(([name, seconds]) => ({ name, seconds }))
 }
 
 mkdirSync(join(here, "png"), { recursive: true })
 mkdirSync(join(here, "video"), { recursive: true })
 
-// Slides render in parallel, each worker driving its own headless Chromium
-// (separate browsers, so no tab is throttled as a background tab).
-// JOBS=n sets how many at once.
-const JOBS = Math.max(1, Math.min(slides.length, Number(process.env.JOBS) || 12))
+// Work is shared between JOBS headless Chromiums (separate browsers, so no
+// tab is throttled as a background tab). Each slide is cut into chunks of
+// CHUNK frames, and any browser can take any chunk.
+const JOBS = Math.max(1, Number(process.env.JOBS) || Math.min(24, availableParallelism()))
+const CHUNK = 45
 const profile = mkdtempSync(join(tmpdir(), "slides-render-"))
 
 async function launch() {
@@ -143,7 +148,10 @@ function run(command, args) {
   })
 }
 
-async function render(browser, slide) {
+// Load a slide in a browser (reusing it if that browser already has it open)
+// and pause its animations; returns helpers to seek and capture frames.
+async function open(browser, slide) {
+  if (browser.slide === slide) return browser.page
   const { send, waitForEvent, sessionId } = browser
 
   async function evaluate(expression) {
@@ -161,14 +169,20 @@ async function render(browser, slide) {
     writeFileSync(path, Buffer.from(data, "base64"))
   }
 
-  const name = slide.replace(/\.html$/, "")
   const loaded = waitForEvent("Page.loadEventFired", sessionId)
   await send("Page.navigate", { url: pathToFileURL(join(here, slide)).href }, sessionId)
   await loaded
 
-  const span = sectionSpan.get(slide) ?? { from: 0, to: 1 }
-  await evaluate(`document.body.style.setProperty("--from", ${span.from});
-    document.body.style.setProperty("--to", ${span.to});
+  const span = sectionSpan.get(slide) ?? { section: null, from: 0, to: 1 }
+  const current = sections.findIndex((s) => s.name === span.section)
+  const segments = sections.map((s, i) => {
+    const [from, to] = i < current ? [1, 1] : i > current ? [0, 0] : [span.from, span.to]
+    // On a section's first slide the active pill hands over from the last one.
+    const opening = span.from === 0
+    const cls = i === current ? (opening ? " current enter" : " current") : opening && i === current - 1 ? " leave" : ""
+    return `<div class="seg${cls}" style="flex-grow: ${s.seconds}; --from: ${from}; --to: ${to}"></div>`
+  })
+  await evaluate(`document.querySelector(".progress").innerHTML = ${JSON.stringify(segments.join(""))};
     document.body.classList.toggle("facecam", ${process.env.FACECAM !== "0"});`)
 
   // Pause every animation and find out when the last one ends.
@@ -197,54 +211,84 @@ async function render(browser, slide) {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     })()`)
 
-  if (endMs > 0) {
-    const frames = mkdtempSync(join(tmpdir(), "slides-frames-"))
-    const total = Math.round(((fixedMs || endMs + HOLD_MS) / 1000) * FPS)
-    for (let frame = 0; frame < total; frame++) {
-      await seek((frame / FPS) * 1000)
-      await screenshot(join(frames, String(frame).padStart(5, "0") + ".png"))
-    }
-    await run("ffmpeg", [
-      "-v",
-      "error",
-      "-y",
-      "-framerate",
-      String(FPS),
-      "-i",
-      join(frames, "%05d.png"),
-      "-c:v",
-      "libx264",
-      "-crf",
-      "14",
-      "-preset",
-      "slow",
-      "-pix_fmt",
-      "yuv420p",
-      "-movflags",
-      "+faststart",
-      join(here, "video", name + ".mp4"),
-    ])
-    rmSync(frames, { recursive: true })
-    console.log(`video/${name}.mp4  ${(total / FPS).toFixed(1)}s (${total} frames)`)
-  }
-
-  // The still shows the slide just before its fade-out.
-  await seek(fixedMs ? fixedMs - 700 : endMs)
-  await screenshot(join(here, "png", name + ".png"))
-  console.log(`png/${name}.png`)
+  browser.slide = slide
+  browser.page = { seek, screenshot, endMs, fixedMs }
+  return browser.page
 }
 
-const queue = [...slides]
-await Promise.all(
-  Array.from({ length: JOBS }, async () => {
-    const browser = await launch()
-    try {
-      for (let slide; (slide = queue.shift()); ) await render(browser, slide)
-    } finally {
-      await browser.close()
-    }
-  }),
-)
+function encode(name, frames, total) {
+  return run("ffmpeg", [
+    "-v",
+    "error",
+    "-y",
+    "-framerate",
+    String(FPS),
+    "-i",
+    join(frames, "%05d.png"),
+    "-c:v",
+    "libx264",
+    "-crf",
+    "14",
+    "-preset",
+    "slow",
+    "-pix_fmt",
+    "yuv420p",
+    "-movflags",
+    "+faststart",
+    join(here, "video", name + ".mp4"),
+  ]).then(() => {
+    rmSync(frames, { recursive: true })
+    console.log(`video/${name}.mp4  ${(total / FPS).toFixed(1)}s (${total} frames)`)
+  })
+}
+
+// Run tasks on the browsers, each browser taking the next task when free.
+async function pool(browsers, tasks) {
+  const queue = [...tasks]
+  await Promise.all(
+    browsers.map(async (browser) => {
+      for (let task; (task = queue.shift()); ) await task(browser)
+    }),
+  )
+}
+
+const browsers = await Promise.all(Array.from({ length: JOBS }, launch))
+const encodes = []
+try {
+  // 1. Load each slide once: take its still and work out its frame count.
+  const jobs = []
+  await pool(
+    browsers,
+    slides.map((slide) => async (browser) => {
+      const name = slide.replace(/\.html$/, "")
+      const { seek, screenshot, endMs, fixedMs } = await open(browser, slide)
+      // The still shows the slide just before its fade-out.
+      await seek(fixedMs ? fixedMs - 700 : endMs)
+      await screenshot(join(here, "png", name + ".png"))
+      console.log(`png/${name}.png`)
+      if (!(endMs > 0)) return
+      const total = Math.round(((fixedMs || endMs + HOLD_MS) / 1000) * FPS)
+      jobs.push({ slide, name, total, frames: mkdtempSync(join(tmpdir(), "slides-frames-")), left: Math.ceil(total / CHUNK) })
+    }),
+  )
+
+  // 2. Capture every slide's frames in chunks; encode a slide once its last
+  //    chunk is in.
+  const chunks = jobs.flatMap((job) =>
+    Array.from({ length: job.left }, (_, c) => async (browser) => {
+      const { seek, screenshot } = await open(browser, job.slide)
+      for (let frame = c * CHUNK; frame < Math.min(job.total, (c + 1) * CHUNK); frame++) {
+        await seek((frame / FPS) * 1000)
+        await screenshot(join(job.frames, String(frame).padStart(5, "0") + ".png"))
+      }
+      if (--job.left === 0) encodes.push(encode(job.name, job.frames, job.total))
+    }),
+  )
+  await pool(browsers, chunks)
+} finally {
+  await Promise.all(browsers.map((browser) => browser.close()))
+}
+await Promise.all(encodes)
 
 // Stitch every slide clip, in filename order, into one render.mp4.
 const clips = readdirSync(join(here, "video"))

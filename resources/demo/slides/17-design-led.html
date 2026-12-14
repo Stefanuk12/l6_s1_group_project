@@ -21,6 +21,33 @@
         border-radius: 20px;
         box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
       }
+
+      /* Ripple: the screens come in as a diagonal wave from the top left,
+         then a single lift sweeps across them the same way. */
+      .screens .phone-stack.ripple {
+        animation:
+          ripple-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(700ms + var(--d) * 90ms) both,
+          ripple-lift 1400ms ease-in-out calc(3.6s + var(--d) * 110ms) both;
+      }
+      @keyframes ripple-in {
+        from {
+          opacity: 0;
+          transform: translateY(40px) scale(0.85);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes ripple-lift {
+        0%,
+        100% {
+          translate: 0 0;
+        }
+        40% {
+          translate: 0 -22px;
+        }
+      }
     </style>
   </head>
   <body data-duration="7.5" style="--duration: 7.5s">
@@ -46,22 +73,22 @@
           The entire application as a clickable Figma prototype, with core screens built in code
         </p>
         <div class="screens">
-          <div class="phone-stack in" style="--i: 2"><img src="assets/screen-158-2059.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 2"><img src="assets/screen-1-4.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 2"><img src="assets/screen-1-9.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 2"><img src="assets/screen-52-452.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 3"><img src="assets/screen-32-184.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 3"><img src="assets/screen-162-2031.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 3"><img src="assets/screen-59-579.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 3"><img src="assets/screen-60-543.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 4"><img src="assets/screen-60-706.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 4"><img src="assets/screen-64-621.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 4"><img src="assets/screen-376-2570.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 4"><img src="assets/screen-181-2341.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 5"><img src="assets/screen-397-3186.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 5"><img src="assets/screen-142-1947.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 5"><img src="assets/screen-93-2037.png" alt="" /></div>
-          <div class="phone-stack in" style="--i: 5"><img src="assets/screen-773-5353.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 0"><img src="assets/screen-158-2059.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 1"><img src="assets/screen-1-4.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 2"><img src="assets/screen-1-9.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 3"><img src="assets/screen-52-452.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 4"><img src="assets/screen-32-184.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 5"><img src="assets/screen-162-2031.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 6"><img src="assets/screen-59-579.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 7"><img src="assets/screen-60-543.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 1"><img src="assets/screen-60-706.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 2"><img src="assets/screen-64-621.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 3"><img src="assets/screen-376-2570.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 4"><img src="assets/screen-181-2341.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 5"><img src="assets/screen-397-3186.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 6"><img src="assets/screen-142-1947.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 7"><img src="assets/screen-93-2037.png" alt="" /></div>
+          <div class="phone-stack ripple" style="--d: 8"><img src="assets/screen-773-5353.png" alt="" /></div>
         </div>
       </div>
 
