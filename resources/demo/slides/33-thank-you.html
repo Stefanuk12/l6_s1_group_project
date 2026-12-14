@@ -139,6 +139,16 @@
       .title-slide .header {
         z-index: 3;
       }
+
+      /* Rises out of the dip at the end of slide 32. */
+      .slide {
+        animation: dip-in 1000ms ease-out both;
+      }
+      @keyframes dip-in {
+        from {
+          opacity: 0;
+        }
+      }
     </style>
   </head>
   <body data-duration="6" style="--duration: 6s">

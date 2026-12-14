@@ -349,7 +349,7 @@
         }
       }
 
-      /* RLS chip: empty until the database tests finish, then ticks. */
+      /* Chip ticks: empty until --tick, then filled. */
       .chip i.pending {
         background: transparent;
         border: 2px solid var(--accent);
@@ -366,7 +366,7 @@
           transform: none;
         }
       }
-      .chip.rls {
+      .chip {
         animation:
           fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) both,
           chip-on 400ms ease var(--tick) forwards;
@@ -392,6 +392,21 @@
         margin-top: -1px;
         background: rgb(74 222 128 / 0.5);
       }
+
+      /* Chips start unticked; the line draws from each chip to the next and
+         ticks it on arrival. The last one draws while the database tests run. */
+      .chip + .chip::before {
+        transform: scaleX(0);
+        transform-origin: left;
+        background: var(--accent);
+        box-shadow: 0 0 10px rgb(74 222 128 / 0.7);
+        animation: link var(--len, 500ms) ease-in-out var(--link) forwards;
+      }
+      @keyframes link {
+        to {
+          transform: scaleX(1);
+        }
+      }
     </style>
   </head>
   <body data-duration="9" style="--duration: 9s">
@@ -415,8 +430,8 @@
         <h1 class="in" style="--i: 0">Automated checks on every change</h1>
         <div class="runs">
           <span class="label in" style="--i: 1">Run on every change</span
-          ><span class="chip" style="--at: 1s"
-            ><i
+          ><span class="chip" style="--at: 1s; --tick: 3.4s"
+            ><i class="pending"
               ><svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -427,8 +442,8 @@
               >
                 <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
             >Format, typing, and linting checks</span
-          ><span class="chip" style="--at: 1.7s"
-            ><i
+          ><span class="chip" style="--at: 1s; --tick: 4s; --link: 3.5s"
+            ><i class="pending"
               ><svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -439,8 +454,8 @@
               >
                 <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
             >Unit and component tests</span
-          ><span class="chip" style="--at: 2.4s"
-            ><i
+          ><span class="chip" style="--at: 1s; --tick: 4.6s; --link: 4.1s"
+            ><i class="pending"
               ><svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -451,7 +466,7 @@
               >
                 <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
             >Accessibility checks via axe</span
-          ><span class="chip rls" style="--tick: 7.02s; --at: 3.1s"
+          ><span class="chip rls" style="--tick: 7.02s; --at: 1s; --link: 4.7s; --len: 2320ms"
             ><i class="pending"
               ><svg
                 viewBox="0 0 24 24"

@@ -32,6 +32,7 @@ const slides = process.argv.slice(2).length
 // bar for the whole video, split into a segment per section (sized by the
 // section's length); the current section's segment fills as the slide plays.
 const sectionSpan = new Map()
+const previousHeader = new Map()
 let sections = []
 {
   const all = readdirSync(here)
@@ -43,8 +44,12 @@ let sections = []
       file,
       section: html.match(/class="section">([^<]*)</)?.[1].trim() ?? file,
       seconds: Number(html.match(/data-duration="([\d.]+)"/)?.[1] ?? 0),
+      header: Object.fromEntries(
+        ["number", "name", "role", "section"].map((k) => [k, html.match(new RegExp(`class="${k}">([^<]*)<`))?.[1].trim() ?? ""]),
+      ),
     }
   })
+  info.forEach((slide, i) => i && previousHeader.set(slide.file, info[i - 1].header))
   const totals = new Map()
   for (const { section, seconds } of info) totals.set(section, (totals.get(section) ?? 0) + seconds)
   const elapsed = new Map()
@@ -184,6 +189,43 @@ async function open(browser, slide) {
   })
   await evaluate(`document.querySelector(".progress").innerHTML = ${JSON.stringify(segments.join(""))};
     document.body.classList.toggle("facecam", ${process.env.FACECAM !== "0"});`)
+
+  // The header carries on from the previous slide. Within a section only the
+  // number changes; on a new section the pill's whole contents and the
+  // section name change. Each changed part holds its old and new contents
+  // (.was, .now); the pill also gets its old and new widths (--w0, --w1).
+  const before = previousHeader.get(slide)
+  if (before)
+    await evaluate(`(() => {
+      const before = ${JSON.stringify(before)};
+      const p = document.querySelector(".presenter");
+      if (!p) return;
+      const text = (k) => p.querySelector("." + k)?.textContent.trim() ?? "";
+      const scale = document.body.classList.contains("facecam") ? 0.75 : 1;
+      const swap = (el, oldHTML) => {
+        const newHTML = el.innerHTML;
+        el.classList.add("swap");
+        el.innerHTML = '<span class="was">' + oldHTML + '</span><span class="now">' + newHTML + "</span>";
+      };
+      const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      if (text("section") !== before.section || text("name") !== before.name) {
+        document.body.classList.add("header-swap", "new-section");
+        const pill = p.querySelector(".pill");
+        const w1 = pill.getBoundingClientRect().width / scale;
+        const newHTML = pill.innerHTML;
+        const oldHTML = ["number", "name", "role"].map((k) => '<span class="' + k + '">' + esc(before[k]) + "</span>").join("");
+        pill.innerHTML = oldHTML;
+        const w0 = pill.getBoundingClientRect().width / scale;
+        pill.innerHTML = newHTML;
+        swap(pill, oldHTML);
+        pill.style.setProperty("--w0", w0 + "px");
+        pill.style.setProperty("--w1", w1 + "px");
+        swap(p.querySelector(".section"), esc(before.section));
+      } else if (text("number") !== before.number) {
+        document.body.classList.add("header-swap");
+        swap(p.querySelector(".number"), esc(before.number));
+      }
+    })()`)
 
   // Pause every animation and find out when the last one ends.
   const endMs = await evaluate(`(async () => {

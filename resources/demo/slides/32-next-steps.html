@@ -134,6 +134,17 @@
         background: var(--accent);
         box-shadow: 0 0 12px rgb(74 222 128 / 0.6);
       }
+
+      /* Last slide before the close: the whole slide dips into the
+         background so the closing slide can rise out of it. */
+      .slide {
+        animation: dip-out 900ms ease-in calc(var(--duration) - 900ms) both;
+      }
+      @keyframes dip-out {
+        to {
+          opacity: 0;
+        }
+      }
     </style>
   </head>
   <body data-duration="16.5" style="--duration: 16.5s">

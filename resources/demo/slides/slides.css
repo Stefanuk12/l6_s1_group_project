@@ -846,3 +846,100 @@ body.facecam::after {
     transparent 80%
   );
 }
+
+/* Header handover from the previous slide (render.mjs fills in .was, the
+   old contents, and .now, the new). Within a section the number rolls up;
+   on a new section the pill's contents slide across while the pill resizes
+   once, the section name follows, and the pill's border glows. */
+.header-swap .presenter.in {
+  animation: none;
+}
+.swap {
+  position: relative;
+}
+.swap > .was {
+  position: absolute;
+}
+.pill .number.swap {
+  display: inline-block;
+  overflow: hidden;
+}
+.pill .number.swap > span {
+  display: inline-block;
+}
+.pill .number.swap > .was {
+  left: 0;
+  animation: roll-out 450ms cubic-bezier(0.5, 0, 0.2, 1) 150ms both;
+}
+.pill .number.swap > .now {
+  animation: roll-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms both;
+}
+@keyframes roll-out {
+  to {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+}
+@keyframes roll-in {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+.pill.swap {
+  box-sizing: border-box;
+  overflow: hidden;
+  animation:
+    pill-width 700ms cubic-bezier(0.4, 0, 0.2, 1) 200ms both,
+    pill-glow 1400ms ease 150ms both;
+}
+.pill.swap > span {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap;
+}
+.pill.swap > .was {
+  animation: slide-out 400ms cubic-bezier(0.5, 0, 0.2, 1) 150ms both;
+}
+.pill.swap > .now {
+  animation: slide-in 550ms cubic-bezier(0.2, 0.7, 0.2, 1) 400ms both;
+}
+.presenter .section.swap > span {
+  white-space: nowrap;
+}
+.presenter .section.swap > .was {
+  left: 0;
+  animation: slide-out 400ms cubic-bezier(0.5, 0, 0.2, 1) 220ms both;
+}
+.presenter .section.swap > .now {
+  display: inline-block;
+  animation: slide-in 550ms cubic-bezier(0.2, 0.7, 0.2, 1) 480ms both;
+}
+@keyframes pill-width {
+  from {
+    width: var(--w0);
+  }
+  to {
+    width: var(--w1);
+  }
+}
+@keyframes pill-glow {
+  30% {
+    border-color: var(--accent);
+    box-shadow: 0 0 28px rgb(74 222 128 / 0.45);
+  }
+}
+@keyframes slide-out {
+  to {
+    transform: translateX(-48px);
+    opacity: 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}

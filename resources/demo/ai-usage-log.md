@@ -4160,4 +4160,153 @@ add timings to the script
 
 I'll add each slide's start and end time to the script, taken from the slide durations. First, the current format:
 
+I've added timings to [script.md](resources/demo/script.md), taken from the length of each slide in the current render.
+
+- **Section headings** now show when each person's part starts and ends, for example "## 2. Faris, designer: joining, home and invites (0:33 to 1:21.5)".
+- **Slide headings** show the start, end and length, for example "### Slide 06 (0:54.5 to 1:13, 18.5s)".
+
+The last slide ends at 5:53.5, which matches render.mp4. If you change any slide lengths later, these timings will need updating to match. I've re-exported the AI usage log.
+
 *Tools used: Bash*
+
+### User · 2026-12-14 20:13
+
+for slide 27 i mean like keep each thing unticked. then the line goes across and ticks them b
+
+### Claude · 2026-12-14 20:13 · claude-opus-5-5
+
+I'll read slide 27's chip and line markup first.
+
+There are two lines this could mean, so I'll ask which one you want.
+
+I'll make three options for slide 27. First, the CSS for the RLS chip's empty state, so I can reuse it.
+
+Now I'll check the chip row in each option at 2.0s, 4.2s, 5.2s and 7.5s.
+
+All three options tick the chips in order. B's sweep line runs just below the area I cropped, so it doesn't show in these frames. I'll open the three videos.
+
+I've made three versions of slide 27 and opened them in Codium (they're in `slides/variants/out/`). In all three, every chip comes in unticked:
+- **27-A, progress bar:** the green bar under the terminal ticks the chips as it fills. The first three tick at about 3.7s, 4.7s and 5.6s, and the RLS chip ticks when the bar finishes at 7.0s.
+- **27-B, sweep line:** a new glowing line sweeps left to right under the chip row from 3.4s, ticking each of the first three chips as it passes. The RLS chip still ticks when the database tests finish.
+- **27-C, connector lines:** the first chip ticks at 3.4s, then the short lines between chips draw from one to the next, ticking each chip as they arrive. The last line draws slowly while the database tests run, and reaches the RLS chip as it ticks at 7.0s.
+
+I've checked frames from each, and the chips tick in order in all three. I've also re-exported the AI usage log.
+
+Which one do you want?
+
+*Tools used: AskUserQuestion, Bash, Read*
+
+### User · 2026-12-14 20:15
+
+ok like c but have all of the chips open to start rather than coming in one by one
+
+### Claude · 2026-12-14 20:15 · claude-opus-5-5
+
+I'll apply C to the real slide, with all four chips coming in together at 1s.
+
+Slide 27 now uses option C, with all four chips coming in together, unticked, at 1s. The first chip ticks at 3.4s. The connector line then draws to each next chip and ticks it as it arrives. The last line draws slowly while the database tests run, and the RLS chip ticks at 7.0s when they finish.
+
+I checked frames at 1.8s (all unticked), 4.3s (two ticked) and 7.5s (all ticked). I've deleted the variants and rebuilt render.mp4, which is still 353.5s. The new slide 27 video is open in Codium, and I've re-exported the AI usage log.
+
+*Tools used: Bash, Read*
+
+### User · 2026-12-14 20:17
+
+lastly make the transition to the last slide more graceful
+
+### Claude · 2026-12-14 20:17 · claude-opus-5-5
+
+To make the move into slide 33 smoother, I first need to see how slides end and begin now.
+
+Now I'll cut the preview clips. The variant pages aren't in the real slide order, so their progress bar won't fill as it does in the full video.
+
+My command didn't run the ffmpeg steps (zsh doesn't split a command stored in a variable), but it still deleted the variant renders. I'll render them again and cut the clips with a function instead.
+
+The clips are made. I'll check frames from the middle of each transition.
+
+All three transitions work. In B and C the progress bar looks empty during the transition, but that only happens in these previews, not the real video. I'll open the clips.
+
+I've made three ways to move from slide 32 into the last slide, and opened them in Codium. Each clip is the last 2.5 seconds of slide 32 followed by the start of slide 33.
+
+- **A, crossfade (transition-A.mp4):** slide 32 dissolves into slide 33 over 1 second, with the title building on top. This trims 1 second off the video, which would then be 352.5s.
+- **B, dip to dark (transition-B.mp4):** all of slide 32 fades into the dark background over about 1 second. Then slide 33 fades up out of it. It's the calmest option, with a short dark pause between the two.
+- **C, push through (transition-C.mp4):** slide 32's content zooms forward slightly and blurs away. Then slide 33's screenshot wall comes into focus from a slight zoom.
+
+In B and C the pills at the bottom look empty during the transition. That only happens in these previews, not in the real video.
+
+Before, slide 32's text faded for half a second and slide 33 cut straight in with its screenshot wall already showing. I've re-exported the AI usage log.
+
+Which one do you want?
+
+I'll apply B to the real slides 32 and 33.
+
+The move into the last slide now uses option B, dip to dark. In the final 0.9s of slide 32, the whole slide fades into the dark background. Slide 33 then fades up out of it over 1s while its title builds.
+
+I checked frames in the full render around 5:47. Slide 32 is fading out, then it's briefly dark, then slide 33 rises in, and the progress pills show correctly. I've deleted the variants and rebuilt render.mp4, which is still 353.5s (5:53.5). I've also re-exported the AI usage log.
+
+*Tools used: Bash, Read*
+
+### User · 2026-12-14 20:20
+
+lastly make the transition on the header between slides and section nicer
+
+### Claude · 2026-12-14 20:20 · claude-opus-5-5
+
+I'll start with the header's CSS and see which slides already animate it.
+
+Next, the CSS for the three styles. I'm adding it temporarily, with each style switched on by a body class, so I can render all three from the same slides.
+
+I'll pull header crops from each preview: three frames through the number change and four through the section change.
+
+All three styles run. The changed parts swap over while the pill resizes. I'll open the previews.
+
+I've made three styles for how the header changes between slides, and opened previews of each in Codium.
+
+Each preview covers a number change (slide 06 to 07, about 1.2s in), then a section change from Faris to Tameem (slide 07 to 08, about 4.9s in). In all three, only the parts that change animate, the pill resizes smoothly to fit the new text, and the old fade-in of the whole header at the start of each section is turned off.
+
+- **A, roll (header-A.mp4):** the old text rolls up and out while the new text rolls up from below. The number, name, role and section follow one after another.
+- **B, blur crossfade (header-B.mp4):** the old text blurs away and the new text sharpens in.
+- **C, slide across (header-C.mp4):** the number rolls like A. The name, role and section slide out to the left while the new text slides in from the right. On a new section, the pill's border also glows green briefly.
+
+The files are in my scratchpad folder:
+- `/tmp/claude-1000/-home-stefan-Documents-Backup-GitHub-l6-s1-group-project/3caa6b6b-1c6d-4f00-9a01-a4bd6ccf5d86/scratchpad/hdr/header-A.mp4`
+- `/tmp/claude-1000/-home-stefan-Documents-Backup-GitHub-l6-s1-group-project/3caa6b6b-1c6d-4f00-9a01-a4bd6ccf5d86/scratchpad/hdr/header-B.mp4`
+- `/tmp/claude-1000/-home-stefan-Documents-Backup-GitHub-l6-s1-group-project/3caa6b6b-1c6d-4f00-9a01-a4bd6ccf5d86/scratchpad/hdr/header-C.mp4`
+
+Your saved videos for slides 06, 07 and 08 currently show style C, because I rendered it last. render.mp4 also still has the old header. Once you pick a style, I'll keep only that one and re-render everything. I've re-exported the AI usage log.
+
+Which style do you want?
+
+*Tools used: Bash, Read*
+
+### User · 2026-12-14 20:22
+
+ok i like c but the resizing and text c hanging of faris to tameem feels weird. fix that
+
+### Claude · 2026-12-14 20:23 · claude-opus-5-5
+
+I'll handle a new section differently. Before, the name, then the role, each resized and slid on their own, which pushed the role sideways while the name was still moving. Now the pill's whole contents slide out together, the new contents slide in, and the pill resizes once. Changes within a section still just roll the number. I'm also keeping only option C and removing A and B.
+
+I'll check the header on every slide's final frame for anything broken.
+
+All 33 headers show the right number, name, role and section, with no old text left behind. The blank and title-text tiles in the sheet came from my crop command, not from the slides.
+
+I've fixed the Faris to Tameem change and applied option C to every slide.
+
+Before, the name and the role each resized and slid on their own, so the role was pushed sideways while the name was still moving. Now, when a new section starts:
+- Everything in the pill (number, name and role) slides out to the left together.
+- The pill resizes once, smoothly, to fit the new text.
+- The new contents slide in from the right.
+- The section name follows a moment later, and the pill's border glows green briefly.
+
+Between slides in the same section, only the number rolls up. The old fade-in of the whole header at the start of each section is turned off.
+
+I've re-rendered all slides, and render.mp4 is still 353.5s. I checked every slide's header and they're all correct. I've also re-exported the AI usage log.
+
+The preview of slides 06 to 08 is open in Codium. The file is `/tmp/claude-1000/-home-stefan-Documents-Backup-GitHub-l6-s1-group-project/3caa6b6b-1c6d-4f00-9a01-a4bd6ccf5d86/scratchpad/hdr/header-C2.mp4`.
+
+*Tools used: Bash, Read*
+
+### User · 2026-12-14 20:26
+
+ok yeah this is good
