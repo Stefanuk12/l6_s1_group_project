@@ -4145,3 +4145,19 @@ The new render script didn't make the full render faster. It took 2:03 compared 
 ### User · 2026-12-14 20:07
 
 yes this is good
+
+### Claude · 2026-12-14 20:07 · claude-opus-5-5
+
+Great, the icons stay as they are: an outline when each step appears, filled a second later. The video is still 353.5s, and I've re-exported the AI usage log.
+
+*Tools used: Bash*
+
+### User · 2026-12-14 20:10
+
+add timings to the script
+
+### Claude · 2026-12-14 20:10 · claude-opus-5-5
+
+I'll add each slide's start and end time to the script, taken from the slide durations. First, the current format:
+
+*Tools used: Bash*
