@@ -112,6 +112,63 @@ body {
   color: var(--text-muted);
 }
 
+/* The badge follows the feature in focus. Mixed walkthroughs switch when
+   the first prototype-only step is highlighted. */
+.build-status {
+  display: grid;
+  margin: 0 32px 0 auto;
+}
+
+.build-status span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 300px;
+  height: 62px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+  font-size: 28px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.build-status span::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.build-status .code {
+  color: var(--accent);
+  background: var(--card);
+}
+
+.build-status .prototype {
+  color: #e1ceff;
+  background: #322945;
+}
+
+.build-status span:not(:only-child) {
+  animation: status-in 240ms ease var(--switch) both;
+}
+
+.build-status span:first-child {
+  animation-direction: reverse;
+}
+
+@keyframes status-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .header .brand {
   display: flex;
   align-items: center;

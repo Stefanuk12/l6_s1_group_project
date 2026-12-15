@@ -6,11 +6,12 @@
 //
 // Frames render in parallel across browsers (JOBS=n, default up to 24):
 // each slide is split into chunks of frames so even one slide uses every core.
-// Each slide is framed with a face cam space; FACECAM=0 renders it full size.
+// assemble.mjs adds presenter recordings and captions to render.mp4.
+// FACECAM=0 renders full-size slides without presenters.
 //
 // Each frame is captured by pausing the page's CSS animations at an exact
 // time, so the output is identical on every run.
-import { spawn, execFileSync } from "node:child_process"
+import { spawn } from "node:child_process"
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { availableParallelism, tmpdir } from "node:os"
 import { dirname, join } from "node:path"
@@ -332,30 +333,5 @@ try {
 }
 await Promise.all(encodes)
 
-// Stitch every slide clip, in filename order, into one render.mp4.
-const clips = readdirSync(join(here, "video"))
-  .filter((f) => f.endsWith(".mp4"))
-  .sort()
-if (clips.length) {
-  const list = join(profile, "clips.txt")
-  writeFileSync(list, clips.map((f) => `file '${join(here, "video", f)}'`).join("\n"))
-  execFileSync("ffmpeg", [
-    "-v",
-    "error",
-    "-y",
-    "-f",
-    "concat",
-    "-safe",
-    "0",
-    "-i",
-    list,
-    "-c",
-    "copy",
-    "-movflags",
-    "+faststart",
-    join(here, "render.mp4"),
-  ])
-  console.log(`render.mp4  ${clips.length} slides`)
-}
-
 rmSync(profile, { recursive: true, force: true })
+await import("./assemble.mjs")

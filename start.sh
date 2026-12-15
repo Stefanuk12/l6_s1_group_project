@@ -62,6 +62,9 @@ bold "Starting the local database (can take a while btw)"
 
 npx supabase start
 
+bold "Applying database updates"
+npx supabase migration up --local
+
 # 5. setup dotenv
 bold "Writing .env.local"
 

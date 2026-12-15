@@ -1,0 +1,580 @@
+1
+00:00:00,350 --> 00:00:01,500
+Hello, my name's Rohit.
+
+2
+00:00:01,500 --> 00:00:03,800
+I am the project manager
+for Newcastle Clean Up,
+
+3
+00:00:04,150 --> 00:00:06,050
+which is fair rostering
+for clean-up volunteers.
+
+4
+00:00:06,150 --> 00:00:08,250
+The problem is rostering is not fair.
+
+5
+00:00:08,450 --> 00:00:10,100
+A few people end up doing everything,
+
+6
+00:00:10,100 --> 00:00:11,700
+sessions are always running short,
+
+7
+00:00:11,700 --> 00:00:13,750
+and volunteers drift away regularly.
+
+8
+00:00:14,400 --> 00:00:16,700
+Our answer is a mobile-friendly
+web app for one charity,
+
+9
+00:00:16,700 --> 00:00:18,550
+which rosters around real lives.
+
+10
+00:00:18,550 --> 00:00:21,400
+It takes their availability, skills
+and their limits into account,
+
+11
+00:00:21,400 --> 00:00:22,900
+respects their personal rules.
+
+12
+00:00:22,950 --> 00:00:24,550
+Organisers will always stay in charge,
+
+13
+00:00:24,550 --> 00:00:27,150
+and it's easier to find a fit
+for volunteers
+
+14
+00:00:27,700 --> 00:00:29,450
+who don't have time around their lives.
+
+15
+00:00:29,450 --> 00:00:31,750
+They can find the right timings
+in our app.
+
+16
+00:00:32,400 --> 00:00:33,600
+Thank you, Rohit.
+
+17
+00:00:33,850 --> 00:00:36,650
+So here is the sign-up page,
+which has two steps:
+
+18
+00:00:36,650 --> 00:00:38,450
+to create the account,
+
+19
+00:00:38,450 --> 00:00:41,300
+and the volunteer chooses their
+
+20
+00:00:41,300 --> 00:00:43,850
+interests, places and skills.
+
+21
+00:00:43,850 --> 00:00:46,350
+So rostering has data from day one.
+
+22
+00:00:46,450 --> 00:00:49,400
+And there is the homepage,
+which shows the next session,
+
+23
+00:00:49,400 --> 00:00:51,300
+impact and opportunities
+
+24
+00:00:51,300 --> 00:00:53,750
+picked out for the volunteer,
+
+25
+00:00:53,750 --> 00:00:55,150
+so nobody has to search.
+
+26
+00:00:55,550 --> 00:00:59,550
+And the app suggests volunteering
+using skills,
+
+27
+00:00:59,900 --> 00:01:04,750
+and anyone on a break or over their limit
+is left out.
+
+28
+00:01:04,750 --> 00:01:07,900
+And each suggestion has a reason,
+not a score,
+
+29
+00:01:08,150 --> 00:01:10,750
+and the organiser still decides.
+
+30
+00:01:11,100 --> 00:01:12,550
+Finally, the invitation.
+
+31
+00:01:12,550 --> 00:01:15,900
+So each invitation explains
+why the volunteer was picked,
+
+32
+00:01:16,150 --> 00:01:18,150
+and they can accept or decline,
+
+33
+00:01:18,150 --> 00:01:21,250
+and the updates will appear
+in the notification centre.
+
+34
+00:01:21,600 --> 00:01:23,850
+Volunteers can filter opportunities
+
+35
+00:01:23,850 --> 00:01:26,050
+by type, date and time.
+
+36
+00:01:26,550 --> 00:01:29,850
+So even with two free hours a week,
+you can find a fit.
+
+37
+00:01:30,650 --> 00:01:34,050
+Organise shows organisers their sessions
+
+38
+00:01:34,050 --> 00:01:37,050
+and what needs attention,
+like a missing first aider.
+
+39
+00:01:37,550 --> 00:01:39,750
+The session list is built in code.
+
+40
+00:01:40,200 --> 00:01:41,950
+Posting a role is built in code,
+
+41
+00:01:41,950 --> 00:01:45,100
+but the prototype also includes
+setting rostering rules:
+
+42
+00:01:45,650 --> 00:01:48,950
+keeping pairs together, flagging burnout
+and avoiding clashes.
+
+43
+00:01:49,450 --> 00:01:52,350
+These are rules organisers
+usually keep in their heads.
+
+44
+00:01:52,850 --> 00:01:55,300
+Who's free shows when volunteers
+are available,
+
+45
+00:01:55,300 --> 00:01:57,850
+so organisers can invite people
+to fill the gaps.
+
+46
+00:01:58,500 --> 00:02:00,750
+Volunteers can opt out of appearing here.
+
+47
+00:02:01,600 --> 00:02:05,550
+Organisers can view attendance
+and send thanks after a session.
+
+48
+00:02:05,900 --> 00:02:08,950
+Attendance powers fair suggestions,
+and thanks bring people back.
+
+49
+00:02:09,350 --> 00:02:12,000
+Users can customise notifications
+
+50
+00:02:12,000 --> 00:02:15,450
+and manage their data in line
+with UK GDPR
+
+51
+00:02:15,800 --> 00:02:18,650
+by downloading it, deleting it
+and seeing who can view it.
+
+52
+00:02:18,800 --> 00:02:21,200
+If a volunteer can't make it,
+they can give a reason
+
+53
+00:02:21,200 --> 00:02:24,350
+and ask others to cover,
+so the session still runs.
+
+54
+00:02:24,350 --> 00:02:27,300
+Competitors we reviewed
+only allow cancellation.
+
+55
+00:02:27,450 --> 00:02:28,900
+After user testing,
+
+56
+00:02:28,900 --> 00:02:31,200
+we made the reasons
+and cover options selectable.
+
+57
+00:02:31,200 --> 00:02:32,750
+They were static before.
+
+58
+00:02:33,800 --> 00:02:37,750
+Your impact shows hours, milestones
+and thank yous from organisers,
+
+59
+00:02:37,850 --> 00:02:40,900
+with a downloadable record
+which brings volunteers back.
+
+60
+00:02:41,450 --> 00:02:44,750
+Volunteers can set the monthly limit
+with a warning once they get close to it.
+
+61
+00:02:44,850 --> 00:02:48,850
+No competitors we reviewed
+had a burnout safeguard like this.
+
+62
+00:02:50,000 --> 00:02:53,600
+Rostering is powered by
+the preferences set on your profile:
+
+63
+00:02:53,600 --> 00:02:57,550
+availability, time you can give
+and a break at any time.
+
+64
+00:02:58,000 --> 00:03:01,600
+You can also choose who you'd like
+to volunteer with or not,
+
+65
+00:03:01,800 --> 00:03:03,900
+and only organisers can see that.
+
+66
+00:03:04,150 --> 00:03:06,200
+Thanks, Harry. So I'm Stefan,
+the developer.
+
+67
+00:03:06,350 --> 00:03:08,200
+We decided to take the design-led route.
+
+68
+00:03:08,250 --> 00:03:11,350
+The entire app is a Figma prototype
+with core screens built in code.
+
+69
+00:03:11,850 --> 00:03:14,050
+The sign-up uses the signUp method
+from Supabase Auth.
+
+70
+00:03:14,150 --> 00:03:15,700
+The server checks the password rules
+
+71
+00:03:15,700 --> 00:03:17,950
+and any errors it sends back
+show inline.
+
+72
+00:03:18,350 --> 00:03:21,500
+A Postgres function saves profile edits
+in a single transaction,
+
+73
+00:03:21,500 --> 00:03:23,200
+so a failure changes nothing.
+
+74
+00:03:23,350 --> 00:03:26,550
+Row-level security ensures that
+you can only save your own data.
+
+75
+00:03:27,100 --> 00:03:29,700
+One insert through the Supabase client
+posts a role,
+
+76
+00:03:29,800 --> 00:03:32,850
+and the database refuses it from anyone
+who isn't an organiser.
+
+77
+00:03:33,300 --> 00:03:35,500
+Figma lets us quickly prototype
+before coding.
+
+78
+00:03:35,600 --> 00:03:38,250
+TypeScript, React and Tailwind
+are all industry standard
+
+79
+00:03:38,300 --> 00:03:39,850
+and are familiar from another module.
+
+80
+00:03:40,100 --> 00:03:43,100
+Supabase handles authentication
+and a database layer on a free tier,
+
+81
+00:03:43,100 --> 00:03:44,700
+which suits a small charity.
+
+82
+00:03:45,250 --> 00:03:47,250
+Row-level security enforces rules such as
+
+83
+00:03:47,400 --> 00:03:49,050
+“Only organisers post roles”
+
+84
+00:03:49,100 --> 00:03:51,900
+directly at the database layer,
+not just on the interface.
+
+85
+00:03:52,750 --> 00:03:55,450
+Our GitHub Actions CI runs formatting,
+linting, tests
+
+86
+00:03:55,450 --> 00:03:56,850
+and the build on every push,
+
+87
+00:03:56,950 --> 00:03:59,650
+including database tests
+against a real Postgres.
+
+88
+00:04:00,300 --> 00:04:02,050
+We worked in fortnightly sprints
+from user stories,
+
+89
+00:04:02,050 --> 00:04:04,400
+each ending with a log task
+and a supervisor meeting.
+
+90
+00:04:04,750 --> 00:04:07,400
+After the first, we swapped our custom
+backend for Supabase,
+
+91
+00:04:07,450 --> 00:04:09,100
+so one developer could deliver it.
+
+92
+00:04:09,250 --> 00:04:11,000
+Stories were only done after tests,
+
+93
+00:04:11,000 --> 00:04:13,600
+accessibility checks and reviews
+all passed.
+
+94
+00:04:14,050 --> 00:04:16,700
+So I'm Ravin,
+the cyber security consultant,
+
+95
+00:04:16,700 --> 00:04:18,650
+and we tested in three ways.
+
+96
+00:04:19,250 --> 00:04:21,450
+Firstly, we tested with usability,
+
+97
+00:04:21,450 --> 00:04:23,050
+people outside the team,
+
+98
+00:04:23,250 --> 00:04:26,350
+and we got back that the sign-up
+and login confused them,
+
+99
+00:04:26,350 --> 00:04:27,750
+as there was no back button.
+
+100
+00:04:27,750 --> 00:04:31,250
+So we retested, we fixed that
+and added a back button.
+
+101
+00:04:32,750 --> 00:04:36,450
+For technical testing, every change
+gets type and lint checks,
+
+102
+00:04:36,700 --> 00:04:40,350
+unit and component tests
+with automated accessibility checks,
+
+103
+00:04:40,750 --> 00:04:43,850
+and database tests that try
+to break our access rules.
+
+104
+00:04:44,500 --> 00:04:47,450
+One example here is we found
+that weak passwords were allowed,
+
+105
+00:04:47,450 --> 00:04:49,400
+so we fixed this, retested this,
+
+106
+00:04:49,400 --> 00:04:51,700
+and we checked the fixes on every push.
+
+107
+00:04:52,750 --> 00:04:55,100
+This was following
+the Agile methodology.
+
+108
+00:04:55,550 --> 00:04:58,900
+For security, I wrote a risk assessment
+and a security test plan
+
+109
+00:04:58,900 --> 00:05:02,900
+covering sign-in, organiser
+and volunteer roles,
+
+110
+00:05:02,900 --> 00:05:05,350
+data protection and unauthorised access.
+
+111
+00:05:05,600 --> 00:05:07,250
+This matters because the app stores
+
+112
+00:05:07,250 --> 00:05:09,650
+people's availability
+and personal preferences.
+
+113
+00:05:10,200 --> 00:05:14,400
+As you can see, I had 21 tests
+for my security test plan.
+
+114
+00:05:14,950 --> 00:05:18,400
+One of these tests involved
+using a volunteer
+
+115
+00:05:18,400 --> 00:05:21,450
+and trying to gain access
+to an organiser-only function.
+
+116
+00:05:21,600 --> 00:05:24,450
+As you can see, our system denies
+that attempted request,
+
+117
+00:05:25,050 --> 00:05:27,200
+as it was an organiser-only endpoint.
+
+118
+00:05:27,550 --> 00:05:30,350
+The next steps for our app would be
+to build the rest in code,
+
+119
+00:05:30,350 --> 00:05:32,550
+starting with invites
+and cancelling cover work,
+
+120
+00:05:32,700 --> 00:05:35,250
+delivering version two of our app,
+
+121
+00:05:35,250 --> 00:05:37,250
+which is turning up prepared,
+
+122
+00:05:37,250 --> 00:05:39,100
+volunteers can join with friends
+
+123
+00:05:39,100 --> 00:05:41,000
+and they're recognised
+for their hard work.
+
+124
+00:05:41,550 --> 00:05:44,300
+And we also will be doing testing
+before launch,
+
+125
+00:05:44,700 --> 00:05:47,800
+which is additional,
+
+126
+00:05:47,800 --> 00:05:50,200
+which will have additional usability
+and security testing
+
+127
+00:05:50,200 --> 00:05:51,850
+before it hits the real users.

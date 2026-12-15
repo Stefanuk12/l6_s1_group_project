@@ -88,7 +88,7 @@ We decided to take the design-led route: the entire app as a Figma prototype, wi
 
 ### Slide 18 (3:10 to 3:17.5, 7.5s)
 
-Sign-up uses Supabase Auth's signUp method. The server checks the password rules, and any error it sends back shows inline.
+Sign-up uses the `signUp` method from Supabase Auth. The server checks the password rules, and any error it sends back shows inline.
 
 ### Slide 19 (3:17.5 to 3:26.5, 9s)
 

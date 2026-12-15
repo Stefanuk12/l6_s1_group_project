@@ -4332,3 +4332,163 @@ The wall now fades out with the title. In the small frames, the header seems to 
 The header reads 01 for the whole of slide 01 and only rolls to 02 once slide 02 starts, so the header is fine.
 
 *Tools used: Bash, Read*
+
+---
+
+## Demo video · OpenAI assistant in omp
+
+Chat between Stefan Petrovic and the OpenAI assistant in omp. Times are UK time.
+This section contains only the omp conversation. Tool names are listed by turn; tool calls and output are omitted.
+
+---
+
+### User · 2026-12-15 18:21
+
+look at my claude projects in this repo about the demo and do the most recent prompt about videos for demo
+
+### Assistant · 2026-12-15 18:21
+
+I found the latest Claude prompt: integrate Faris’s, Ravin’s and Harry’s recordings, use Whisper to match their speech to the slides, and add captions if practical. I’ll check the existing render and the three clips first.
+
+### Assistant · 2026-12-15 18:26
+
+Whisper matched Faris to slides 04–07, Harry to 14–16 and Ravin to 25–31. They depart from the script in places, so I’ll time the slides and captions to what they actually say. Trimming only the quiet lead-ins and tails keeps the demo at 5:53.5 without speeding up anyone’s voice.
+
+### Assistant · 2026-12-15 18:29
+
+Done. Integrated all three recordings into the demo using Whisper.cpp to synchronize speech, slides and captions.
+
+- [Updated demo video](resources/demo/slides/render.mp4)
+- [English captions](resources/demo/slides/render.srt) — also embedded in the MP4.
+
+| Presenter | Slides | Start |
+|---|---|---|
+| Faris | 04–07 | 0:33 |
+| Harry | 14–16 | 2:16 |
+| Ravin | 25–31 | 4:17 |
+
+**Verified:** 1080p, 30 fps, 5:53.5 duration, all three facecams correctly positioned, audio synchronized and 56 captions validated.
+
+The remaining presenters’ sections are silent until their recordings are supplied.
+
+*Tools used: bash, edit, eval, glob, grep, read, todo, wait, write*
+
+### User · 2026-12-15 19:13
+
+i've now added tameem's
+
+### Assistant · 2026-12-15 19:14
+
+Tameem’s recording would put the demo just over six minutes. I’ll shorten three silent pauses at slide changes, keeping all his speech at normal speed.
+
+*Tools used: bash, read, todo*
+
+### User · 2026-12-15 19:14
+
+now i've also added rohit's
+
+### Assistant · 2026-12-15 19:16
+
+I found both of Rohit’s clips. I’ll use one for the introduction and the other for the closing slides. His last spoken line is about testing, so the “Thank you” will stay on screen without an invented caption.
+
+### Assistant · 2026-12-15 19:17
+
+Added Tameem’s and both of Rohit’s recordings, with synchronized slides, facecams, audio and captions.
+
+- [Updated demo video](resources/demo/slides/render.mp4)
+- [Updated captions](resources/demo/slides/render.srt)
+
+**Duration: 5:58.3** — under the six-minute limit, without speeding up speech.
+
+Verified all 99 captions, audio sync, camera framing and 1080p output.
+
+Only your section (Stefan, slides 17–24) remains unrecorded.
+
+*Tools used: bash, edit, eval, grep, read, todo*
+
+### User · 2026-12-15 20:08
+
+ok i've added mine now /home/stefan/Videos/OBS/2026-12-15 20-05-27.mp4 you will need to cut it up and stuff for me
+
+### Assistant · 2026-12-15 20:11
+
+I found one continuous take covering all eight slides, starting with “Thanks, Harry.” I’ll trim the setup and long pauses, crop out the black bars, and raise the mic level to match the others. Your original OBS file stays untouched.
+
+### Assistant · 2026-12-15 20:13
+
+Done. All six presenters are now integrated.
+
+- [Final demo video](resources/demo/slides/render.mp4)
+- [English captions](resources/demo/slides/render.srt)
+
+Your section runs from **3:04 to 4:13.8**. I trimmed the setup and long pauses, removed the black bars, balanced your microphone volume and synchronized all eight slides to your speech.
+
+**Final duration: 5:52.1** — comfortably under six minutes.
+
+Verified 1080p at 30 fps, audio alignment, camera framing, presenter transitions and all 127 captions. Your original OBS recording is untouched.
+
+*Tools used: bash, edit, eval, grep, read, todo*
+
+### User · 2026-12-15 20:14
+
+de ess and noise cancel, etc on all audio
+
+### Assistant · 2026-12-15 20:15
+
+I measured all seven sections. Ravin’s has the most low-frequency rumble, while yours and Harry’s have the strongest “s” sounds. I’ll tune the cleanup per recording and check that it doesn’t shift the audio against the video or captions.
+
+### Assistant · 2026-12-15 20:19
+
+[Updated demo with cleaned audio](resources/demo/slides/render.mp4)
+
+Applied to all six presenters:
+- Background noise reduction
+- De-essing to soften harsh S sounds
+- Low-frequency rumble removal
+- Compression, volume balancing and peak limiting
+
+**Verified:** Quiet passages are 8.6–16 dB quieter, with consistent speech loudness across presenters.
+
+Video, captions and synchronization remain unchanged. Duration is still **5:52.1**.
+
+*Tools used: bash, edit, eval, read, todo*
+
+### User · 2026-12-15 20:22
+
+integrate the captions directly into the video
+
+### Assistant · 2026-12-15 20:23
+
+I’ll burn the captions into the lower margin so they’re visible in every player without covering the slides. I’ll remove the selectable track and keep a separate SRT under a different name so players don’t show the captions twice.
+
+### Assistant · 2026-12-15 20:25
+
+The first render showed 16 caption boundaries one frame late. I’ve corrected the timestamp rounding and will check every frame again, including the gaps between captions.
+
+*Tools used: bash, edit, eval, read, todo*
+
+### User · 2026-12-15 20:25
+
+once done, also add a pill on the header that shows whether the content shown is apart of the figma prototype or built in code
+
+### Assistant · 2026-12-15 20:26
+
+All 127 captions now match the original timing frame for frame. For the header pill, I’ll label the feature being demonstrated and switch from “Built in code” to “Figma prototype” when a walkthrough reaches prototype-only features, such as pairing preferences. I’ll leave the pill off slides that show neither.
+
+### Assistant · 2026-12-15 20:29
+
+The header render exposed a filename change: Faris’s, Harry’s and Ravin’s recordings now use lowercase `.mp4`. The assembler silently skipped them. I’ll update those paths and make missing recordings stop the render instead of producing a partial demo.
+
+### Assistant · 2026-12-15 20:31
+
+[Updated demo video](resources/demo/slides/render.mp4)
+
+- All 127 captions are permanently burned into the video.
+- Green **Built in code** and purple **Figma prototype** header pills distinguish features.
+- Pills switch automatically when demonstrations transition between implemented and prototype-only features.
+
+Verified all 33 slides, caption timing and header transitions. Cleaned audio is unchanged.
+
+**Duration: 5:52.1.**
+
+*Tools used: bash, edit, eval, grep, read, todo, wait*
