@@ -53,6 +53,9 @@
       }
 
       .term {
+        /* Play the terminal and its pass counter on the same clock. */
+        --start: 6s;
+        --speed: 3;
         width: auto;
         margin-top: 22px;
         padding-bottom: 16px;
@@ -73,7 +76,7 @@
       .ln {
         display: block;
         opacity: 0;
-        animation: show 1ms linear var(--at) forwards;
+        animation: show 1ms linear calc(var(--start) + var(--at) / var(--speed)) forwards;
       }
       @keyframes show {
         to {
@@ -118,14 +121,14 @@
         background: var(--accent);
         transform-origin: left;
         box-shadow: 0 0 16px rgb(74 222 128 / 0.6);
-        animation: tests 9s linear both;
+        animation: tests calc(var(--duration) / var(--speed)) linear var(--start) both;
       }
       .count {
         font-family: "JetBrains Mono", monospace;
         font-size: 22px;
         font-weight: 700;
         color: var(--accent);
-        animation: count 9s linear both;
+        animation: count calc(var(--duration) / var(--speed)) linear var(--start) both;
         counter-reset: n var(--n);
         min-width: 4.5em;
         text-align: right;
@@ -430,8 +433,8 @@
       <div class="body">
         <h1 class="in" style="--i: 0">Automated checks on every change</h1>
         <div class="runs">
-          <span class="label in" style="--i: 1">Run on every change</span
-          ><span class="chip" style="--at: 1s; --tick: 3.4s"
+          <span class="label in" style="animation-delay: 1.45s">Run on every change</span
+          ><span class="chip" style="--at: 2.1s; --tick: 3s"
             ><i class="pending"
               ><svg
                 viewBox="0 0 24 24"
@@ -443,7 +446,7 @@
               >
                 <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
             >Format, typing, and linting checks</span
-          ><span class="chip" style="--at: 1s; --tick: 4s; --link: 3.5s"
+          ><span class="chip" style="--at: 3.54s; --tick: 4.3s; --link: 3.8s"
             ><i class="pending"
               ><svg
                 viewBox="0 0 24 24"
@@ -455,7 +458,7 @@
               >
                 <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
             >Unit and component tests</span
-          ><span class="chip" style="--at: 1s; --tick: 4.6s; --link: 4.1s"
+          ><span class="chip" style="--at: 4.9s; --tick: 5.85s; --link: 5.35s"
             ><i class="pending"
               ><svg
                 viewBox="0 0 24 24"
@@ -467,7 +470,7 @@
               >
                 <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
             >Accessibility checks via axe</span
-          ><span class="chip rls" style="--tick: 7.02s; --at: 1s; --link: 4.7s; --len: 2320ms"
+          ><span class="chip rls" style="--at: 6.53s; --tick: 8.34s; --link: 6.6s; --len: 1.74s"
             ><i class="pending"
               ><svg
                 viewBox="0 0 24 24"
@@ -481,7 +484,7 @@
             >Database tests for RLS</span
           >
         </div>
-        <div class="code-window term in" style="--i: 2">
+        <div class="code-window term in" style="animation-delay: 6.3s">
           <div class="titlebar">
             <div class="lights"><span></span><span></span><span></span></div>
             <span class="path">supabase/tests/database/rls.test.sql</span>

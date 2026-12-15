@@ -153,11 +153,13 @@ body {
 }
 
 .build-status span:not(:only-child) {
-  animation: status-in 240ms ease var(--switch) both;
+  animation:
+    status-in 240ms ease var(--switch) both,
+    status-in 240ms ease var(--return, 999s) reverse forwards;
 }
 
 .build-status span:first-child {
-  animation-direction: reverse;
+  animation-direction: reverse, normal;
 }
 
 @keyframes status-in {
@@ -524,7 +526,9 @@ video.phone {
   letter-spacing: -0.015em;
   animation:
     fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) both,
-    step-done 500ms ease var(--done, 999s) forwards;
+    step-done 500ms ease var(--done, 999s) forwards,
+    step-done 300ms ease var(--again, 999s) reverse forwards,
+    step-done 300ms ease var(--end, 999s) forwards;
 }
 
 .steps .step .n {
@@ -539,7 +543,7 @@ video.phone {
   font-size: 38px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  animation: step-check 400ms ease calc(var(--at, 0s) + 1s) forwards;
+  animation: step-check 400ms ease calc(var(--at, 0s) + var(--check-delay, 1s)) forwards;
 }
 @keyframes step-check {
   to {
@@ -549,6 +553,9 @@ video.phone {
 }
 
 @keyframes step-done {
+  from {
+    border-color: var(--accent);
+  }
   to {
     border-color: var(--control);
   }
@@ -597,6 +604,22 @@ video.phone {
   }
   to {
     transform: none;
+  }
+}
+
+/* Return to the previous screen when the speaker revisits it. */
+.phone-stack > .screen.back {
+  animation:
+    screen-in 600ms cubic-bezier(0.3, 0.7, 0.2, 1) var(--at) both,
+    screen-out 600ms cubic-bezier(0.45, 0, 0.2, 1) var(--out) forwards;
+}
+
+@keyframes screen-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(calc(100% + 80px));
   }
 }
 

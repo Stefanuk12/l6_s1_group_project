@@ -5,12 +5,11 @@
     <title>15 Your impact</title>
     <link rel="stylesheet" href="slides.css" />
     <style>
-      /* Your impact: stats, milestones; after a short scroll, thanks, then
-         the limit warning; after scrolling to the end, Download my
-         volunteering record, then See all. */
+      /* Your impact: stats, milestones, thanks, then the download and
+         history. Return to the limit warning after the recorded session. */
       @keyframes impact-spot {
         0%,
-        9% {
+        6% {
           --x1: 8;
           --y1: 278;
           --x2: 796;
@@ -18,8 +17,8 @@
           border-radius: 20px;
           opacity: 0;
         }
-        9.5%,
-        15.2% {
+        7%,
+        10.5% {
           --x1: 8;
           --y1: 278;
           --x2: 796;
@@ -27,8 +26,8 @@
           border-radius: 20px;
           opacity: 1;
         }
-        16.2%,
-        21.9% {
+        12%,
+        15% {
           --x1: 8;
           --y1: 834;
           --x2: 796;
@@ -36,7 +35,7 @@
           border-radius: 20px;
           opacity: 1;
         }
-        22.9% {
+        16% {
           --x1: 8;
           --y1: 834;
           --x2: 796;
@@ -44,8 +43,8 @@
           border-radius: 20px;
           opacity: 0;
         }
-        23%,
-        26.7% {
+        16.1%,
+        18.5% {
           --x1: 8;
           --y1: 1076;
           --x2: 796;
@@ -53,8 +52,8 @@
           border-radius: 20px;
           opacity: 0;
         }
-        28.1%,
-        36.2% {
+        19.5%,
+        24.5% {
           --x1: 8;
           --y1: 1076;
           --x2: 796;
@@ -62,25 +61,16 @@
           border-radius: 20px;
           opacity: 1;
         }
-        37.6%,
-        48.6% {
-          --x1: 20;
-          --y1: 258;
-          --x2: 784;
-          --y2: 568;
-          border-radius: calc(30 * var(--k));
-          opacity: 1;
-        }
-        49.5% {
-          --x1: 20;
-          --y1: 258;
-          --x2: 784;
-          --y2: 568;
-          border-radius: calc(30 * var(--k));
+        25.5% {
+          --x1: 8;
+          --y1: 1076;
+          --x2: 796;
+          --y2: 1544;
+          border-radius: 20px;
           opacity: 0;
         }
-        49.6%,
-        55.7% {
+        25.6%,
+        28.5% {
           --x1: 8;
           --y1: 1424;
           --x2: 796;
@@ -88,8 +78,8 @@
           border-radius: 20px;
           opacity: 0;
         }
-        57.1%,
-        62.9% {
+        29.5%,
+        34% {
           --x1: 8;
           --y1: 1424;
           --x2: 796;
@@ -97,8 +87,8 @@
           border-radius: 20px;
           opacity: 1;
         }
-        64.3%,
-        100% {
+        35.5%,
+        40% {
           --x1: 652;
           --y1: 932;
           --x2: 799;
@@ -106,27 +96,39 @@
           border-radius: 16px;
           opacity: 1;
         }
+        51%,
+        100% {
+          --x1: 20;
+          --y1: 258;
+          --x2: 784;
+          --y2: 568;
+          border-radius: calc(30 * var(--k));
+          opacity: 1;
+        }
       }
 
-      /* Two scrolls: a little to show the thanks, then to the end. */
+      /* Scroll to the thanks, then the end, then back to the warning. */
       .screen.impact img {
         animation: impact-scroll var(--duration) both;
       }
 
       @keyframes impact-scroll {
         0%,
-        22.9% {
+        16% {
           transform: none;
           animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
         }
-        26.7%,
-        49.5% {
+        18.5%,
+        25.5%,
+        51%,
+        100% {
           transform: translateY(-9.93%);
           animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
         }
-        55.2%,
-        100% {
+        28.5%,
+        46% {
           transform: translateY(-33.23%);
+          animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
         }
       }
 
@@ -203,7 +205,7 @@
           <div>
             <h1 class="in" style="--i: 0">Your impact</h1>
             <div class="steps">
-              <p class="step" style="--at: 1.11s; --done: 3.54s">
+              <p class="step" style="--at: 1.1s; --done: 2.75s">
                 <span class="n"
                   ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -216,7 +218,7 @@
                 ></span>
                 Hours, opportunities, milestones
               </p>
-              <p class="step" style="--at: 3.54s; --done: 5.76s">
+              <p class="step" style="--at: 2.75s; --done: 4.35s">
                 <span class="n"
                   ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -229,20 +231,7 @@
                 ></span>
                 View thanks from organisers
               </p>
-              <p class="step" style="--at: 5.76s; --done: 7.68s">
-                <span class="n"
-                  ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                      d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg
-                ></span>
-                A warning near your limit
-              </p>
-              <p class="step" style="--at: 7.68s; --done: 14.91s">
+              <p class="step" style="--at: 4.35s; --done: 7.8s">
                 <span class="n"
                   ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -255,6 +244,19 @@
                 ></span>
                 Your downloadable volunteering record
               </p>
+              <p class="step" style="--at: 7.8s; --done: 14.91s">
+                <span class="n"
+                  ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+                A warning near your limit
+              </p>
             </div>
           </div>
           <div class="phone-stack in" style="--i: 0">
@@ -263,18 +265,18 @@
               <div class="viewport"><img src="assets/screen-181-2341.png" alt="" /></div>
               <div class="bar" style="background-image: url(assets/screen-181-2341.png)"></div>
               <div class="spot px" style="--spot: impact-spot"></div>
-              <span class="tap" style="left: 90.4%; top: 55.8%; --at: 10.78s"></span>
+              <span class="tap" style="left: 90.4%; top: 55.8%; --at: 5.43s"></span>
             </div>
             <!-- Volunteering history: tap Volunteer admin support. -->
-            <div class="screen" style="--at: 11.15s">
+            <div class="screen back" style="--at: 5.73s; --out: 7.8s">
               <img src="assets/screen-774-5653.png" alt="" />
-              <div class="spot-in" style="--show: 11.96s"><div class="spot px" style="--spot: history-spot"></div></div>
-              <span class="tap" style="left: 40%; top: 24.8%; --at: 12.84s"></span>
+              <div class="spot-in" style="--show: 6.19s"><div class="spot px" style="--spot: history-spot"></div></div>
+              <span class="tap" style="left: 40%; top: 24.8%; --at: 6.38s"></span>
             </div>
             <!-- The recorded session. -->
-            <div class="screen" style="--at: 13.21s">
+            <div class="screen back" style="--at: 6.7s; --out: 7.65s">
               <img src="assets/screen-776-5338.png" alt="" />
-              <div class="spot-in" style="--show: 14.02s"><div class="spot px" style="--spot: record-spot"></div></div>
+              <div class="spot-in" style="--show: 7.16s"><div class="spot px" style="--spot: record-spot"></div></div>
             </div>
           </div>
         </div>

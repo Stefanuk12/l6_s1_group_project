@@ -5,10 +5,10 @@
     <title>24 Our agile methodology</title>
     <link rel="stylesheet" href="slides.css" />
     <style>
-      /* Sprint cycle: plan, check done, get feedback, then loop back. */
+      /* Sprint cycle: plan, get feedback, check done, then loop back. */
       .flow {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 48px auto 48px minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr) 48px auto;
         margin-top: 68px;
       }
       .step {
@@ -185,13 +185,13 @@
         stroke-dasharray: 1600;
         stroke-dashoffset: 1600;
         opacity: 0.8;
-        animation: draw 1.2s ease-in-out 2.1s forwards;
+        animation: draw 1.2s ease-in-out 14.35s forwards;
       }
       .loop .head {
         stroke-dasharray: none;
         stroke-dashoffset: 0;
         opacity: 0;
-        animation: fade 0.2s ease 3.2s forwards;
+        animation: fade 0.2s ease 15.45s forwards;
       }
       @keyframes draw {
         to {
@@ -245,7 +245,7 @@
           <div class="pill">
             <span class="number">24</span>
             <span class="name">Stefan</span>
-            <span class="role">Developer</span>
+            <span class="role" class="in" style="animation-delay: 8.61s">Developer</span>
           </div>
           <span class="section">Tools and Agile</span>
         </div>
@@ -258,7 +258,7 @@
       <div class="body">
         <h1 class="in" style="--i: 0">Our agile methodology</h1>
         <div class="flow">
-          <div class="step in" style="--i: 1">
+          <div class="step in" style="animation-delay: 0.65s">
             <div class="top">
               <span class="ic"
                 ><svg
@@ -275,12 +275,12 @@
             </div>
             <h2>Fortnightly sprints</h2>
             <p>Planned from user stories</p>
-            <div class="stories">
+            <div class="stories in" style="animation-delay: 1.7s">
               <span class="ticket">AUTH-1</span><span class="ticket">PRO-1</span><span class="ticket">ADM-2</span
               ><span class="ticket ghost">.</span><span class="ticket ghost">.</span>
             </div>
           </div>
-          <div class="arrow in" style="--i: 2">
+          <div class="arrow in" style="animation-delay: 2.35s">
             <span
               ><svg
                 viewBox="0 0 24 24"
@@ -293,76 +293,7 @@
                 <path d="M5 12h14M13 6l6 6-6 6" /></svg
             ></span>
           </div>
-          <div class="step in" style="--i: 3">
-            <div class="top">
-              <span class="ic"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="4" y="3" width="16" height="18" rx="2" />
-                  <path d="m8 12 3 3 5-6" /></svg></span
-              ><span class="label">Measurability</span>
-            </div>
-            <h2>Definition of done</h2>
-            <div class="checks">
-              <span class="check"
-                ><i
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
-                >Tests pass</span
-              ><span class="check"
-                ><i
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
-                >Accessibility check</span
-              ><span class="check"
-                ><i
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
-                >Peer review</span
-              >
-            </div>
-          </div>
-          <div class="arrow in" style="--i: 4">
-            <span
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M5 12h14M13 6l6 6-6 6" /></svg
-            ></span>
-          </div>
-          <div class="step in" style="--i: 5">
+          <div class="step in" style="animation-delay: 2.77s">
             <div class="top">
               <span class="ic"
                 ><svg
@@ -379,12 +310,81 @@
             <h2>Supervisor meetings</h2>
             <p>Feedback from supervisors shapes the next sprint</p>
           </div>
+          <div class="arrow in" style="animation-delay: 10.56s">
+            <span
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></span>
+          </div>
+          <div class="step in" style="animation-delay: 10.81s">
+            <div class="top">
+              <span class="ic"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="4" y="3" width="16" height="18" rx="2" />
+                  <path d="m8 12 3 3 5-6" /></svg></span
+              ><span class="label">Measurability</span>
+            </div>
+            <h2>Definition of done</h2>
+            <div class="checks">
+              <span class="check in" style="animation-delay: 12.1s"
+                ><i
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
+                >Tests pass</span
+              ><span class="check in" style="animation-delay: 12.95s"
+                ><i
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
+                >Accessibility check</span
+              ><span class="check in" style="animation-delay: 14.03s"
+                ><i
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
+                >Peer review</span
+              >
+            </div>
+          </div>
         </div>
         <svg class="loop" viewBox="0 0 1760 76">
           <path d="M1530 0 V38 Q1530 62 1506 62 H253 Q229 62 229 38 V6" />
           <path class="head" d="M217 18 L229 6 L241 18" />
         </svg>
-        <div class="band in" style="--i: 6">
+        <div class="band in" style="animation-delay: 6.4s">
           <span class="ic"
             ><svg
               viewBox="0 0 24 24"
@@ -403,7 +403,7 @@
             <h2>Clear ownership</h2>
           </div>
           <div class="roles">
-            <span>Project manager</span><span><b>3</b> designers</span><span>Developer</span
+            <span>Project manager</span><span><b>3</b> designers</span><span class="in" style="animation-delay: 8.61s">Developer</span
             ><span>Cyber consultant</span>
           </div>
         </div>

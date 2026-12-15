@@ -15,7 +15,7 @@
       .ln {
         display: block;
         opacity: 0;
-        animation: show 1ms linear var(--at) forwards;
+        animation: show 1ms linear calc(var(--at) + var(--shift)) forwards;
         white-space: pre-wrap;
         overflow-wrap: break-word;
       }
@@ -90,7 +90,7 @@
       }
       .panel {
         opacity: 0;
-        animation: fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) both;
+        animation: fade-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--at) + var(--shift)) both;
       }
       .resp {
         box-shadow: inset 0 0 0 2px rgb(248 113 113/0.45);
@@ -107,7 +107,7 @@
         border-radius: 999px;
         background: rgb(74 222 128/0.12);
         border: 2px solid rgb(74 222 128/0.45);
-        animation: pop 450ms cubic-bezier(0.3, 1.4, 0.5, 1) var(--at) both;
+        animation: pop 450ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--at) + var(--shift)) both;
       }
     </style>
   </head>
@@ -131,10 +131,12 @@
 
       <div class="body">
         <h1 class="in" style="--i: 0">A real walkthrough of ST_06</h1>
-        <p class="subheading in" style="--i: 1">
-          A volunteer attempts to send a request to an organiser-only endpoint. The backend denies it.
+        <p class="subheading">
+          <span class="in" style="animation-delay: 1.35s">A volunteer</span>
+          <span class="in" style="animation-delay: 3.59s">attempts to send a request to an organiser-only endpoint.</span>
+          <span class="in" style="animation-delay: 7.27s">The backend denies it.</span>
         </p>
-        <div class="code-window in" style="--i: 2">
+        <div class="code-window in" style="animation-delay: 1.55s">
           <div class="titlebar">
             <div class="lights"><span></span><span></span><span></span></div>
             <span class="path">unauthorised access</span>
@@ -142,23 +144,23 @@
           <div class="grid">
             <pre
               class="full panel"
-              style="--at: 1.37s"
+              style="--at: 1.37s; --shift: 0.5s"
             ><span class="lab">Sign in access token</span>[{&quot;full_name&quot;:&quot;Jane Smith&quot;,<span class="str">&quot;role&quot;:&quot;volunteer&quot;</span>}]</pre>
             <pre
               class="panel"
-              style="--at: 2.23s"
+              style="--at: 2.23s; --shift: 1.4s"
             ><span class="lab">API request</span><span class="ln" style="--at:2.4s"><span class="kw">POST</span> http://127.0.0.1:54321/rest/v1/opportunities</span><span class="ln" style="--at:2.5s"><span class="gap">Authorization:</span> Bearer &lt;Jane&#x27;s token&gt;</span><span class="ln" style="--at:2.61s"> </span><span class="ln" style="--at:2.71s">{&quot;title&quot;:&quot;Fake role&quot;,&quot;role_type&quot;:&quot;admin&quot;,&quot;format&quot;:&quot;remote&quot;,
  &quot;starts_at&quot;:&quot;2026-12-20T10:00:00Z&quot;,
  &quot;ends_at&quot;:&quot;2026-12-20T11:00:00Z&quot;,
  &quot;capacity&quot;:5,&quot;status&quot;:&quot;open&quot;}</span></pre>
             <pre
               class="panel resp"
-              style="--at: 3.77s"
+              style="--at: 3.77s; --shift: 3.5s"
             ><span class="lab">API response</span><span class="ln" style="--at:3.94s">HTTP/1.1 <span class="bad">403 Forbidden</span></span><span class="ln" style="--at:4.05s"> </span><span class="ln" style="--at:4.15s">{&quot;code&quot;:&quot;42501&quot;,&quot;details&quot;:null,&quot;hint&quot;:null,
  &quot;message&quot;:&quot;<span class="bad">new row violates row-level security policy</span> for table \&quot;opportunities\&quot;&quot;}</span></pre>
             <pre
               class="full panel"
-              style="--at: 5.31s"
+              style="--at: 5.31s; --shift: 4.5s"
             ><span class="lab">Database</span><span class="row">select count(*) from opportunities where title = &#x27;Fake role&#x27;; <span class="gap">→</span> <span class="hl big" style="--at:5.83s">0 rows</span></span></pre>
           </div>
         </div>

@@ -26,8 +26,8 @@
          then a single lift sweeps across them the same way. */
       .screens .phone-stack.ripple {
         animation:
-          ripple-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(700ms + var(--d) * 90ms) both,
-          ripple-lift 1400ms ease-in-out calc(3.6s + var(--d) * 110ms) both;
+          ripple-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(1.8s + var(--d) * 140ms) both,
+          ripple-lift 1400ms ease-in-out calc(4.2s + var(--d) * 110ms) both;
       }
       @keyframes ripple-in {
         from {
@@ -70,8 +70,8 @@
 
       <div class="body">
         <h1 class="in" style="--i: 0">Design-led route</h1>
-        <p class="subheading in" style="--i: 1">
-          The entire application as a clickable Figma prototype, with core screens built in code
+        <p class="subheading in" style="animation-delay: 3.95s">
+          The entire application as a clickable Figma prototype, <span class="in" style="animation-delay: 5.68s">with core screens built in code</span>
         </p>
         <div class="screens">
           <div class="phone-stack ripple" style="--d: 0"><img src="assets/screen-158-2059.png" alt="" /></div>

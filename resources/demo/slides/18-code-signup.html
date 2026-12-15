@@ -28,7 +28,7 @@
           <div>
             <h1 class="in" style="--i: 0">Built in code: sign up</h1>
             <p class="subheading in" style="--i: 1">
-              A new volunteer is signing up; Supabase Auth checks the password rules on the server.
+              A new volunteer is signing up; <span class="in" style="animation-delay: 2.7s">Supabase Auth checks the password rules on the server.</span>
             </p>
             <div class="code-window in" style="--i: 2; width: 1070px">
               <div class="titlebar">
@@ -43,9 +43,9 @@
     emailRedirectTo: <span class="str">`${window.location.origin}/welcome`</span>,
   },
 })
-<span class="gap">// ...</span>
+<span class="in" style="animation-delay: 4.5s"><span class="gap">// ...</span>
 } <span class="kw">else if</span> (error?.code === <span class="hl">"weak_password"</span>) {
-  <span class="fn">setErrors</span>({ password: error.message })</pre>
+  <span class="fn">setErrors</span>({ password: error.message })</span></pre>
             </div>
           </div>
           <video

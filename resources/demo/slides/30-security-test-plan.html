@@ -52,7 +52,7 @@
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
-        animation: count 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s both;
+        animation: count 780ms cubic-bezier(0.2, 0.7, 0.2, 1) 7.95s both;
       }
       .num::after {
         content: counter(n);
@@ -192,7 +192,7 @@
         font-size: 26px;
         font-weight: 800;
         box-shadow: 0 0 30px rgb(74 222 128 / 0.35);
-        animation: pop 450ms cubic-bezier(0.3, 1.4, 0.5, 1) 2.8s both;
+        animation: pop 450ms cubic-bezier(0.3, 1.4, 0.5, 1) 9.75s both;
       }
       .pass svg {
         width: 24px;
@@ -227,16 +227,17 @@
         <div class="split">
           <div>
             <h1 class="in" style="--i: 0">Security test plan</h1>
-            <div class="stat in" style="--i: 1">
+            <div class="stat in" style="animation-delay: 7.78s">
               <span class="num"></span><span class="unit">risk-linked<br />security tests</span>
             </div>
-            <p class="eg in" style="--i: 2">Examples including</p>
-            <div class="in" style="--i: 2">
-              <div class="chips">
-                <span>Sign-in</span><span>Roles</span><span>Data protection</span><span>Unauthorised access</span>
-              </div>
+            <p class="eg in" style="animation-delay: 0.37s">Examples including</p>
+            <div class="chips">
+              <span class="in" style="animation-delay: 0.52s">Sign-in</span>
+              <span class="in" style="animation-delay: 1.2s">Roles</span>
+              <span class="in" style="animation-delay: 2.55s">Data protection</span>
+              <span class="in" style="animation-delay: 3.26s">Unauthorised access</span>
             </div>
-            <div class="in" style="--i: 3">
+            <div class="in" style="animation-delay: 9.03s">
               <p class="eg">Worked example</p>
               <div class="worked">
                 <span class="id">ST_02</span><span class="wt">Role-based access</span
@@ -264,11 +265,11 @@
               </div>
               <div class="screen-box">
                 <video
-                  data-rate="1.5"
+                  data-rate="1.45"
                   src="assets/security-test-plan.webm"
                   muted
                   preload="auto"
-                  data-start="1.32"
+                  data-start="1.7"
                   style="width: 856px"
                 ></video>
               </div>

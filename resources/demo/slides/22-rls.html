@@ -40,7 +40,7 @@
 
       <div class="body">
         <h1 class="in" style="--i: 0">Rules are enforced in the database</h1>
-        <p class="subheading in" style="--i: 1">
+        <p class="subheading in" style="animation-delay: 4s">
           Row-level security happens at the database layer, not just on the interface
         </p>
         <div class="code-window in" style="--i: 2">
@@ -49,10 +49,10 @@
             <div class="path">supabase/migrations/20261028120000_schema.sql</div>
           </div>
           <pre><span class="kw">alter table</span> public.opportunities <span class="hl">enable row level security</span>;
-<span class="gap">-- ...</span>
+<span class="in" style="animation-delay: 2.27s"><span class="gap">-- ...</span>
 <span class="kw">create policy</span> <span class="str">"Organisers create"</span> <span class="kw">on</span> public.opportunities
   <span class="kw">for insert to</span> authenticated
-  <span class="kw">with check</span> (<span class="hl">(select public.is_organiser())</span>);</pre>
+  <span class="kw">with check</span> (<span class="hl">(select public.is_organiser())</span>);</span></pre>
         </div>
       </div>
 

@@ -4492,3 +4492,73 @@ Verified all 33 slides, caption timing and header transitions. Cleaned audio is 
 **Duration: 5:52.1.**
 
 *Tools used: bash, edit, eval, grep, read, todo, wait*
+
+### User · 2026-12-15 20:32
+
+export this chat into ai-usage-log.md only this chat tho
+
+### Assistant · 2026-12-15 20:32
+
+Exported **only this chat** to [ai-usage-log.md](resources/demo/ai-usage-log.md).
+
+Verified all 23 messages in chronological order. The previous Claude log is backed up separately under `ignore/`.
+
+*Tools used: eval, read*
+
+### User · 2026-12-15 20:33
+
+i meant append it to the existing log not replace it
+
+### Assistant · 2026-12-15 20:34
+
+Appended this chat to the existing [ai-usage-log.md](resources/demo/ai-usage-log.md). Verified the original log is completely intact and all 23 messages were appended once.
+
+*Tools used: eval*
+
+### User · 2026-12-15 20:42
+
+for faris' and tameem's, some of the on screen points need re ordering. make sure everything aligns with when it was said.
+
+### Assistant · 2026-12-15 20:44
+
+Faris explains why someone was invited before mentioning notifications, but the slide showed updates first. Tameem returns to the session list after discussing skills gaps, while the screen stayed on the gap. I’ll match the points, phone highlights and header pills to the recorded speech, keeping the audio and captions unchanged.
+
+### Assistant · 2026-12-15 20:49
+
+Reordered and retimed Faris’s and Tameem’s on-screen points, phone interactions, highlights and prototype/code pills to match their narration.
+
+Re-rendered the [full demo video](resources/demo/slides/render.mp4) and checked 39 narration-aligned frames. Audio and captions remain unchanged.
+
+**Export:** 1080p, 30 fps, 5:52.
+
+*Tools used: bash, edit, eval, grep, read, todo, wait*
+
+### User · 2026-12-15 20:51
+
+do the same for the rest of the presenters
+
+### User · 2026-12-15 20:53
+
+revert those changes. make sure that you don't actually change any content. just the timings and reordering. ignore if they say other stuff or don't say that thing, still include it. and yes apply for all preseneters
+
+### Assistant · 2026-12-15 20:53
+
+I’ll restore the original slides, including the points and screens I removed or rewrote. Then I’ll adjust only timing and order for all six presenters. I’ll compare the finished slides against the originals to check that nothing was added or dropped.
+
+### Assistant · 2026-12-15 21:01
+
+The original wording, icons and screens match across all 33 slides. I also caught a late transition in Ravin’s section: the examples appeared after he’d listed them. I’ve moved that transition earlier and will check the final render against the audio and captions.
+
+### Assistant · 2026-12-15 21:02
+
+Restored the original content and adjusted **only timing and ordering** across all six presenters. Every existing point remains, including those not mentioned in the narration.
+
+Verified all 33 slides against the originals and visually checked the rendered video. Audio and captions are unchanged.
+
+[Updated demo video](resources/demo/slides/render.mp4) — 1080p, 30 fps, 5:52.
+
+*Tools used: bash, edit, eval, read, task, todo, wait, write*
+
+### User · 2026-12-15 21:04
+
+append the rest of this chat to ai-usage-log.md

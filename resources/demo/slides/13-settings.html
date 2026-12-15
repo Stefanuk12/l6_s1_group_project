@@ -17,7 +17,7 @@
           opacity: 0;
         }
         13%,
-        23.5% {
+        27% {
           --x1: 32;
           --y1: 292;
           --x2: 772;
@@ -25,7 +25,7 @@
           border-radius: 8px;
           opacity: 1;
         }
-        25.3%,
+        30%,
         100% {
           --x1: 32;
           --y1: 421;
@@ -40,7 +40,7 @@
          download flow is open, then Who can see it. */
       @keyframes privacy-spot {
         0%,
-        49.4% {
+        61% {
           --x1: 6;
           --y1: 1569;
           --x2: 798;
@@ -48,7 +48,7 @@
           border-radius: 20px;
           opacity: 1;
         }
-        52.3% {
+        63.5% {
           --x1: 6;
           --y1: 1569;
           --x2: 798;
@@ -56,8 +56,8 @@
           border-radius: 20px;
           opacity: 0;
         }
-        52.4%,
-        76.5% {
+        63.6%,
+        84% {
           --x1: 8;
           --y1: 700;
           --x2: 796;
@@ -65,7 +65,7 @@
           border-radius: 20px;
           opacity: 0;
         }
-        78.8%,
+        87%,
         100% {
           --x1: 8;
           --y1: 700;
@@ -86,22 +86,6 @@
           --y2: 1709;
           border-radius: 20px;
           opacity: 1;
-        }
-      }
-
-      /* Back: the top screen slides off to the right at --out. */
-      .phone-stack > .screen.back {
-        animation:
-          screen-in 600ms cubic-bezier(0.3, 0.7, 0.2, 1) var(--at) both,
-          screen-out 600ms cubic-bezier(0.45, 0, 0.2, 1) var(--out) forwards;
-      }
-
-      @keyframes screen-out {
-        from {
-          transform: none;
-        }
-        to {
-          transform: translateX(calc(100% + 80px));
         }
       }
     </style>
@@ -129,7 +113,7 @@
           <div>
             <h1 class="in" style="--i: 0">Settings and your data</h1>
             <div class="steps">
-              <p class="step" style="--at: 0.84s; --done: 2.4s">
+              <p class="step" style="--at: 0.75s; --done: 5.98s">
                 <span class="n"
                   ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -142,7 +126,7 @@
                 ></span>
                 Notifications
               </p>
-              <p class="step" style="--at: 2.4s; --done: 6.88s">
+              <p class="step" style="--at: 5.98s; --done: 8.05s">
                 <span class="n"
                   ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -155,7 +139,7 @@
                 ></span>
                 Download and delete your data
               </p>
-              <p class="step" style="--at: 6.88s; --done: 9.05s">
+              <p class="step" style="--at: 8.05s; --check-delay: 0.45s; --done: 9.25s">
                 <span class="n"
                   ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -180,14 +164,14 @@
             <!-- Privacy and data: tap Download my data; later, Who can see it. -->
             <div class="screen" style="--at: 3.08s">
               <img src="assets/screen-93-1900.png" alt="" />
-              <div class="spot-in" style="--show: 3.69s"><div class="spot px" style="--spot: privacy-spot"></div></div>
-              <span class="tap" style="left: 73.4%; top: 93.8%; --at: 4.69s"></span>
+              <div class="spot-in" style="--show: 4.9s"><div class="spot px" style="--spot: privacy-spot"></div></div>
+              <span class="tap" style="left: 73.4%; top: 93.8%; --at: 5.77s"></span>
             </div>
             <!-- Download my data: Prepare export, then back. -->
-            <div class="screen back" style="--at: 4.98s; --out: 6.88s">
+            <div class="screen back" style="--at: 6.04s; --out: 7.12s">
               <img src="assets/screen-773-5353.png" alt="" />
-              <div class="spot-in" style="--show: 5.59s"><div class="spot px" style="--spot: download-spot"></div></div>
-              <span class="tap" style="left: 9.2%; top: 9.2%; --at: 6.59s"></span>
+              <div class="spot-in" style="--show: 6.45s"><div class="spot px" style="--spot: download-spot"></div></div>
+              <span class="tap" style="left: 9.2%; top: 9.2%; --at: 6.88s"></span>
             </div>
           </div>
         </div>

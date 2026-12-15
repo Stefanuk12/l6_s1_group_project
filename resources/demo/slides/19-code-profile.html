@@ -62,7 +62,7 @@
 
       <div class="body">
         <h1 class="in" style="--i: 0">Built in code: my profile</h1>
-        <p class="subheading in" style="--i: 1">Transactions and row-level security ensure database security</p>
+        <p class="subheading in" style="--i: 1">Transactions <span class="in" style="animation-delay: 5.15s">and row-level security ensure database security</span></p>
         <div class="code-row">
           <div class="code-window in" style="--i: 2">
             <div class="titlebar">
@@ -70,20 +70,20 @@
               <div class="path">supabase/migrations/20261124200000_save_profile.sql</div>
             </div>
             <pre><span class="gap">/*
-  saves the whole "edit profile" form in one transaction, so a failure part way
-  through changes nothing.
-  security invoker = rls still applies, so a user can only ever save their own profile.
+  saves the whole "edit profile" form in one transaction, <span class="in" style="animation-delay: 3.2s">so a failure part way
+  through changes nothing.</span>
+  <span class="in" style="animation-delay: 5.25s">security invoker = rls still applies, so a user can only ever save their own profile.</span>
 */</span>
 <span class="kw">create function</span> public.<span class="fn">save_profile</span>(...)
 <span class="kw">returns</span> void
 <span class="kw">language</span> plpgsql
-<span class="ok">security invoker</span>
+<span class="ok in" style="animation-delay: 5.25s">security invoker</span>
 <span class="kw">set</span> search_path = <span class="str">''</span>
 <span class="kw">as</span> $$
-<span class="kw">declare</span>
+<span class="in" style="animation-delay: 6.3s"><span class="kw">declare</span>
   me uuid := <span class="ok">(select auth.uid())</span>;
 <span class="kw">begin</span>
-  <span class="kw">update</span> public.profiles <span class="kw">set</span> ... <span class="ok">where id = me</span>;</pre>
+  <span class="kw">update</span> public.profiles <span class="kw">set</span> ... <span class="ok">where id = me</span>;</span></pre>
           </div>
           <video
             data-rate="1.2"

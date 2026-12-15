@@ -38,47 +38,18 @@
         background: rgb(8 24 16 / 0.6);
         animation: var(--dim) var(--duration) ease both;
       }
+      /* Each rule gets its spoken phrase; the closing sentence covers all three. */
       @keyframes dim-pairs {
-        0%,
-        51.8% {
-          opacity: 0;
-        }
-        54.1%,
-        100% {
-          opacity: 1;
-        }
+        0%, 53%, 75%, 100% { opacity: 0; }
+        55%, 73% { opacity: 1; }
       }
       @keyframes dim-heavy {
-        0%,
-        33.6% {
-          opacity: 0;
-        }
-        36.4%,
-        51.8% {
-          opacity: 1;
-        }
-        54.1%,
-        70% {
-          opacity: 0;
-        }
-        72.3%,
-        100% {
-          opacity: 1;
-        }
+        0%, 42%, 55%, 61%, 75%, 100% { opacity: 0; }
+        44%, 53%, 63%, 73% { opacity: 1; }
       }
       @keyframes dim-clashes {
-        0%,
-        33.6% {
-          opacity: 0;
-        }
-        36.4%,
-        70% {
-          opacity: 1;
-        }
-        72.3%,
-        100% {
-          opacity: 0;
-        }
+        0%, 42%, 63%, 100% { opacity: 0; }
+        44%, 61% { opacity: 1; }
       }
     </style>
   </head>
@@ -93,7 +64,7 @@
           </div>
           <span class="section">Finding roles and organising</span>
         </div>
-        <div class="build-status" style="--switch: 2.72s">
+        <div class="build-status" style="--switch: 1.95s">
           <span class="code">Built in code</span>
           <span class="prototype">Figma prototype</span>
         </div>
@@ -107,9 +78,9 @@
         <div class="split behind" style="--behind: url(assets/screen-87-1244.png)">
           <div>
             <h1 class="in" style="--i: 0">Posting a role</h1>
-            <p class="subheading in" style="--i: 1">Rostering rules considered</p>
-            <div class="steps">
-              <p class="step" style="--at: 4.03s; --done: 6.22s">
+            <p class="subheading in" style="animation-delay: 2.1s">Rostering rules considered</p>
+            <div class="steps" style="--check-delay: 0.4s">
+              <p class="step" style="--at: 5.25s; --done: 6.35s">
                 <span class="n"
                   ><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g>
@@ -124,7 +95,7 @@
                 ></span>
                 Keep pairs together
               </p>
-              <p class="step" style="--at: 6.22s; --done: 8.4s">
+              <p class="step" style="--at: 6.35s; --done: 7.3s">
                 <span class="n"
                   ><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g>
@@ -138,7 +109,7 @@
                 ></span>
                 Flag potential burnout
               </p>
-              <p class="step" style="--at: 8.4s; --done: 11.12s">
+              <p class="step" style="--at: 7.3s; --done: 8.9s">
                 <span class="n"
                   ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g>
@@ -160,10 +131,10 @@
             <div class="screen">
               <div class="viewport"><img src="assets/screen-59-579.png" alt="" /></div>
               <div class="bar" style="background-image: url(assets/screen-59-579.png)"></div>
-              <span class="tap" style="left: 80.5%; top: 9.24%; --at: 1.31s"></span>
+              <span class="tap" style="left: 80.5%; top: 9.24%; --at: 0.65s"></span>
             </div>
             <!-- Post a role: scroll to the rostering rules. -->
-            <div class="screen" style="--at: 1.86s; --scroll: -35.45%; --scroll-at: 2.72s">
+            <div class="screen" style="--at: 1s; --scroll: -35.45%; --scroll-at: 2.1s">
               <div class="viewport"><img src="assets/screen-60-543.png" alt="" /></div>
               <div class="bar" style="background-image: url(assets/screen-60-543.png)"></div>
               <div class="dim" style="--dim: dim-pairs; --y1: 1132; --y2: 1245; border-radius: 14px 14px 0 0"></div>

@@ -8,7 +8,7 @@
       /* Opportunities: the role chips, then the filter button. */
       @keyframes opp-spot {
         0%,
-        10.9% {
+        8% {
           --x1: 8;
           --y1: 326;
           --x2: 796;
@@ -16,8 +16,8 @@
           border-radius: 20px;
           opacity: 0;
         }
-        13.6%,
-        32.7% {
+        11%,
+        16% {
           --x1: 8;
           --y1: 326;
           --x2: 796;
@@ -25,7 +25,7 @@
           border-radius: 20px;
           opacity: 1;
         }
-        35.5%,
+        19%,
         100% {
           --x1: 664;
           --y1: 98;
@@ -39,7 +39,7 @@
       /* Filters: role type, then when, then time of day. */
       @keyframes filter-spot {
         0%,
-        60% {
+        39% {
           --x1: 8;
           --y1: 222;
           --x2: 796;
@@ -47,8 +47,8 @@
           border-radius: 20px;
           opacity: 1;
         }
-        62.7%,
-        74.5% {
+        42%,
+        47% {
           --x1: 8;
           --y1: 530;
           --x2: 796;
@@ -56,7 +56,7 @@
           border-radius: 20px;
           opacity: 1;
         }
-        77.3%,
+        50%,
         100% {
           --x1: 8;
           --y1: 683;
@@ -137,9 +137,9 @@
             <h1 class="in" style="--i: 1">Find the right role for you</h1>
             <div class="filter-by in" style="--i: 2">
               <span class="label">Filter by</span>
-              <span class="pill-chip" style="--on: 0.92s">Role type</span>
-              <span class="pill-chip" style="--on: 5.1s">Date</span>
-              <span class="pill-chip" style="--on: 6.33s">Time</span>
+              <span class="pill-chip" style="--on: 2.5s">Role type</span>
+              <span class="pill-chip" style="--on: 3.3s">Date</span>
+              <span class="pill-chip" style="--on: 4s">Time</span>
             </div>
           </div>
           <div class="phone-stack in" style="--i: 1">
@@ -147,22 +147,22 @@
             <div class="screen">
               <img src="assets/screen-50-339.png" alt="" />
               <div class="spot px" style="--spot: opp-spot"></div>
-              <span class="tap" style="left: 25.7%; top: 21.7%; --at: 1.7s"></span>
+              <span class="tap" style="left: 25.7%; top: 21.7%; --at: 0.96s"></span>
             </div>
-            <div class="screen swap" style="--at: 2.01s">
+            <div class="screen swap" style="--at: 1.22s">
               <img src="assets/screen-300-2767.png" alt="" />
-              <div class="spot-in" style="--show: 2.86s"><div class="spot px" style="--spot: opp-spot"></div></div>
-              <span class="tap" style="left: 90.5%; top: 9.24%; --at: 3.17s"></span>
+              <div class="spot-in" style="--show: 1.48s"><div class="spot px" style="--spot: opp-spot"></div></div>
+              <span class="tap" style="left: 90.5%; top: 9.24%; --at: 1.68s"></span>
             </div>
             <!-- Filters: role type, when, time of day. -->
-            <div class="screen" style="--at: 3.56s">
+            <div class="screen" style="--at: 1.96s">
               <img src="assets/screen-50-603.png" alt="" />
-              <div class="spot-in" style="--show: 4.41s"><div class="spot px" style="--spot: filter-spot"></div></div>
-              <span class="tap" style="left: 17%; top: 18.6%; --at: 4.72s"></span>
-              <span class="tap" style="left: 40.4%; top: 18.6%; --at: 5.1s"></span>
-              <span class="tap" style="left: 33.4%; top: 36.2%; --at: 5.72s"></span>
-              <span class="tap" style="left: 11.1%; top: 46.9%; --at: 6.8s"></span>
-              <span class="tap" style="left: 11.1%; top: 56.95%; --at: 7.18s"></span>
+              <div class="spot-in" style="--show: 2.42s"><div class="spot px" style="--spot: filter-spot"></div></div>
+              <span class="tap" style="left: 17%; top: 18.6%; --at: 2.54s"></span>
+              <span class="tap" style="left: 40.4%; top: 18.6%; --at: 2.98s"></span>
+              <span class="tap" style="left: 33.4%; top: 36.2%; --at: 3.5s"></span>
+              <span class="tap" style="left: 11.1%; top: 46.9%; --at: 4.23s"></span>
+              <span class="tap" style="left: 11.1%; top: 56.95%; --at: 5.05s"></span>
             </div>
           </div>
         </div>

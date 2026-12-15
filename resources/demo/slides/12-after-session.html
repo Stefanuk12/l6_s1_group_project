@@ -8,7 +8,7 @@
       /* Organise, scrolled to Organiser tools: Attendance. */
       @keyframes tools-spot {
         0%,
-        22% {
+        11% {
           --x1: 32;
           --y1: 1396;
           --x2: 772;
@@ -16,7 +16,7 @@
           border-radius: 8px;
           opacity: 0;
         }
-        24%,
+        13%,
         100% {
           --x1: 32;
           --y1: 1396;
@@ -43,6 +43,8 @@
       /* Manage (completed): Say thanks. */
       @keyframes done-spot {
         0%,
+        56%,
+        73%,
         100% {
           --x1: 383;
           --y1: 1569;
@@ -50,6 +52,10 @@
           --y2: 1709;
           border-radius: 20px;
           opacity: 1;
+        }
+        60%,
+        70% {
+          opacity: 0;
         }
       }
 
@@ -90,7 +96,7 @@
           <div>
             <h1 class="in" style="--i: 0">After the session</h1>
             <div class="steps">
-              <p class="step" style="--at: 0.75s; --done: 3.35s">
+              <p class="step" style="--at: 0.65s; --done: 2.45s; --again: 4.4s; --end: 5.85s">
                 <span class="n"
                   ><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -103,7 +109,7 @@
                 ></span>
                 Organisers can view attendance
               </p>
-              <p class="step" style="--at: 3.35s; --done: 7.1s">
+              <p class="step" style="--at: 2.45s; --done: 4.35s; --again: 5.85s">
                 <span class="n"
                   ><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g>
@@ -123,29 +129,29 @@
           </div>
           <div class="phone-stack in" style="--i: 0">
             <!-- Organise: scroll to Organiser tools, tap Attendance. -->
-            <div class="screen" style="--scroll: -13.81%; --scroll-at: 0.4s">
+            <div class="screen" style="--scroll: -13.81%; --scroll-at: 0s">
               <div class="viewport"><img src="assets/screen-59-579.png" alt="" /></div>
               <div class="bar" style="background-image: url(assets/screen-59-579.png)"></div>
               <div class="spot px" style="--spot: tools-spot"></div>
-              <span class="tap" style="left: 40%; top: 83.6%; --at: 1.6s"></span>
+              <span class="tap" style="left: 40%; top: 83.6%; --at: 1.02s"></span>
             </div>
             <!-- Attendance: totals, then tap the Tynemouth session. -->
-            <div class="screen" style="--at: 1.85s">
+            <div class="screen" style="--at: 1.28s">
               <img src="assets/screen-162-2414.png" alt="" />
-              <div class="spot-in" style="--show: 2.4s"><div class="spot px" style="--spot: attend-spot"></div></div>
-              <span class="tap" style="left: 40%; top: 35.6%; --at: 3.1s"></span>
+              <div class="spot-in" style="--show: 1.78s"><div class="spot px" style="--spot: attend-spot"></div></div>
+              <span class="tap" style="left: 40%; top: 35.6%; --at: 2.19s"></span>
             </div>
             <!-- Manage (completed): who came, tap Say thanks. -->
-            <div class="screen" style="--at: 3.35s">
+            <div class="screen" style="--at: 2.48s">
               <img src="assets/screen-162-2269.png" alt="" />
-              <div class="spot-in" style="--show: 3.9s"><div class="spot px" style="--spot: done-spot"></div></div>
-              <span class="tap" style="left: 73.4%; top: 93.8%; --at: 4.7s"></span>
+              <div class="spot-in" style="--show: 2.95s"><div class="spot px" style="--spot: done-spot"></div></div>
+              <span class="tap" style="left: 73.4%; top: 93.8%; --at: 5.42s"></span>
             </div>
             <!-- Say thanks to everyone who came, then Send thanks. -->
-            <div class="screen" style="--at: 4.95s">
+            <div class="screen" style="--at: 5.72s">
               <img src="assets/screen-162-2373.png" alt="" />
-              <div class="spot-in" style="--show: 5.5s"><div class="spot px" style="--spot: thanks-spot"></div></div>
-              <span class="tap" style="left: 50%; top: 93.8%; --at: 6.55s"></span>
+              <div class="spot-in" style="--show: 6.18s"><div class="spot px" style="--spot: thanks-spot"></div></div>
+              <span class="tap" style="left: 50%; top: 93.8%; --at: 6.58s"></span>
             </div>
           </div>
         </div>
