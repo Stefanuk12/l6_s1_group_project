@@ -37,3 +37,4 @@ result
 !.env.example
 
 /ignore
+/resources/KV6014*.docx
