@@ -1,5 +1,8 @@
 # Volunteering app
 
+Challenge: Volunteering
+Route: Design-led
+
 ## Run it (macOS / Linux)
 
 Default email: `jane@example.com`
